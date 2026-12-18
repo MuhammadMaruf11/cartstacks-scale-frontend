@@ -25,13 +25,13 @@ export default function MyReviewsPage() {
   if (isChecking) return <Skeleton active paragraph={{ rows: 6 }} />;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-7">
       <div>
         <h1 className="text-2xl font-bold text-secondary">My Reviews</h1>
         <p className="text-sm text-slate-500">Share your experience with products you&apos;ve received.</p>
       </div>
 
-      <section aria-labelledby="pending-heading" className="rounded-2xl border border-border-subtle bg-white p-5 shadow-sm">
+      <section aria-labelledby="pending-heading" className="rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-5">
         <h2 id="pending-heading" className="mb-4 text-lg font-semibold">
           Waiting for your review
         </h2>
@@ -71,7 +71,7 @@ export default function MyReviewsPage() {
         )}
       </section>
 
-      <section aria-labelledby="mine-heading" className="rounded-2xl border border-border-subtle bg-white p-5 shadow-sm">
+      <section aria-labelledby="mine-heading" className="rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-5">
         <h2 id="mine-heading" className="mb-4 text-lg font-semibold">
           Your reviews
         </h2>

@@ -36,23 +36,23 @@ const SOCIALS = [
 
 function LinkColumn({ title, links }: { title: string; links: any[] }) {
   return (
-    <div>
-      <h4 className="text-[13px] font-bold text-primary mb-2.5">
+    <nav aria-label={title}>
+      <h2 className="mb-3 text-sm font-semibold text-text-secondary">
         {title}
-      </h4>
-      <ul className="flex flex-col gap-2">
+      </h2>
+      <ul className="flex flex-col gap-2.5">
         {links.map((link: any) => (
           <li key={link.id || link.name}>
             <Link
               href={link.path || "#"}
-              className="hover:text-primary transition-colors"
+              className="rounded-sm text-text-muted transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {link.name}
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 }
 
@@ -84,14 +84,18 @@ export default function Footer() {
 
   return (
     <footer
-      className="bg-white border-t border-border-subtle mt-4 pt-8 pb-16 text-text-secondary"
+      className="mt-6 border-t border-border-subtle bg-white pb-8 pt-10 text-text-secondary md:pb-10"
       id="customer-care-section"
     >
-      <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-[12px]">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 text-sm sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-4 lg:gap-10 lg:px-6">
         {/* Brand & Bio */}
         <div>
-          <div className="flex items-center gap-2 mb-3">
-            <Link href="/">
+          <div className="mb-4 flex items-center gap-2">
+            <Link
+              href="/"
+              aria-label={basicInfo?.siteName || "Store home"}
+              className="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
               <Image
                 src={
                   basicInfo?.footerLogo ||
@@ -99,13 +103,13 @@ export default function Footer() {
                   "/images/logo/logo.png"
                 }
                 alt={basicInfo?.siteName || "CartStacks Scale"}
-                width={100}
-                height={36}
-                className=""
+                width={140}
+                height={52}
+                className="h-10 w-auto max-w-44 object-contain"
               />
             </Link>
           </div>
-          <p className="text-[11px] text-text-muted mb-3 leading-relaxed">
+          <p className="mb-3 max-w-sm text-sm leading-6 text-text-muted">
             {basicInfo?.shortBio ||
               "Bangladesh's premier online destination for genuine electronics, motorbikes, fashion, and lifestyle essentials."}
           </p>
@@ -117,17 +121,16 @@ export default function Footer() {
           links={config.customerService ?? FOOTER_SETUP_DATA.customerService}
         />
         <LinkColumn
-          title="About CartStacks Scale"
+          title={`About ${basicInfo?.siteName || "us"}`}
           links={config.company ?? FOOTER_SETUP_DATA.company}
         />
-      
 
         {/* Contact & Social Links */}
         <div>
-          <h4 className="text-[13px] font-bold text-primary mb-2.5">
+          <h2 className="mb-3 text-sm font-semibold text-text-secondary">
             Contact &amp; Follow Us
-          </h4>
-          <ul className="flex flex-col gap-2.5 text-xs text-text-secondary mb-4">
+          </h2>
+          <ul className="mb-5 flex flex-col gap-3 text-sm text-text-secondary">
             {config.address && (
               <li className="flex items-start gap-2">
                 <EnvironmentOutlined className="mt-0.5 text-primary shrink-0" />
@@ -139,7 +142,7 @@ export default function Footer() {
                 <PhoneOutlined className="text-primary shrink-0" />
                 <a
                   href={`tel:${config.phone}`}
-                  className="hover:text-primary transition-colors"
+                  className="rounded-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {config.phone}
                 </a>
@@ -150,7 +153,7 @@ export default function Footer() {
                 <MailOutlined className="text-primary shrink-0" />
                 <a
                   href={`mailto:${config.email}`}
-                  className="hover:text-primary transition-colors"
+                  className="rounded-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {config.email}
                 </a>
@@ -159,7 +162,7 @@ export default function Footer() {
           </ul>
 
           {/* Social Media List */}
-          <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex flex-wrap items-center gap-2.5">
             {SOCIALS.map((s) => {
               const val = social[s.key];
               if (!val) return null;
@@ -171,7 +174,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={s.title}
                   title={s.title}
-                  className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-primary hover:text-white transition-colors text-sm"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-muted text-text-secondary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {s.icon}
                 </Link>
@@ -182,22 +185,22 @@ export default function Footer() {
       </div>
 
       {/* Verified Payments & Copyright Bar */}
-      <div className="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-border-subtle flex flex-col items-center justify-center gap-4 text-center">
-        <div className="flex flex-wrap items-center justify-center gap-2 text-[10px] font-bold">
-          <span className="text-[13px] font-bold text-primary mr-1">
+      <div className="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-center gap-5 border-t border-border-subtle px-4 pt-6 text-center sm:px-6">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+          <span className="mr-1 text-sm font-semibold text-text-secondary">
             Verified Payments:
           </span>
-          <span className="px-2.5 py-1 bg-gray-100 rounded border border-border-subtle">
+          <span className="rounded-md border border-border-subtle bg-surface-muted px-3 py-1.5">
             bKash
           </span>
-          <span className="px-2.5 py-1 bg-gray-100 rounded border border-border-subtle">
+          <span className="rounded-md border border-border-subtle bg-surface-muted px-3 py-1.5">
             Nagad
           </span>
-          <span className="px-2.5 py-1 bg-gray-100 rounded border border-border-subtle">
+          <span className="rounded-md border border-border-subtle bg-surface-muted px-3 py-1.5">
             Cash on Delivery
           </span>
         </div>
-        <div className="text-[11px] text-text-muted flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-text-muted">
           <span>{config.copyright || "© CartStacks Scale. All rights reserved."}</span>
           <span>&middot;</span>
           <span>v{siteConfig.appVersion}</span>

@@ -78,7 +78,7 @@ export default function MyOrdersPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Header section */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-border-subtle">
         <div>
@@ -122,7 +122,7 @@ export default function MyOrdersPage() {
               <Link
                 key={order.id}
                 href={`/account/orders/${order.id}`}
-                className="group block bg-white border border-border-subtle hover:border-border-subtle rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-sm transition-all duration-200"
+                className="group block rounded-2xl border border-border-subtle bg-white p-4 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-5"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   {/* Left Column: Icon & Basic Info */}

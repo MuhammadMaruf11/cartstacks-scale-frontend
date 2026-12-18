@@ -39,7 +39,11 @@ export default async function Home() {
         })}
       />
       <JsonLd data={buildWebSiteJsonLd(site.siteName, url)} />
-      <HomeLayoutRenderer layout={layout} mode="live" />
+      <HomeLayoutRenderer
+        layout={layout}
+        mode="live"
+        presentation="storefront"
+      />
     </>
   );
 }

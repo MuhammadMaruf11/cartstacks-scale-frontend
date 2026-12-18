@@ -10,8 +10,8 @@ export default function HomeNewsletter({
   text?: string;
 } = {}) {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4">
-      <div className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 p-6 text-white shadow-md md:flex-row">
+    <section className="home-newsletter mx-auto w-full max-w-7xl px-4">
+      <div className="home-newsletter-card flex flex-col items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 p-6 text-white shadow-md md:flex-row">
         <div>
           <h3 className="text-[18px] font-extrabold md:text-[20px]">
             {title}

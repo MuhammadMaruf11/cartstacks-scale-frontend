@@ -130,9 +130,9 @@ export default function CartSummary({
   };
 
   return (
-    <div className="w-full min-w-0 rounded-xl border border-border-subtle bg-white overflow-hidden">
+    <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-border-subtle bg-white">
       <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3.5 sm:px-5">
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 className="text-lg font-bold text-foreground sm:text-xl">
           Your Bag
         </h2>
         <span className="text-xs font-medium text-slate-500">
@@ -167,19 +167,19 @@ export default function CartSummary({
                 key={uniqueId}
                 className="flex items-start gap-3 sm:gap-4 py-3.5 first:pt-0"
               >
-                <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-lg border border-border-subtle bg-surface-muted">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border-subtle bg-white sm:h-20 sm:w-20">
                   <Image
                     src={imgSrc}
                     alt={item.name}
                     fill
                     sizes="80px"
-                    className="object-cover"
+                    className="object-contain p-1"
                   />
                 </div>
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">
+                    <h4 className="line-clamp-2 text-sm font-semibold leading-snug text-foreground">
                       {item.name}
                     </h4>
                     <button
@@ -221,7 +221,7 @@ export default function CartSummary({
                   )}
 
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <div className="inline-flex h-8 items-center overflow-hidden rounded-lg border border-border-subtle bg-white">
+                    <div className="inline-flex h-10 items-center overflow-hidden rounded-lg border border-border-subtle bg-white">
                       <button
                         type="button"
                         onClick={() =>
@@ -231,12 +231,12 @@ export default function CartSummary({
                           )
                         }
                         disabled={item.quantity <= 1}
-                        className="flex h-full w-7 sm:w-8 items-center justify-center text-sm font-medium text-slate-700 transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center text-sm font-medium text-slate-700 transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
                         aria-label={`Decrease quantity of ${item.name}`}
                       >
                         −
                       </button>
-                      <span className="w-7 sm:w-8 text-center text-xs sm:text-sm font-semibold text-slate-900 select-none">
+                      <span className="w-8 text-center text-xs font-semibold text-slate-900 select-none sm:text-sm">
                         {item.quantity}
                       </span>
                       <button
@@ -245,7 +245,7 @@ export default function CartSummary({
                           onQuantityChange(uniqueId, item.quantity + 1)
                         }
                         disabled={atMax}
-                        className="flex h-full w-7 sm:w-8 items-center justify-center text-sm font-medium text-slate-700 transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center text-sm font-medium text-slate-700 transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
                         aria-label={`Increase quantity of ${item.name}`}
                       >
                         +
@@ -267,12 +267,12 @@ export default function CartSummary({
             placeholder="Coupon code"
             value={couponCode}
             onChange={(e) => setCouponCode(e.target.value)}
-            className="h-9 flex-1"
+            className="h-10 flex-1"
           />
           <Button
             loading={isValidating}
             onClick={handleApplyCoupon}
-            className="h-9 shrink-0 px-4 font-medium"
+            className="h-10 shrink-0 rounded-lg px-5 font-medium"
           >
             Apply
           </Button>

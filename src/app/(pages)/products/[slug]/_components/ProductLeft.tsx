@@ -276,7 +276,7 @@ export default function ProductLeft({
   return (
     <div className="min-w-0 lg:sticky lg:top-40">
       {/* main viewer */}
-      <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-border-subtle bg-surface-muted">
+      <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xs">
         <WishlistButton
           productId={productId}
           className="absolute right-3 top-3 z-10"
@@ -451,7 +451,7 @@ export default function ProductLeft({
                       fill
                       sizes="80px"
                       unoptimized={isRemoteHttp(it.src)}
-                      className="object-cover"
+                    className="object-contain bg-white p-1"
                     />
                   ) : (
                     <>

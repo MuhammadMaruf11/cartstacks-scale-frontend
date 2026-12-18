@@ -256,7 +256,7 @@ export default function ShippingForm({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-2" data-testid="checkout-form">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" data-testid="checkout-form">
       {/* Contact: First | Last on one row (wide), Phone and Email each on a full row */}
       <div className={GRID} data-testid="checkout-grid-contact">
         <FormTextInput name="firstName" control={control as any} label="First Name" required error={errors.firstName} />
@@ -318,7 +318,7 @@ export default function ShippingForm({
             {paymentMethods.map((method) => (
               <label
                 key={method.id}
-                className="p-3 border rounded bg-surface-bg flex items-center gap-2 cursor-pointer border-border-subtle"
+              className="rounded-xl border border-border-subtle bg-surface-bg p-4 flex items-center gap-3 cursor-pointer transition-colors hover:border-primary/50"
               >
                 <input
                   type="radio"
@@ -340,7 +340,7 @@ export default function ShippingForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-primary text-white py-3 rounded disabled:opacity-50"
+        className="w-full rounded-xl bg-primary py-3.5 font-semibold text-white shadow-xs transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isSubmitting ? "Placing Order..." : "Place Order"}
       </button>

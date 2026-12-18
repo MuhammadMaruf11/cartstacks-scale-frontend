@@ -36,7 +36,7 @@ export default function ProductDetails({
       : baseImages;
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pb-10 space-y-8">
+    <div className="mx-auto w-full max-w-7xl space-y-7 px-3 pb-16 pt-2 sm:space-y-9 sm:px-5 sm:pb-20 sm:pt-4 lg:px-6">
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="text-xs text-text-secondary">
         <ol className="flex flex-wrap items-center gap-1.5">
@@ -73,7 +73,7 @@ export default function ProductDetails({
       </nav>
 
       {/* Top Grid: Gallery (Left) & Buy Actions/Specs (Right) */}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
+      <div className="grid items-start gap-5 sm:gap-7 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10">
         <ProductLeft
           images={images}
           selectedImage={variantImage}

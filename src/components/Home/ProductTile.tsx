@@ -87,7 +87,7 @@ export default function ProductTile({
 
   return (
     <div
-      className={`hp-lift flex flex-col justify-between rounded-xl border border-border-subtle bg-white p-3 shadow-xs ${v.width}`}
+      className={`home-product-tile hp-lift flex flex-col justify-between rounded-xl border border-border-subtle bg-white p-3 shadow-xs ${v.width}`}
     >
       <div>
         <div
@@ -123,7 +123,7 @@ export default function ProductTile({
           )}
         </div>
 
-        <h4 className="line-clamp-1 text-[13px] font-bold text-primary">
+        <h4 className="home-product-name line-clamp-1 text-[13px] font-bold text-primary">
           <Link href={href} onClick={onOpen} className="hover:text-secondary">
             {name}
           </Link>
@@ -139,16 +139,16 @@ export default function ProductTile({
           </div>
         )}
 
-        <div className="mt-1 flex items-baseline gap-1.5">
+        <div className="home-product-price mt-1 flex items-baseline gap-1.5">
           <span
-            className={`${
+            className={`home-product-current-price ${
               v.compact ? "text-[14px]" : "text-[15px]"
             } font-extrabold text-primary`}
           >
             {price}
           </span>
           {oldPrice && (
-            <span className="text-[11px] text-text-muted line-through">
+            <span className="home-product-old-price text-[11px] text-text-muted line-through">
               {oldPrice}
             </span>
           )}
@@ -180,7 +180,7 @@ export default function ProductTile({
         )}
       </div>
 
-      <div className="mt-2.5 grid w-full grid-cols-2 gap-1.5">{actions}</div>
+      <div className="home-product-actions mt-2.5 grid w-full grid-cols-2 gap-1.5">{actions}</div>
     </div>
   );
 }
@@ -209,8 +209,8 @@ export function TileButton({
   disabled,
   ariaLabel,
 }: TileButtonProps) {
-  const cls = `hp-press flex items-center justify-center gap-0.5 rounded-lg font-bold text-white shadow-xs disabled:cursor-not-allowed disabled:opacity-40 ${
-    compact ? "h-7 text-[10px]" : "h-8 text-[11px]"
+  const cls = `hp-press flex items-center justify-center gap-0.5 rounded-lg font-bold text-white shadow-xs transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 ${
+    compact ? "min-h-10 px-1 text-[10px] leading-tight" : "min-h-11 px-2 text-[11px] leading-tight"
   } ${wide ? "col-span-2" : ""} ${
     kind === "add" || kind === "cart"
       ? "bg-primary hover:bg-orange-700"

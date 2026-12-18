@@ -31,7 +31,12 @@ export default function MobileBottomNav() {
   }, [visible]);
 
   // ব্রাউজারে মাউন্ট হওয়ার পর কুকি চেক করা হলো, যা সার্ভার ও ক্লায়েন্টের প্রথম মিল বজায় রাখে
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/" && !!pathname?.startsWith(`${href}/`));
+  const navLinkClass = (href: string) =>
+    `flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-md text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${
+      isActive(href) ? "font-semibold text-primary" : "text-text-muted hover:text-primary"
+    }`;
 
   return (
     // Hidden on md+ — desktop already has the full header nav + cart button.
@@ -40,39 +45,40 @@ export default function MobileBottomNav() {
       data-testid="mobile-bottom-nav"
       data-visible={visible}
       inert={!visible}
-      className={`md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none ${
+      aria-label="Mobile store navigation"
+      className={`fixed bottom-0 left-0 right-0 z-50 border-t border-border-subtle bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_18px_rgb(15_23_42/0.06)] backdrop-blur transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none md:hidden ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
-      <div className="grid grid-cols-4 h-14">
+      <div className="grid h-14 grid-cols-4 px-1">
         <Link
           href="/"
-          className={`flex flex-col items-center justify-center gap-0.5 text-[11px] ${
-            isActive("/") ? "text-black font-semibold" : "text-gray-500"
-          }`}
+          aria-current={isActive("/") ? "page" : undefined}
+          className={navLinkClass("/")}
         >
-          <HiOutlineHome className="text-xl" />
+          <HiOutlineHome aria-hidden="true" className="text-xl" />
           Home
         </Link>
 
         <Link
           href="/wishlist"
-          className={`flex flex-col items-center justify-center gap-0.5 text-[11px] ${
-            isActive("/wishlist") ? "text-black font-semibold" : "text-gray-500"
-          }`}
+          aria-current={isActive("/wishlist") ? "page" : undefined}
+          className={navLinkClass("/wishlist")}
         >
-          <HiOutlineHeart className="text-xl" />
+          <HiOutlineHeart aria-hidden="true" className="text-xl" />
           Wishlist
         </Link>
 
         <button
+          type="button"
           onClick={openCart}
-          className="relative flex flex-col items-center justify-center gap-0.5 text-[11px] text-gray-500"
+          aria-label={cartCount ? `Open cart with ${cartCount} item types` : "Open cart"}
+          className="relative flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-md text-[11px] text-text-muted transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
         >
           <span className="relative">
-            <HiOutlineShoppingBag className="text-xl" />
+            <HiOutlineShoppingBag aria-hidden="true" className="text-xl" />
             {cartCount > 0 && (
-              <span className="absolute -top-1.5 -right-2 bg-red-500 text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-white">
                 {cartCount > 9 ? "9+" : cartCount}
               </span>
             )}
@@ -83,25 +89,19 @@ export default function MobileBottomNav() {
         {isLoggedIn ? (
           <Link
             href="/account/orders"
-            className={`flex flex-col items-center justify-center gap-0.5 text-[11px] ${
-              isActive("/account/orders")
-                ? "text-black font-semibold"
-                : "text-gray-500"
-            }`}
+            aria-current={isActive("/account/orders") ? "page" : undefined}
+            className={navLinkClass("/account/orders")}
           >
-            <MdOutlineReceiptLong className="text-xl" />
+            <MdOutlineReceiptLong aria-hidden="true" className="text-xl" />
             Orders
           </Link>
         ) : (
           <Link
             href="/account/login"
-            className={`flex flex-col items-center justify-center gap-0.5 text-[11px] ${
-              isActive("/account/login")
-                ? "text-black font-semibold"
-                : "text-gray-500"
-            }`}
+            aria-current={isActive("/account/login") ? "page" : undefined}
+            className={navLinkClass("/account/login")}
           >
-            <HiOutlineUser className="text-xl" />
+            <HiOutlineUser aria-hidden="true" className="text-xl" />
             Login
           </Link>
         )}

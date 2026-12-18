@@ -235,12 +235,12 @@ export default function ProductRight({
     }, 2000);
   };
 
-  const card = "rounded-xl border border-border-subtle bg-white p-4 shadow-xs";
-  const h2 = "mb-3 text-base font-bold text-primary";
+  const card = "rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-5";
+  const h2 = "mb-3 text-base font-bold text-foreground sm:text-lg";
   const html =
     "break-words text-sm prose max-w-none [&_div]:w-full! [&_img]:max-w-full [&_img]:h-auto [&_img]:w-full!";
   const ctaBase =
-    "hp-press flex h-12 flex-1 items-center justify-center gap-1.5 rounded-lg text-sm font-bold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40";
+    "hp-press flex h-12 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-bold text-white shadow-xs transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40";
   const discountLabel = hasDiscount
     ? selectedVariation?.discountType === "PERCENTAGE"
       ? `${selectedVariation.discountValue}% OFF`
@@ -253,7 +253,7 @@ export default function ProductRight({
     <>
       <div className="min-w-0 space-y-4">
         {/* title block */}
-        <div className="space-y-2">
+        <div className="space-y-3">
           {product.brand?.name && (
             <p className="text-xs font-bold uppercase tracking-wide text-text-secondary">
               {product.brand.slug ? (
@@ -268,7 +268,7 @@ export default function ProductRight({
               )}
             </p>
           )}
-          <h1 className="wrap-break-words text-2xl font-extrabold leading-tight text-foreground sm:text-3xl">
+          <h1 className="wrap-break-words text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-[2rem]">
             {product.name}
           </h1>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-text-secondary">
@@ -289,7 +289,7 @@ export default function ProductRight({
         </div>
 
         {/* purchase panel */}
-        <div className={`${card} space-y-4`}>
+        <div className={`${card} space-y-5`}>
           {unavailable && (
             <p
               role="alert"
@@ -301,7 +301,7 @@ export default function ProductRight({
 
           {!unavailable && (
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <p className="text-3xl font-extrabold text-primary">
+              <p className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
                 ৳ {displayPrice.toLocaleString("en-BD")}
               </p>
               {hasDiscount && (

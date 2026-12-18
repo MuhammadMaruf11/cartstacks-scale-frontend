@@ -33,7 +33,7 @@ interface SharedProps {
 }
 
 const field =
-  "w-full rounded-lg border border-border-subtle bg-white px-3 py-2 text-sm text-secondary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary";
+  "w-full rounded-lg border border-border-subtle bg-white px-3 py-2.5 text-sm text-secondary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary";
 const primaryBtn =
   "flex-1 rounded-lg bg-secondary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60";
 const ghostBtn =
@@ -152,7 +152,7 @@ function FilterForm({
 
       <fieldset>
         <legend className={label}>Availability</legend>
-        <div className="space-y-1.5 text-sm text-secondary">
+      <div className="space-y-1.5 text-sm text-secondary">
           {[
             { v: undefined, t: "Any" },
             { v: "in_stock" as const, t: "In stock" },
@@ -361,7 +361,7 @@ export function MobileFilterDrawer(props: SharedProps) {
           aria-modal="true"
           aria-labelledby={titleId}
           data-testid="filter-drawer"
-          className={`absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-2xl bg-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-96 sm:rounded-none ${
+          className={`absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-3xl border border-border-subtle bg-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-96 sm:rounded-l-2xl sm:rounded-tr-none ${
             open ? "translate-x-0 translate-y-0" : "translate-y-full sm:translate-x-full sm:translate-y-0"
           }`}
         >

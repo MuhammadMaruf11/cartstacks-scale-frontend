@@ -52,10 +52,10 @@ export default function HomeCategoryProducts({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveKey(tab.key)}
-                className={`hp-press rounded-full px-3.5 py-1.5 ${
+                className={`hp-press min-h-11 rounded-full px-3.5 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isActive
                     ? "bg-primary font-bold text-white shadow-xs"
-                    : "border border-border-subtle bg-white text-text-secondary transition-colors hover:bg-primary/90 hover:text-primary"
+                    : "border border-border-subtle bg-white text-text-secondary transition-colors hover:bg-surface-muted hover:text-secondary"
                 }`}
               >
                 {tab.label}

@@ -44,7 +44,7 @@ export default function ProductCard({ product }: { product: ProductProps }) {
   const fmt = (n: number) => `৳ ${Number(n).toLocaleString("en-BD")}`;
 
   return (
-    <div className="product-card-wrap group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-white p-3 shadow-xs transition-shadow hover:shadow-md">
+    <div className="product-card-wrap group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white p-2.5 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-md sm:p-3">
       <div className="relative">
         {/* WISHLIST (Prompt 5–6) — heart toggle; guests are sent to log in */}
         <WishlistButton
@@ -57,7 +57,7 @@ export default function ProductCard({ product }: { product: ProductProps }) {
           </span>
         )}
         <Link
-          className="relative block aspect-square w-full overflow-hidden rounded-lg bg-surface-muted"
+          className="relative block aspect-square w-full overflow-hidden rounded-xl bg-surface-muted"
           href={`/products/${product.slug}`}
           aria-label={product.name || "View product"}
           tabIndex={-1}
@@ -68,20 +68,20 @@ export default function ProductCard({ product }: { product: ProductProps }) {
             alt={product.name || "Product Image"}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none sm:p-3"
           />
         </Link>
       </div>
 
-      <div className="mt-3 flex flex-1 flex-col">
-        <h3 className="mb-1.5 line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-slate-900 transition hover:text-secondary">
+      <div className="mt-3 flex flex-1 flex-col px-0.5">
+        <h3 className="mb-2 line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-foreground transition hover:text-secondary sm:text-[15px]">
           <Link href={`/products/${product.slug}`} onClick={onOpen}>
             {product.name}
           </Link>
         </h3>
 
         <div className="mb-3 flex flex-wrap items-baseline gap-x-2">
-          <span className="text-base font-extrabold text-primary">
+          <span className="text-base font-extrabold tracking-tight text-primary sm:text-lg">
             {fmt(sellingPrice)}
           </span>
           {hasDiscount && (
@@ -100,7 +100,7 @@ export default function ProductCard({ product }: { product: ProductProps }) {
             disabled={purchase.disabled}
             aria-busy={purchase.busy}
             aria-label={`${purchase.label}: ${product.name ?? "product"}`}
-            className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-primary px-2 text-center text-[11px] font-semibold text-white transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-10 min-w-0 items-center justify-center rounded-lg bg-primary px-1 text-center text-[10px] font-semibold leading-tight text-white transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 sm:px-2 sm:text-xs"
           >
             {purchase.label}
           </button>
@@ -108,7 +108,7 @@ export default function ProductCard({ product }: { product: ProductProps }) {
           <Link
             href={`/products/${product.slug}`}
             onClick={onOpen}
-            className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-secondary px-2 text-center text-[11px] font-bold text-white shadow-xs transition hover:bg-secondary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+            className="inline-flex min-h-10 min-w-0 items-center justify-center rounded-lg bg-secondary px-1 text-center text-[10px] font-bold leading-tight text-white shadow-xs transition hover:bg-secondary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:px-2 sm:text-xs"
           >
             <BuyText />
           </Link>

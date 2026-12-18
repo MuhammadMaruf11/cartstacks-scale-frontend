@@ -10,7 +10,7 @@ import ProductTile, { TileButton, TileVariant } from "./ProductTile";
 import { trackProductClick } from "@/lib/productEventTracker";
 import type { ShowcaseBadge } from "./homeData";
 
-const formatPrice = (n: number) => `৳${n.toLocaleString("en-IN")}`;
+const formatPrice = (n: number) => `৳${n.toLocaleString("en-BD")}`;
 
 // Wishlist heart — same shared wishlist-ids query + login redirect as the
 // old product card (see useWishlistToggle), restyled for the Homepage.
@@ -27,7 +27,7 @@ function WishHeart({ productId }: { productId?: string }) {
       }}
       aria-pressed={isWished}
       aria-label={isWished ? "Remove from wishlist" : "Add to wishlist"}
-      className={`flex h-7 w-7 items-center justify-center rounded-full shadow-xs transition-colors ${
+      className={`flex h-10 w-10 items-center justify-center rounded-full shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
         isWished
           ? "bg-primary/15 text-primary"
           : "bg-white/90 text-text-secondary hover:text-primary"

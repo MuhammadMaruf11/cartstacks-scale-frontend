@@ -61,7 +61,7 @@ export default function MyCouponsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <div className="pb-2 border-b border-border-subtle">
         <h1 className="text-2xl font-bold tracking-tight text-secondary">My Coupons</h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -85,7 +85,7 @@ export default function MyCouponsPage() {
             return (
               <div
                 key={c.id}
-                className={`bg-white border border-border-subtle rounded-2xl p-4 sm:p-5 shadow-xs ${usable ? "" : "opacity-70"}`}
+                className={`rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-5 ${usable ? "" : "opacity-70"}`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-3.5">

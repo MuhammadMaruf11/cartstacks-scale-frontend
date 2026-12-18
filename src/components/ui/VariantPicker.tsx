@@ -72,7 +72,7 @@ export default function VariantPicker({
                   aria-pressed={active}
                   onClick={() => onSelect(axis.attributeId, v.key)}
                   className={`flex items-center gap-2 rounded-lg border px-3 text-sm font-medium transition-all ${
-                    compact ? "h-9" : "h-10"
+                    compact ? "min-h-10" : "min-h-11"
                   } ${
                     sf
                       ? `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${

@@ -66,8 +66,8 @@ function TrackOrderForm() {
   };
 
   return (
-    <div className="container mx-auto max-w-2xl pt-32 pb-16 px-4">
-      <div className="bg-white rounded-2xl border border-border-subtle shadow-xs p-6 sm:p-10">
+    <div className="container mx-auto max-w-2xl px-3 pb-16 pt-24 sm:px-4 sm:pt-28">
+      <div className="rounded-2xl border border-border-subtle bg-white p-5 shadow-xs sm:p-8 lg:p-10">
         <h1 className="text-2xl font-bold mb-2 text-secondary">Track Your Order</h1>
         <p className="text-slate-600 mb-6">
           Enter your order number and the phone number you used at checkout.
@@ -83,7 +83,7 @@ function TrackOrderForm() {
               value={orderNumber}
               onChange={(e) => setOrderNumber(e.target.value)}
               required
-              className="w-full border border-border-subtle rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
+              className="w-full rounded-lg border border-border-subtle px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
               placeholder="e.g. ORD-000123"
             />
           </div>
@@ -96,14 +96,14 @@ function TrackOrderForm() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
-              className="w-full border border-border-subtle rounded-lg px-4 py-2.5 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
+              className="w-full rounded-lg border border-border-subtle px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
               placeholder="01XXXXXXXXX"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-orange-700 transition-colors disabled:opacity-50"
+            className="w-full rounded-xl bg-primary py-3 font-semibold text-white transition-colors hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
           >
             {loading ? "Checking…" : "Track Order"}
           </button>

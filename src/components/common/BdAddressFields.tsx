@@ -58,7 +58,7 @@ export default function BdAddressFields({
   const change = (level: AddressLevel) => (v: string | undefined) => onChange(applySelectionChange(value, level, v));
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4" data-testid={`${idPrefix}-fields`}>
+    <div className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2" data-testid={`${idPrefix}-fields`}>
       <Form.Item
         label="Division"
         required={required}

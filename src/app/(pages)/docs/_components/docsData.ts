@@ -81,7 +81,7 @@ export const RELEASE_BLOCKERS: string[] = [
   "Manual verification of the features above has not been completed",
   "Production database backup and restore readiness has not been confirmed (no backup mechanism is configured in the repository)",
   "Database migrations must be reviewed for any database that already holds data — two historical migrations are destructive and only safe on an empty database",
-  "Set the invoice seller details in the backend environment (INVOICE_SELLER_ADDRESS / _PHONE / _EMAIL; name defaults to “CartStacks Scale”) — there are no defaults, so unset lines are omitted from invoices and the PDF",
+  "Set invoice seller details in the backend environment (INVOICE_SELLER_ADDRESS / _PHONE / _EMAIL; seller name falls back to “Store”) — unset address and contact lines are omitted from invoices and the PDF",
   "NEXT_PUBLIC_SITE_URL must be set in production for correct canonical links and sitemap",
 ];
 

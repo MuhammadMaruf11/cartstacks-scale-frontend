@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { PublicShowcaseCoupon } from "@/services/couponPublicService";
 import HomeSectionHeader from "./HomeSectionHeader";
 
-const money = (v: number | string) => `৳${Number(v).toLocaleString("en-IN")}`;
+const money = (v: number | string) => `৳${Number(v).toLocaleString("en-BD")}`;
 
 /**
  * Voucher category drives the colour theme, the small badge label, and the CTA
@@ -52,8 +52,8 @@ const CATEGORY_THEMES: Record<VoucherCategory, CategoryTheme> = {
     card: "border-primary/20",
     accent: "text-primary/70",
     button:
-      "bg-secondary hover:bg-secondary/90 focus-visible:ring-/primary-50 text-white",
-    ribbon: "bg-/primary-60",
+      "bg-secondary hover:bg-secondary/90 focus-visible:ring-primary/50 text-white",
+    ribbon: "bg-primary/60",
     codeChip: "bg-primary/5 text-primary",
   },
 };

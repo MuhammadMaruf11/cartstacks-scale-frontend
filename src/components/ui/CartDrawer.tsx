@@ -6,7 +6,7 @@ import { HiX, HiPlus, HiMinus, HiChevronDown } from "react-icons/hi";
 import Image from "next/image";
 import Link from "next/link";
 import { HiArrowLongRight } from "react-icons/hi2";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import VariantModal from "./VariantModal";
 import { useCartRevalidation } from "@/hooks/useCartRevalidation";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
@@ -21,6 +21,14 @@ export default function CartDrawer({
 }) {
   const [isVariantModalOpen, setIsVariantModalOpen] = useState(false);
   const [itemToEdit, setItemToEdit] = useState<any>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  const isVariantModalOpenRef = useRef(isVariantModalOpen);
+  onCloseRef.current = onClose;
+  isVariantModalOpenRef.current = isVariantModalOpen;
   const { items, decreaseQuantity, removeItem, increaseQuantity } =
     useCartStore();
 
@@ -45,13 +53,51 @@ export default function CartDrawer({
   // Shared ref-counted scroll lock (also used by Quick View).
   useBodyScrollLock(isOpen);
 
-  // Escape closes the drawer (keyboard users).
+  // Keep keyboard focus inside the modal while it is open, and return focus
+  // to whichever cart control opened it after closing.
   useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    if (!isOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        previousFocusRef.current?.focus();
+        previousFocusRef.current = null;
+      }
+      return;
+    }
+
+    wasOpenRef.current = true;
+    previousFocusRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    closeButtonRef.current?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (isVariantModalOpenRef.current) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const focusable = Array.from(
+        drawerRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => !el.closest('[inert], [aria-hidden="true"]'));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !drawerRef.current.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !drawerRef.current.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   return (
     <div
@@ -70,21 +116,23 @@ export default function CartDrawer({
 
       {/* Drawer */}
       <div
-        className={`absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-xl transition-transform duration-300 ${
+        ref={drawerRef}
+        className={`absolute right-0 top-0 h-full w-full max-w-md border-l border-border-subtle bg-white shadow-2xl transition-transform duration-300 motion-reduce:transition-none ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b px-5 py-4 border-border-subtle">
-          <h2 className="text-lg font-bold text-secondary">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border-subtle bg-white/95 px-5 py-4 backdrop-blur">
+          <h2 className="text-lg font-bold tracking-tight text-secondary">
             Your Cart ({items.length} {items.length === 1 ? "item" : "items"})
           </h2>
 
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Close cart"
-            className="rounded-md p-1 text-slate-700 transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-primary"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-700 transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <HiX className="text-2xl" />
           </button>
@@ -93,7 +141,7 @@ export default function CartDrawer({
         {/* Products */}
         <div className="h-[calc(100dvh-5.5rem-env(safe-area-inset-bottom))] overflow-y-auto px-4 pb-24 pt-2">
           {items.length === 0 ? (
-            <div className="flex h-full items-center justify-center text-slate-500">
+            <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-border-subtle bg-surface-bg px-6 text-center text-sm text-slate-500">
               Your cart is empty
             </div>
           ) : (
@@ -115,7 +163,7 @@ export default function CartDrawer({
               return (
                 <div
                   key={idx}
-                  className="relative flex gap-4 border-b border-border-subtle py-6"
+                  className="relative flex gap-3 border-b border-border-subtle py-5 sm:gap-4 sm:py-6"
                 >
                   {/* Remove Product */}
                   <button
@@ -126,22 +174,22 @@ export default function CartDrawer({
                       removeItem(uniqueId);
                     }}
                     aria-label={`Remove ${item.name} from cart`}
-                    className="absolute right-0 top-5 rounded p-0.5 text-slate-500 transition hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                    className="absolute right-0 top-4 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-surface-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
                   >
                     <HiX size={22} />
                   </button>
 
-                  <div className="relative h-18 w-18 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-border-subtle bg-white">
                     <Image
                       src={item.image}
                       alt={item.name}
                       fill
-                      className="object-cover"
+                      className="object-contain p-1"
                     />
                   </div>
 
-                  <div className="flex-1 pr-8">
-                    <h3 className="break-words text-sm font-semibold text-slate-900">{item.name}</h3>
+                  <div className="flex-1 pr-12">
+                    <h3 className="break-words pr-1 text-sm font-semibold leading-snug text-foreground">{item.name}</h3>
 
                     {/* ভ্যারিয়েন্ট প্রদর্শন ও ড্রপডাউন */}
                     {item.variant && (
@@ -153,7 +201,7 @@ export default function CartDrawer({
                             setItemToEdit(item);
                             setIsVariantModalOpen(true);
                           }}
-                          className="flex items-center gap-1 text-sm border px-2 py-0.5 rounded hover:bg-surface-muted border-border-subtle"
+                          className="flex min-h-10 items-center gap-1 rounded-lg border border-border-subtle px-2.5 py-1 text-sm transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
                         >
                           {item.variant} <HiChevronDown size={14} />
                         </button>
@@ -183,7 +231,7 @@ export default function CartDrawer({
                           onClick={() => decreaseQuantity(uniqueId)}
                           disabled={item.quantity === 1}
                           aria-label={`Decrease quantity of ${item.name}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle text-secondary transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40"
+                          className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle text-secondary transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40"
                         >
                           <HiMinus size={16} />
                         </button>
@@ -195,7 +243,7 @@ export default function CartDrawer({
                           onClick={() => increaseQuantity(uniqueId)}
                           disabled={atStockLimit}
                           aria-label={`Increase quantity of ${item.name}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle text-secondary transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+                          className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle text-secondary transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <HiPlus size={16} />
                         </button>
@@ -209,7 +257,7 @@ export default function CartDrawer({
         </div>
 
         {/* Footer */}
-        <div className="absolute bottom-0 left-0 flex w-full items-center justify-between gap-4 border-t border-border-subtle bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+        <div className="absolute bottom-0 left-0 flex w-full items-center justify-between gap-4 border-t border-border-subtle bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.06)]">
           <div className="flex w-max flex-col">
             <span className="text-xs text-slate-500">Total</span>
 

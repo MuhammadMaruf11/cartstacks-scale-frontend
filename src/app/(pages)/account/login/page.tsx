@@ -39,7 +39,7 @@ function CustomerLoginForm() {
   }
 
   return (
-    <div className="w-full max-w-md mx-auto bg-white p-6 sm:p-8 rounded-3xl shadow-xs border border-border-subtle">
+    <div className="mx-auto w-full max-w-md rounded-2xl border border-border-subtle bg-white p-5 shadow-xs sm:p-8">
       <div className="text-center mb-8">
         <div className="w-12 h-12 bg-surface-bg text-primary rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl border border-border-subtle">
           <MdLock />
@@ -196,7 +196,7 @@ function CustomerLoginForm() {
 
 export default function CustomerLoginPage() {
   return (
-    <div className=" flex items-center justify-center bg-gray-50/50 pt-32 pb-4 px-4">
+    <div className="flex min-h-[70vh] items-center justify-center bg-surface-bg px-3 py-10 sm:px-4 sm:py-14">
       <Suspense
         fallback={
           <div className="py-12 text-center">

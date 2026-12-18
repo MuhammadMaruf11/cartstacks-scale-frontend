@@ -48,17 +48,17 @@ function NavLinks({
   return (
     <nav className="flex flex-col gap-1.5 p-1">
       {NAV_ITEMS.map((item) => {
-        const isActive = pathname === item.href;
+        const isActive = pathname === item.href || (item.href !== "/account" && pathname.startsWith(`${item.href}/`));
         const Icon = item.icon;
         return (
           <Link
             key={item.href}
             href={item.href}
             onClick={onNavigate}
-            className={`group relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ease-in-out ${
+            className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               isActive
                 ? "bg-primary text-white shadow-sm"
-                : "text-slate-600 hover:text-slate-900 hover:bg-gray-100/80"
+                : "text-slate-600 hover:text-slate-900 hover:bg-surface-bg"
             }`}
           >
             <Icon
@@ -81,7 +81,7 @@ function NavLinks({
 
       <button
         onClick={handleLogout}
-        className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50/80 transition-all duration-200 active:scale-[0.98]"
+        className="w-full flex min-h-11 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <MdLogout size={20} className="text-rose-500" />
         <span>Logout</span>
@@ -98,7 +98,7 @@ export default function AccountSidebar() {
     <>
       {/* Desktop persistent sidebar */}
       <aside className="hidden md:block w-64 shrink-0">
-        <div className="sticky top-28 bg-white border border-border-subtle shadow-sm rounded-2xl p-3">
+        <div className="sticky top-28 rounded-2xl border border-border-subtle bg-white p-3 shadow-xs">
           <div className="px-4 py-3 mb-2 border-b border-border-subtle">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Account Menu
@@ -112,7 +112,7 @@ export default function AccountSidebar() {
       <div className="md:hidden mb-4">
         <button
           onClick={() => setIsDrawerOpen(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-white border border-border-subtle rounded-xl text-sm font-medium text-slate-700 shadow-xs active:bg-surface-bg transition-colors"
+          className="flex min-h-11 items-center gap-2 rounded-xl border border-border-subtle bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition-colors hover:bg-surface-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <MdMenu size={20} className="text-primary" />
           <span>Account Navigation</span>

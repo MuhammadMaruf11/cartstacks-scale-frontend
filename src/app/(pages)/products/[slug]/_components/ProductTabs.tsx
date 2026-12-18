@@ -143,7 +143,7 @@ export default function ProductTabs({ product, shippingReturns }: { product: any
   const loginCallback = product?.slug ? `/products/${product.slug}#questions` : undefined;
 
   return (
-    <div ref={root} id="product-info" className="scroll-mt-40 rounded-xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6">
+    <div ref={root} id="product-info" className="scroll-mt-40 rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6">
       <div className="relative">
         <div
           ref={listRef}
@@ -165,7 +165,7 @@ export default function ProductTabs({ product, shippingReturns }: { product: any
                 tabIndex={on ? 0 : -1}
                 onClick={() => select(t.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
-                className={`relative -mb-px shrink-0 whitespace-nowrap border-b-2 px-3 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-primary sm:px-0 ${
+                className={`relative -mb-px min-h-12 shrink-0 whitespace-nowrap border-b-2 px-3 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-primary sm:px-0 ${
                   on ? "border-primary text-primary" : "border-transparent text-text-secondary hover:text-foreground"
                 }`}
               >

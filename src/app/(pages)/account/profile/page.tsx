@@ -118,7 +118,7 @@ export default function AccountProfilePage() {
       )}
 
       {/* Profile Information Section */}
-      <div className="bg-white border border-border-subtle rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+      <div className="space-y-4 rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6">
         <h2 className="font-semibold text-base text-slate-900 flex items-center gap-2 border-b border-border-subtle pb-3">
           <MdPerson size={20} className="text-primary" /> Personal Details
         </h2>
@@ -243,7 +243,7 @@ export default function AccountProfilePage() {
       </div>
 
       {/* Security Section (Change Password) */}
-      <div className="bg-white border border-border-subtle rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+      <div className="space-y-4 rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6">
         <h2 className="font-semibold text-base text-slate-900 flex items-center gap-2 border-b border-border-subtle pb-3">
           <MdLock size={20} className="text-primary" /> Security & Password
         </h2>

@@ -28,7 +28,7 @@ export default function WishlistPage() {
   }, [emptyPastFirst, lastPage]);
 
   const shell = (children: React.ReactNode) => (
-    <div className="container mx-auto px-3 pb-16 pt-32">
+    <div className="container mx-auto px-3 pb-16 pt-24 sm:px-4 sm:pt-28">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-secondary">My Wishlist</h1>
         <p className="mt-1 text-slate-500">Products you&apos;ve saved for later.</p>
@@ -39,7 +39,7 @@ export default function WishlistPage() {
 
   if (!isLoggedIn) {
     return shell(
-      <div className="rounded-xl border border-dashed py-20 text-center border-border-subtle">
+      <div className="rounded-2xl border border-dashed border-border-subtle bg-white px-5 py-20 text-center">
         <p className="mb-4 text-slate-600">Log in to see and manage your wishlist.</p>
         <Link
           href={`/account/login?callbackUrl=${encodeURIComponent("/wishlist")}`}
@@ -80,7 +80,7 @@ export default function WishlistPage() {
 
   if (entries.length === 0) {
     return shell(
-      <div className="rounded-xl border border-dashed py-20 text-center text-slate-500 border-border-subtle">
+      <div className="rounded-2xl border border-dashed border-border-subtle bg-white px-5 py-20 text-center text-slate-500">
         <p className="mb-4">Your wishlist is empty. Tap the heart on any product to save it here.</p>
         <Link
           href="/products"
@@ -94,7 +94,7 @@ export default function WishlistPage() {
 
   return shell(
     <>
-      <div className={`grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4 ${isFetching ? "opacity-60" : ""}`}>
+      <div className={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 ${isFetching ? "opacity-60" : ""}`}>
         {entries.map((entry) =>
           entry.available && entry.product ? (
             <div key={entry.id} className="flex flex-col gap-2">

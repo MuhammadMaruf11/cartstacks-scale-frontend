@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useQuery } from "@tanstack/react-query";
@@ -53,17 +53,54 @@ export default function QuickViewModal({
   productId: string;
   onClose: () => void;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   // Top-level overlay behaviour: lock page scroll while open (restored on
   // unmount — close button, backdrop, Escape or parent unmount) and close on
   // Escape. The modal itself is portalled to <body> below.
   useBodyScrollLock(true);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !dialogRef.current.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, []);
+
+  useEffect(() => {
+    previousFocusRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    closeButtonRef.current?.focus();
+    return () => {
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
+    };
+  }, []);
 
   const { addItem } = useCartStore();
   const { setItem: setBuyNowItem } = useBuyNowStore();
@@ -191,16 +228,19 @@ export default function QuickViewModal({
   if (typeof document === "undefined") return null;
   return createPortal(
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Quick view"
-      className="fixed inset-0 z-10000 flex items-center justify-center p-4"
+      className="fixed inset-0 z-10000 flex items-center justify-center p-3 sm:p-4"
     >
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-lg rounded-xl bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain">
+      <div className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl bg-white p-4 shadow-2xl motion-reduce:transition-none sm:p-6">
         <button
+          ref={closeButtonRef}
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 rounded-full p-1 bg-primary text-white hover:opacity-80 transition"
+          className="absolute right-3 top-3 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary text-white transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:right-4 sm:top-4"
           aria-label="Close quick view"
         >
           <HiX size={20} />
@@ -243,9 +283,9 @@ export default function QuickViewModal({
                 </Link>
                 {displayPrice !== undefined && (
                   <div className="mt-1 flex items-center gap-2">
-                    <span className="text-lg font-bold">৳{displayPrice}</span>
+                  <span className="text-lg font-bold">৳{displayPrice.toLocaleString("en-BD")}</span>
                     {regularPrice !== undefined && regularPrice > displayPrice && (
-                      <span className="text-slate-400 line-through text-sm">৳{regularPrice}</span>
+                      <span className="text-sm text-slate-400 line-through">৳{regularPrice.toLocaleString("en-BD")}</span>
                     )}
                   </div>
                 )}
@@ -281,13 +321,14 @@ export default function QuickViewModal({
 
             {selectedVariation && availableStock > 0 && (
               <div className="py-4">
-                <p className="text-sm font-medium text-slate-700 mb-2">Quantity</p>
-                <div className="inline-flex items-center border border-border-subtle rounded-md">
+                <p id="quick-view-quantity-label" className="mb-2 text-sm font-medium text-slate-700">Quantity</p>
+                <div role="group" aria-labelledby="quick-view-quantity-label" className="inline-flex items-center rounded-lg border border-border-subtle">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     disabled={quantity <= 1}
-                    className="w-9 h-9 flex items-center justify-center text-lg disabled:opacity-40"
+                    aria-label="Decrease quantity"
+                    className="flex h-10 w-10 items-center justify-center text-lg focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40"
                   >
                     −
                   </button>
@@ -296,7 +337,8 @@ export default function QuickViewModal({
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(availableStock, q + 1))}
                     disabled={quantity >= availableStock}
-                    className="w-9 h-9 flex items-center justify-center text-lg disabled:opacity-40"
+                    aria-label="Increase quantity"
+                    className="flex h-10 w-10 items-center justify-center text-lg focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40"
                   >
                     +
                   </button>
@@ -308,7 +350,7 @@ export default function QuickViewModal({
               <button
                 onClick={handleAddToCart}
                 disabled={!selectedVariation || availableStock <= 0}
-                className="flex-1 rounded-md bg-primary py-3.5 font-semibold text-white transition hover:bg-orange-700 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex-1 rounded-xl bg-primary py-3.5 font-semibold text-white transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {variations.length === 0 || (axes.length === 0 && variations.length > 1)
                   ? "Unavailable"
@@ -324,7 +366,7 @@ export default function QuickViewModal({
               <button
                 onClick={handleBuyNow}
                 disabled={!selectedVariation || availableStock <= 0}
-                className="flex-1 rounded-md border-2 border-secondary py-3.5 font-semibold text-secondary transition hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex-1 rounded-xl border-2 border-secondary py-3.5 font-semibold text-secondary transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Buy Now
               </button>

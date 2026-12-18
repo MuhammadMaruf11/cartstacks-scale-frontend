@@ -111,7 +111,7 @@ export default function AccountDashboardPage() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Header section */}
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-secondary">
@@ -130,13 +130,13 @@ export default function AccountDashboardPage() {
       )}
 
       {/* Stat Cards Section */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
             <div
               key={card.label}
-              className={`relative overflow-hidden rounded-2xl p-4 transition-all duration-200 border ${
+              className={`relative overflow-hidden rounded-2xl border p-4 transition-colors duration-200 sm:p-5 ${
                 card.highlight
                   ? "bg-primary text-white border-primary shadow-sm"
                   : "bg-white text-slate-800 border-border-subtle hover:border-border-subtle shadow-xs"
@@ -176,7 +176,7 @@ export default function AccountDashboardPage() {
       </div>
 
       {/* Recent Orders Section */}
-      <div className="bg-white border border-border-subtle rounded-2xl p-5 sm:p-6 shadow-xs">
+      <div className="rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6">
         <div className="flex items-center justify-between mb-5 pb-3 border-b border-border-subtle">
           <div>
             <h2 className="font-semibold text-base sm:text-lg text-slate-900">

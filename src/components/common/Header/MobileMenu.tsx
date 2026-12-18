@@ -4,6 +4,7 @@ import { Drawer, Collapse, Select } from "antd";
 import { MenuOutlined, CloseOutlined, DownOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface MobileMenuProps {
   // Language props are optional: the Homepage header is English-only and
@@ -29,7 +30,7 @@ function MobileCategoryNode({
     return (
       <Link
         href={`/categories/${node.slug}`}
-        className="py-2 text-sm text-black! hover:underline"
+        className="min-h-11 rounded-md py-3 text-sm text-text-secondary transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         onClick={onNavigate}
       >
         {node.name}
@@ -43,12 +44,12 @@ function MobileCategoryNode({
       items={[
         {
           key: node.slug,
-          label: <span className="font-normal text-black">{node.name}</span>,
+          label: <span className="font-medium text-text-secondary">{node.name}</span>,
           children: (
             <div className="flex flex-col pl-3">
               <Link
                 href={`/categories/${node.slug}`}
-                className="py-2 text-sm text-black! underline"
+                className="min-h-11 rounded-md py-3 text-sm font-medium text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 onClick={onNavigate}
               >
                 All {node.name}
@@ -77,55 +78,105 @@ export default function MobileMenu({
   menuItems,
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const primaryLinks = [
+    { href: "/", label: "Home" },
+    { href: "/products", label: "All products" },
+    { href: "/flash-sale", label: "Flash deals" },
+    { href: "/shops", label: "Shops" },
+    { href: "/campaign", label: "Campaign" },
+    { href: "/contact", label: "Customer care" },
+  ];
 
   return (
     <>
-      <button className="lg:hidden text-2xl" onClick={() => setOpen(true)}>
-        <MenuOutlined />
+      <button
+        type="button"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-xl text-text-secondary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+        onClick={() => setOpen(true)}
+        aria-label="Open store menu"
+        aria-expanded={open}
+      >
+        <MenuOutlined aria-hidden="true" />
       </button>
 
       <Drawer
         title={
-          <div className="flex justify-between items-center w-full font-bold">
-            Menu
-            <CloseOutlined onClick={() => setOpen(false)} />
+          <div className="flex w-full items-center justify-between">
+            <span className="text-base font-semibold text-text-secondary">Store menu</span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close store menu"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <CloseOutlined aria-hidden="true" />
+            </button>
           </div>
         }
         placement="left"
         closable={false}
         onClose={() => setOpen(false)}
         open={open}
-        size={300}
-        className="mobile-drawer"
+        size={320}
+        className="mobile-drawer storefront-mobile-drawer"
       >
-        {/* Categories of ANY depth: every node with children expands to reveal them. */}
-        <div className="flex flex-col">
-          {menuItems.map((menu) => (
-            <MobileCategoryNode key={menu.slug} node={menu} onNavigate={() => setOpen(false)} />
-          ))}
+        <nav aria-label="Store navigation" className="px-4 py-3">
+          <ul className="grid grid-cols-2 gap-2">
+            {primaryLinks.map(({ href, label }) => {
+              const active = pathname === href;
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      active
+                        ? "bg-primary/10 text-primary"
+                        : "text-text-secondary hover:bg-surface-muted"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="border-t border-border-subtle px-4 pb-3 pt-4">
+          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">
+            Browse categories
+          </h2>
+          <nav aria-label="Product categories" className="flex flex-col">
+            {menuItems.map((menu) => (
+              <MobileCategoryNode key={menu.slug} node={menu} onNavigate={() => setOpen(false)} />
+            ))}
+          </nav>
         </div>
 
         {lang && setLang && (
-        <div className="flex items-center justify-between text-black! py-2 border-b border-[#f0f0f0]">
-          <Select
-            className="w-full"
-            value={lang}
-            onChange={(value) => setLang(value)}
-            variant="borderless"
-            prefix={lang === "en" ? enIcon : bnIcon}
-            suffixIcon={<DownOutlined />}
-            options={[
-              {
-                value: "en",
-                label: "English",
-              },
-              {
-                value: "bn",
-                label: "Bangla",
-              },
-            ]}
-          />
-        </div>
+          <div className="flex items-center justify-between border-b border-border-subtle py-2 text-text-secondary">
+            <Select
+              className="w-full"
+              value={lang}
+              onChange={(value) => setLang(value)}
+              variant="borderless"
+              prefix={lang === "en" ? enIcon : bnIcon}
+              suffixIcon={<DownOutlined />}
+              options={[
+                {
+                  value: "en",
+                  label: "English",
+                },
+                {
+                  value: "bn",
+                  label: "Bangla",
+                },
+              ]}
+            />
+          </div>
         )}
       </Drawer>
     </>

@@ -302,19 +302,19 @@ export default function CheckoutComp() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-bg">
-      <div className="container mx-auto px-4 max-w-7xl">
+    <div className="min-h-screen bg-surface-bg pb-12">
+      <div className="container mx-auto max-w-7xl px-3 pt-6 sm:px-5 sm:pt-8 lg:px-6">
         {/* Page Header */}
-        <div className="mb-8 text-center md:text-left">
+        <div className="mb-6 sm:mb-8 text-center md:text-left">
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-secondary">
             Checkout
           </h1>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 items-start gap-5 sm:gap-7 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Cart Summary */}
           <div className="lg:col-span-6 xl:col-span-5 space-y-6 lg:sticky lg:top-28">
-            <div className="bg-white rounded-2xl border border-border-subtle shadow-xs p-6 overflow-hidden">
+            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6">
               <div className="flex items-center gap-2 pb-4 mb-6 border-b border-slate-100">
                 <ShoppingOutlined className="text-lg text-primary" />
                 <h2 className="text-lg font-bold text-slate-800">
@@ -364,12 +364,12 @@ export default function CheckoutComp() {
 
           {/* Right Column: Shipping & Payment Form */}
           <div className="lg:col-span-6 xl:col-span-7">
-            <div className="bg-white rounded-2xl border border-border-subtle shadow-xs p-6 md:p-8">
+            <div className="rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6 md:p-8">
               <div className="flex items-center gap-2 pb-4 mb-6 border-b border-slate-100">
                 <div className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary text-white text-xs font-bold">
                   2
                 </div>
-                <h2 className="text-xl font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-foreground sm:text-xl">
                   Shipping & Payment Details
                 </h2>
               </div>

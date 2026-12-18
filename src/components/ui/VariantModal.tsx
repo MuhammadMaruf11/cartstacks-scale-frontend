@@ -2,6 +2,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 import { HiX } from "react-icons/hi";
 import Image from "next/image";
 import toast from "react-hot-toast";
@@ -52,6 +53,57 @@ export default function VariantModal({
   onClose,
   item,
 }: VariantModalProps) {
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!isOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        previousFocusRef.current?.focus();
+        previousFocusRef.current = null;
+      }
+      return;
+    }
+
+    wasOpenRef.current = true;
+    previousFocusRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab" || !modalRef.current) return;
+      const focusable = Array.from(
+        modalRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !modalRef.current.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !modalRef.current.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
   const { updateItemVariation } = useCartStore();
   const { data: productData, isLoading } = useQuery({
     queryKey: ["product-variant-options", item?.productId],
@@ -127,7 +179,7 @@ export default function VariantModal({
   };
 
   return (
-    <div className="fixed inset-0 z-10000 flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-10000 flex items-center justify-center p-3 sm:p-4">
       {/* Backdrop Overlay */}
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -135,13 +187,22 @@ export default function VariantModal({
       />
 
       {/* Modal Content Box */}
-      <div className="relative w-full max-w-md rounded-xl bg-white p-6 shadow-2xl transition-all animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
+      <div
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-variant-modal-title"
+        className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl transition-all animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none motion-reduce:transition-none sm:p-6"
+      >
         {/* Header */}
         <div className="flex items-center justify-between pb-4">
-          <h2 className="text-xl font-bold text-secondary">Edit Variant</h2>
+          <h2 id="cart-variant-modal-title" className="text-xl font-bold text-secondary">Edit Variant</h2>
           <button
+            ref={closeButtonRef}
+            type="button"
             onClick={onClose}
-            className="rounded-full p-1  bg-primary text-white hover:opacity-80 transition"
+            aria-label="Close variant options"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary text-white transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <HiX size={20} />
           </button>
@@ -154,7 +215,7 @@ export default function VariantModal({
               src={selectedVariation?.image || item.image}
               alt={item.name}
               fill
-              className="object-cover"
+                className="object-contain p-1"
             />
           </div>
           <div className="flex flex-col justify-center">
@@ -162,8 +223,8 @@ export default function VariantModal({
               {item.name}
             </h3>
             <div className="mt-1 flex items-center gap-2">
-              <span className="text-lg font-bold text-red-500">
-                ৳{displayPrice}
+                <span className="text-lg font-bold text-primary">
+                ৳{displayPrice.toLocaleString("en-BD")}
               </span>
             </div>
             {/* STOCK-DISPLAY CONSISTENCY — never the exact number, only

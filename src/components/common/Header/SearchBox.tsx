@@ -44,12 +44,12 @@ export default function SearchBox({ className, inputClassName, ifPrefix, ifSuffi
     ? results.map((product: any) => ({
         value: product.slug,
         label: (
-          <div className="flex items-center gap-2 py-1">
+            <div className="flex min-w-0 items-center gap-2 py-1">
             {product.thumbnail && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={product.thumbnail} alt={product.name} className="w-8 h-8 object-cover rounded" />
+              <img src={product.thumbnail} alt="" className="h-8 w-8 shrink-0 rounded object-cover" />
             )}
-            <span>{product.name}</span>
+            <span className="line-clamp-2 min-w-0 break-words text-sm">{product.name}</span>
           </div>
         ),
       }))
@@ -69,7 +69,7 @@ export default function SearchBox({ className, inputClassName, ifPrefix, ifSuffi
   if (variant === "home") {
     return (
       <div
-        className={`flex items-center overflow-hidden rounded-xl border-2 border-secondary/20 bg-surface-bg ${className ?? ""}`}
+        className={`flex min-h-11 items-center overflow-hidden rounded-xl border border-border-subtle bg-white transition-shadow focus-within:border-primary/50 focus-within:shadow-[0_0_0_3px_rgb(236_79_17/0.12)] ${className ?? ""}`}
       >
         <AutoComplete
           className="min-w-0 flex-1"
@@ -88,7 +88,7 @@ export default function SearchBox({ className, inputClassName, ifPrefix, ifSuffi
             variant="borderless"
             aria-label="Search products"
             placeholder={placeholder || "Search products..."}
-            className="h-9 bg-transparent! text-[13px]! text-primary!"
+            className="h-11 bg-transparent! px-3 text-sm! text-text-secondary!"
             onPressEnter={submitSearch}
           />
         </AutoComplete>
@@ -96,7 +96,7 @@ export default function SearchBox({ className, inputClassName, ifPrefix, ifSuffi
           type="button"
           onClick={submitSearch}
           aria-label="Search"
-          className="flex h-9 shrink-0 items-center justify-center bg-primary px-4 text-white transition-colors hover:bg-orange-700"
+          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center bg-primary px-4 text-white transition-colors hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
         >
           <SearchOutlined />
         </button>

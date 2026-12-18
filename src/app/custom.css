@@ -60,7 +60,8 @@ a {
 /* মেনু হেডারের বর্ডার এবং প্যাডিং */
 .mobile-drawer .ant-collapse-header {
   border-bottom: 1px solid #f0f0f0 !important;
-  padding: 8px 15px !important;
+  min-height: 44px !important;
+  padding: 10px 15px !important;
   font-size: 15px !important;
 }
 

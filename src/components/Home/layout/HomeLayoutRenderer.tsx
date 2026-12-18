@@ -429,10 +429,13 @@ function renderSection(s: HomeSectionInstance, data: HomeData): ReactNode {
 export default async function HomeLayoutRenderer({
   layout,
   mode,
+  presentation = "default",
 }: {
   layout: HomeLayout;
   /** live = public "/" (enabled sections only); builder = admin preview. */
   mode: "live" | "builder";
+  /** Public-home presentation. Other live previews and builder output keep their existing styling. */
+  presentation?: "default" | "storefront";
 }) {
   // Live: enabled AND inside the section's optional schedule window.
   // The preview shows everything.
@@ -446,20 +449,37 @@ export default async function HomeLayoutRenderer({
       : layout.sections;
 
   const data = await loadHomeData(sections);
+  const isStorefrontHome = mode === "live" && presentation === "storefront";
 
   return (
     // pt-27 clears the fixed header whichever section ends up first.
     <div
-      className="flex flex-col gap-6 bg-surface-bg pb-8 pt-27"
+      className={`flex flex-col bg-surface-bg pb-8 pt-27 ${
+        isStorefrontHome ? "storefront-home gap-8 sm:gap-10" : "gap-6"
+      }`}
       {...(mode === "builder" ? { "data-home-layout": "" } : {})}
     >
       {sections.map((s, index) => {
         const node = renderSection(s, data);
 
-        return mode === "builder" ? (
-          <BuilderFrame key={s.id} section={s} index={index}>
+        if (mode === "builder") {
+          return (
+            <BuilderFrame key={s.id} section={s} index={index}>
+              {node}
+            </BuilderFrame>
+          );
+        }
+
+        if (node === null) return null;
+
+        return isStorefrontHome ? (
+          <div
+            key={s.id}
+            className="storefront-home-section"
+            data-home-section={s.type}
+          >
             {node}
-          </BuilderFrame>
+          </div>
         ) : (
           <Fragment key={s.id}>{node}</Fragment>
         );

@@ -71,20 +71,20 @@ export default function Header() {
     isClient && Array.isArray(wishlistIds) ? wishlistIds.length : 0;
 
   const linkBase =
-    "flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1.5 transition-colors hover:bg-surface-muted hover:text-secondary";
+    "flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 transition-colors hover:bg-surface-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-60 border-b border-border-subtle bg-white text-primary shadow-xs">
+    <header className="fixed inset-x-0 top-0 z-60 border-b border-border-subtle bg-white/95 text-primary shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/95">
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
 
-      <div className="mx-auto grid h-14 max-w-430 grid-cols-[1fr_auto_1fr] items-center gap-3 px-4">
+      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 sm:gap-4 sm:px-5 lg:px-6">
         {/* Left: menu (mobile) + search */}
         <div className="flex min-w-0 items-center gap-3">
-          <div className="text-primary [&_button]:text-primary">
+          <div className="text-primary">
             <MobileMenu menuItems={navItems} />
           </div>
           {showSearchBar && (
-            <div className="hidden w-full max-w-xs sm:block">
+            <div className="hidden w-full max-w-sm sm:block">
               <SearchBox variant="home" placeholder={searchPlaceholder} />
             </div>
           )}
@@ -93,7 +93,7 @@ export default function Header() {
         {/* Centre: logo */}
         <Link
           href="/"
-          className="flex shrink-0 items-center rounded-lg px-3 py-1"
+          className="flex shrink-0 items-center rounded-lg px-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           aria-label={basicInfo?.siteName || "Home"}
         >
           <Image
@@ -102,11 +102,11 @@ export default function Header() {
               headerConfig?.logoUrl ||
               "/images/logo/logo.png"
             }
-            alt={basicInfo?.siteName || "logo"}
-            width={100}
-            height={36}
+            alt={basicInfo?.siteName || "CartStacks Scale"}
+            width={120}
+            height={44}
             priority
-            className=""
+            className="h-8 w-auto max-w-24 object-contain sm:h-10 sm:max-w-32"
           />
         </Link>
 
@@ -117,16 +117,18 @@ export default function Header() {
               type="button"
               onClick={() => setIsSearchOpen((v) => !v)}
               aria-label={isSearchOpen ? "Close search" : "Open search"}
-              className="rounded-lg p-2 text-xl text-text-secondary hover:bg-surface-muted sm:hidden"
+              aria-expanded={isSearchOpen}
+              aria-controls="storefront-search-panel"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-xl text-text-secondary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:hidden"
             >
-              {isSearchOpen ? <MdClose /> : <MdSearch />}
+              {isSearchOpen ? <MdClose aria-hidden="true" /> : <MdSearch aria-hidden="true" />}
             </button>
           )}
 
           <Link
             href="/account"
             title={customer?.hasName ? customer.label : "My Account"}
-            className="hidden items-center gap-2 rounded-lg px-2 py-1.5 text-text-secondary transition-colors hover:bg-surface-muted hover:text-secondary md:flex"
+            className="hidden min-h-11 items-center gap-2 rounded-xl px-2 py-1.5 text-text-secondary transition-colors hover:bg-surface-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:flex"
           >
             <HeaderAccountAvatar
               image={customer?.image}
@@ -145,7 +147,7 @@ export default function Header() {
           <Link
             href="/account"
             aria-label={customer?.hasName ? `${customer.label} - My account` : "My account"}
-            className="rounded-lg p-2 text-2xl text-text-secondary hover:bg-surface-muted md:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-2xl text-text-secondary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
           >
             <HeaderAccountAvatar
               image={customer?.image}
@@ -158,7 +160,7 @@ export default function Header() {
             href="/wishlist"
             aria-label="Wishlist"
             title="Wishlist"
-            className="relative hidden items-center gap-1.5 rounded-lg px-2 py-1.5 text-text-secondary transition-colors hover:bg-surface-muted hover:text-primary sm:flex"
+            className="relative hidden min-h-11 items-center gap-1.5 rounded-xl px-2 py-1.5 text-text-secondary transition-colors hover:bg-surface-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex"
           >
             <span className="relative flex items-center justify-center">
               <MdFavoriteBorder className="text-[22px]" />
@@ -182,7 +184,7 @@ export default function Header() {
             type="button"
             onClick={() => setIsCartOpen(true)}
             aria-label="Open cart"
-            className="flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/10 px-2.5 py-1.5 text-primary transition-colors hover:bg-primary/15 sm:px-3"
+            className="flex min-h-11 items-center gap-2 rounded-xl border border-primary/20 bg-primary/10 px-2.5 py-1.5 text-primary transition-colors hover:bg-primary/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-3"
           >
             <span className="relative flex items-center justify-center">
               <MdShoppingBag className="text-[22px]" />
@@ -197,7 +199,7 @@ export default function Header() {
                 Total
               </span>
               <span className="text-[12px] font-extrabold">
-                ৳{cartTotal.toLocaleString("en-IN")}
+                ৳{cartTotal.toLocaleString("en-BD")}
               </span>
             </span>
           </button>
@@ -206,48 +208,51 @@ export default function Header() {
 
       {/* Mobile search panel */}
       {showSearchBar && isSearchOpen && (
-        <div className="border-t border-border-subtle bg-white p-3 sm:hidden">
+        <div id="storefront-search-panel" className="border-t border-border-subtle bg-white px-4 py-3 shadow-sm sm:hidden">
           <SearchBox variant="home" placeholder={searchPlaceholder} />
         </div>
       )}
 
       {/* Secondary navigation */}
       <nav
-        aria-label="Primary"
-        className="no-scrollbar h-10 overflow-x-auto border-t border-border-subtle bg-white/95"
+        aria-label="Main store navigation"
+        className="no-scrollbar h-11 overflow-x-auto border-t border-border-subtle bg-white"
       >
-        <div className="mx-auto flex h-full max-w-430 items-center gap-1 whitespace-nowrap px-4 text-[12px] font-semibold text-text-secondary md:gap-2 lg:justify-center">
+        <div className="mx-auto flex h-full max-w-7xl items-center gap-1 whitespace-nowrap px-3 text-xs font-medium text-text-secondary sm:px-5 md:gap-2 lg:justify-center lg:px-6">
           <Link
             href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
             className={`${linkBase} font-bold ${
               pathname === "/"
-                ? "text-primary font-bold"
+                ? "bg-primary/10 text-primary"
                 : "text-text-secondary"
             }`}
           >
-            <MdHome className="text-base" /> Home
+            <MdHome aria-hidden="true" className="text-base" /> Home
           </Link>
 
           <Link
             href="/products"
+            aria-current={pathname === "/products" ? "page" : undefined}
             className={`${linkBase} ${
               pathname === "/products"
-                ? "text-primary font-bold"
+                ? "bg-primary/10 text-primary"
                 : "text-text-secondary"
             }`}
           >
-            <MdCategory className="text-base text-secondary" /> All Products
+            <MdCategory aria-hidden="true" className="text-base text-secondary" /> All Products
           </Link>
 
           <Link
             href="/flash-sale"
+            aria-current={pathname === "/flash-sale" ? "page" : undefined}
             className={`${linkBase} ${
               pathname === "/flash-sale"
-                ? "text-badge-flash font-bold"
+                ? "bg-orange-50 text-badge-flash"
                 : "text-text-secondary hover:bg-orange-50"
             }`}
           >
-            <MdBolt className="text-base" /> Flash Deals
+            <MdBolt aria-hidden="true" className="text-base" /> Flash Deals
           </Link>
 
           {navItems.slice(0, NAV_CATEGORY_LIMIT).map((item) => {
@@ -257,6 +262,7 @@ export default function Header() {
               <Link
                 key={item.slug}
                 href={categoryHref}
+                aria-current={isActive ? "page" : undefined}
                 className={`${linkBase} ${
                   isActive ? "text-primary font-bold" : "text-text-secondary"
                 }`}
@@ -268,37 +274,40 @@ export default function Header() {
 
           <Link
             href="/shops"
+            aria-current={pathname === "/shops" ? "page" : undefined}
             className={`${linkBase} ${
               pathname === "/shops"
-                ? "text-primary font-bold"
+                ? "bg-primary/10 text-primary"
                 : "text-text-secondary"
             }`}
           >
-            <MdStorefront className="text-base text-secondary" /> Shops
+            <MdStorefront aria-hidden="true" className="text-base text-secondary" /> Shops
           </Link>
 
           <Link
             href="/campaign"
+            aria-current={pathname === "/campaign" ? "page" : undefined}
             className={`${linkBase} ${
               pathname === "/campaign"
-                ? "text-primary font-bold"
+                ? "bg-primary/10 text-primary"
                 : "text-text-secondary"
             }`}
           >
-            <MdLocalShipping className="text-base text-secondary" /> Campaign
+            <MdLocalShipping aria-hidden="true" className="text-base text-secondary" /> Campaign
           </Link>
 
           <span className="mx-1 h-4 w-px shrink-0 bg-border-subtle" />
 
           <Link
             href="/contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
             className={`${linkBase} ${
               pathname === "/contact"
-                ? "text-primary font-bold"
+                ? "bg-primary/10 text-primary"
                 : "text-text-secondary"
             }`}
           >
-            <MdSupportAgent className="text-base" /> Customer Care
+            <MdSupportAgent aria-hidden="true" className="text-base" /> Customer Care
           </Link>
         </div>
       </nav>

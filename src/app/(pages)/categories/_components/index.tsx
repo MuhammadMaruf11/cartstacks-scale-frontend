@@ -113,19 +113,19 @@ export default function ProductComp({
   const totalPages = meta?.totalPages ?? 1;
 
   const pageBtn =
-    "flex h-9 min-w-9 items-center justify-center rounded-lg border border-border-subtle px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "flex h-10 min-w-10 items-center justify-center rounded-lg border border-border-subtle bg-white px-3 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
   const toggleBtn = (on: boolean) =>
-    `rounded-md p-1.5 transition focus-visible:outline-2 focus-visible:outline-primary ${
+    `rounded-md p-2 transition focus-visible:outline-2 focus-visible:outline-primary ${
       on ? "bg-secondary text-white" : "text-text-muted hover:bg-surface-muted"
     }`;
   const linkCls = "block rounded-md px-2 py-1 text-text-secondary transition hover:bg-surface-muted hover:text-primary";
 
   return (
-    <div className="container mx-auto px-3 pb-16">
-      <div className="grid gap-6 md:grid-cols-12 md:gap-8">
+    <div className="container mx-auto px-3 pb-16 pt-2 sm:px-4 sm:pt-4">
+      <div className="grid gap-5 md:grid-cols-12 md:gap-7">
         {/* Sidebar — real category hierarchy only, no hardcoded categories/brands */}
         <aside className={`min-w-0 md:col-span-3 ${filters ? "hidden md:block" : ""}`}>
-          <div className="rounded-xl border border-border-subtle bg-white p-4 shadow-xs md:sticky md:top-36">
+          <div className="rounded-2xl border border-border-subtle bg-white p-4 shadow-xs md:sticky md:top-36 md:p-5">
             {sidebar ? (
               sidebar
             ) : (
@@ -173,10 +173,10 @@ export default function ProductComp({
 
         {/* Main content */}
         <div className="min-w-0 md:col-span-9">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-white px-4 py-3 shadow-xs">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-white px-3 py-3 shadow-xs sm:px-4">
             {filters && <MobileFilterDrawer {...filters} onApply={handleApplyFilters} pending={isPending} />}
             <div className="flex items-center gap-2 text-sm text-text-secondary">
-              <span>Show</span>
+                <span className="hidden sm:inline">Show</span>
               <Select
                 size="small"
                 aria-label="Products per page"
@@ -185,7 +185,7 @@ export default function ProductComp({
                 options={PAGE_SIZE_OPTIONS.map((n) => ({ value: n, label: n }))}
                 className="w-20"
               />
-              <span>per page</span>
+              <span className="hidden sm:inline">per page</span>
             </div>
 
             <div className="flex items-center gap-3 sm:gap-4">
@@ -202,7 +202,7 @@ export default function ProductComp({
               </div>
 
               <div className="flex items-center gap-2 text-sm">
-                <span className="text-text-secondary">Sort</span>
+                <span className="hidden text-text-secondary sm:inline">Sort</span>
                 <Select
                   size="small"
                   aria-label="Sort products"
@@ -228,7 +228,7 @@ export default function ProductComp({
             {loadError ? (
               <LoadError message="We couldn't load products right now." retryHref={buildUrl({})} />
             ) : products.length === 0 ? (
-              <div data-testid="products-empty" className="rounded-xl border border-dashed border-border-subtle bg-white py-20 text-center text-text-muted">
+              <div data-testid="products-empty" className="rounded-2xl border border-dashed border-border-subtle bg-white px-5 py-20 text-center text-text-muted">
                 {activeFilterCount > 0 ? (
                   <>
                     <p>No products match your filters.</p>
@@ -245,7 +245,7 @@ export default function ProductComp({
                 )}
               </div>
             ) : (
-              <div className={`grid ${gridColsClass} gap-3 md:gap-5`}>
+              <div className={`grid ${gridColsClass} gap-3 sm:gap-4 lg:gap-5`}>
                 {products.map((product) => (
                   <ProductCard key={product.id ?? product.slug} product={product} />
                 ))}

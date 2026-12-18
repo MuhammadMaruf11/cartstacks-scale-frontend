@@ -78,10 +78,10 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
     // to avoid. The parent (pages) layout already establishes a real
     // flex-column chain (`flex flex-col min-h-screen` → `flex-1 flex
     // flex-col`), so this just needs to participate in it with `flex-1`.
-    <div className="flex-1 flex flex-col bg-surface-bg pt-28">
-      <div className="container mx-auto px-4 py-8 flex flex-col md:flex-row gap-6 flex-1 w-full">
+    <div className="flex flex-1 flex-col bg-surface-bg pt-24 sm:pt-28">
+      <div className="container mx-auto flex w-full flex-1 flex-col gap-4 px-3 py-5 sm:gap-6 sm:px-5 sm:py-8 md:flex-row lg:px-6">
         <AccountSidebar />
-        <div className="flex-1 min-w-0">{children}</div>
+        <div className="min-w-0 flex-1">{children}</div>
       </div>
     </div>
   );

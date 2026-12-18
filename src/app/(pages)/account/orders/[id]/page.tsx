@@ -144,7 +144,7 @@ export default function OrderDetailPage({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Back button & Order Header */}
       <div>
         <Link
@@ -251,7 +251,7 @@ export default function OrderDetailPage({
       </div>
 
       {/* Grid: Delivery Info & Payment Status */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Delivery Details */}
         <div className="bg-white border border-border-subtle rounded-2xl p-5 shadow-xs space-y-3">
           <h2 className="font-semibold text-base text-slate-900 flex items-center gap-2 border-b border-border-subtle pb-2.5">

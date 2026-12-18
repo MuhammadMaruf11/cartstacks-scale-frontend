@@ -41,7 +41,7 @@ export default function HomeSectionHeader({
   showLinkChevron = true,
 }: HomeSectionHeaderProps) {
   return (
-    <div className="flex items-center justify-between gap-3 px-4">
+    <div className="home-section-heading flex items-center justify-between gap-3 px-4">
       <div className="flex min-w-0 items-center gap-2">
         {icon &&
           (tileClassName ? (
