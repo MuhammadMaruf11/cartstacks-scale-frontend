@@ -1,0 +1,214 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { HiX } from "react-icons/hi";
+import Image from "next/image";
+import toast from "react-hot-toast";
+import { useCartStore } from "@/store/cart.store";
+import { getProductByIdClient } from "@/services/productService";
+import {
+  PublicAttributeValue,
+  useVariantSelection,
+  variantLabel,
+} from "@/lib/variantSelection";
+import VariantPicker from "./VariantPicker";
+
+// CART VARIANT EDIT FIX (see latest audit, item 1 — HIGH PRIORITY): this
+// modal previously only supported a single "size" axis (color-only and
+// color+size products had no way to be edited correctly), matched the
+// current cart line back to a "selected size" purely by comparing against
+// the free-text `item.variant` label, and on save only ever changed that
+// label — never the cart line's actual `productVariationId`/price/image/
+// weight (see cart.store.ts's updateItemVariation for the full story). The
+// customer could edit "Black / M" to display "White / L" while the order
+// that got submitted still referenced Black/M's id, price and stock.
+//
+// This now mirrors QuickViewModal.tsx's variation-resolution exactly:
+// every axis the product actually has (color and/or size) must be
+// explicitly selected before a real variation is considered resolved, and
+// only that real variation object's own data is ever submitted.
+interface Variation {
+  id: string;
+  sku?: string;
+  price: number;
+  salePrice?: number | null;
+  effectivePrice?: number;
+  image?: string | null;
+  weight?: number | null;
+  // DYNAMIC ATTRIBUTE ENGINE: replaces the old color/size fields.
+  attributeValues?: PublicAttributeValue[] | null;
+  inventory?: { quantity: number } | null;
+}
+
+interface VariantModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  item: any;
+}
+
+export default function VariantModal({
+  isOpen,
+  onClose,
+  item,
+}: VariantModalProps) {
+  const { updateItemVariation } = useCartStore();
+  const { data: productData, isLoading } = useQuery({
+    queryKey: ["product-variant-options", item?.productId],
+    queryFn: () => getProductByIdClient(item.productId),
+    enabled: isOpen && !!item?.productId,
+  });
+  const product = productData?.data ?? productData;
+  const variations: Variation[] = product?.variations ?? [];
+
+  // Initialise from the cart line's REAL current variation (matched by
+  // productVariationId, not by parsing the label) and resolve the selection
+  // over whatever variation attributes this product uses.
+  const { axes, selection, select, selected: selectedVariation, missingAxes, isAvailable } =
+    useVariantSelection<Variation>(variations, isOpen ? item?.productVariationId : undefined);
+
+  if (!isOpen || !item) return null;
+
+  const availableStock = selectedVariation?.inventory?.quantity ?? 0;
+  const displayPrice = selectedVariation
+    ? Number(
+        selectedVariation.effectivePrice ??
+          selectedVariation.salePrice ??
+          selectedVariation.price,
+      )
+    : Number(item.price);
+
+  const handleUpdate = () => {
+    if (missingAxes.length > 0) {
+      toast.error(`Please select ${missingAxes[0].name.toLowerCase()} first!`);
+      return;
+    }
+    if (!selectedVariation) {
+      toast.error("This combination isn't available.");
+      return;
+    }
+    if (availableStock <= 0) {
+      toast.error("This variant is out of stock!");
+      return;
+    }
+
+    const oldUniqueId = item.productVariationId || `${item.sku}-${item.variant}`;
+    const label = variantLabel(selectedVariation, axes);
+
+    // Every field that identifies/prices this line is replaced together —
+    // see cart.store.ts's updateItemVariation for why this matters. The
+    // store itself is now authoritative on whether the resulting (possibly
+    // merged) quantity fits availableStock (FINAL V1 POLISH PASS, section
+    // 4) — checking only `item.quantity > availableStock` here would miss
+    // the case where the target variation is already a separate line in
+    // the cart.
+    const outcome = updateItemVariation(oldUniqueId, {
+      productVariationId: selectedVariation.id,
+      sku: selectedVariation.sku || product?.sku || product?.id || item.sku,
+      variant: label,
+      price: displayPrice,
+      image: selectedVariation.image || item.image,
+      weight: selectedVariation.weight ?? undefined,
+      availableStock,
+    });
+
+    if (outcome.finalQuantity <= 0) {
+      toast.error("This variant isn't available in that quantity.");
+      return;
+    }
+    if (outcome.capped) {
+      toast.success(
+        `Variant updated to ${label}. Quantity adjusted to ${outcome.finalQuantity} — only ${availableStock} available.`,
+      );
+    } else {
+      toast.success(`Variant updated to ${label}!`);
+    }
+    onClose();
+  };
+
+  return (
+    <div className="fixed inset-0 z-10000 flex items-center justify-center p-4">
+      {/* Backdrop Overlay */}
+      <div
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      {/* Modal Content Box */}
+      <div className="relative w-full max-w-md rounded-xl bg-white p-6 shadow-2xl transition-all animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
+        {/* Header */}
+        <div className="flex items-center justify-between pb-4">
+          <h2 className="text-xl font-bold text-secondary">Edit Variant</h2>
+          <button
+            onClick={onClose}
+            className="rounded-full p-1  bg-primary text-white hover:opacity-80 transition"
+          >
+            <HiX size={20} />
+          </button>
+        </div>
+
+        {/* Product Details Section */}
+        <div className="flex gap-4 border-b border-border-subtle pb-5 pt-2">
+          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-surface-bg border border-border-subtle">
+            <Image
+              src={selectedVariation?.image || item.image}
+              alt={item.name}
+              fill
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center">
+            <h3 className="text-sm font-semibold text-slate-800 line-clamp-1">
+              {item.name}
+            </h3>
+            <div className="mt-1 flex items-center gap-2">
+              <span className="text-lg font-bold text-red-500">
+                ৳{displayPrice}
+              </span>
+            </div>
+            {/* STOCK-DISPLAY CONSISTENCY — never the exact number, only
+                availability, same rule as everywhere else. */}
+            {selectedVariation && (
+              <span
+                className={`text-xs mt-1 ${availableStock > 0 ? "text-green-600" : "text-red-500"}`}
+              >
+                {availableStock > 0 ? "In Stock" : "Out of Stock"}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {isLoading ? (
+          <p className="text-sm text-slate-400 py-5">Loading options...</p>
+        ) : axes.length === 0 ? (
+          <p className="text-sm text-slate-400 py-5">
+            This product has no other variants to switch to.
+          </p>
+        ) : (
+          <div className="py-4">
+            <VariantPicker
+              axes={axes}
+              selection={selection}
+              onSelect={select}
+              isAvailable={isAvailable}
+              compact
+            />
+          </div>
+        )}
+
+        {/* Action Button */}
+        <button
+          onClick={handleUpdate}
+          disabled={!selectedVariation || availableStock <= 0}
+          className="w-full mt-2 rounded-md bg-[#112222] py-3.5 font-semibold text-white transition hover:bg-secondary disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          {!selectedVariation
+            ? "Select options"
+            : availableStock <= 0
+              ? "Out of Stock"
+              : "Update Variant"}
+        </button>
+      </div>
+    </div>
+  );
+}

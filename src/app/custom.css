@@ -1,0 +1,116 @@
+/* Text Selection Color Change to Primary */
+/* Dynamic Text Selection Color using Tailwind v4 Theme Variable */
+::selection {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.font-en {
+  font-family: var(--font-sans) !important;
+}
+
+.font-bn {
+  font-family: var(--font-bangla) !important;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  display: inline-flex;
+  height: 3rem;
+  width: 3rem;
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 250 252 / var(--tw-bg-opacity));
+}
+
+:where(.css-dev-only-do-not-override-ypkju9).ant-select-single:not(
+    .ant-select-customize
+  ).ant-select-open
+  .ant-select-content {
+  color: #fff;
+}
+
+button,
+a {
+  cursor: pointer;
+  margin-bottom: 0 !important;
+}
+
+.mobile-drawer .ant-drawer-body {
+  padding: 0 !important;
+}
+.mobile-drawer .ant-collapse-item {
+  border-bottom: 1px solid #f0f0f0 !important;
+}
+
+/* মেনু হেডারের বর্ডার এবং প্যাডিং */
+.mobile-drawer .ant-collapse-header {
+  border-bottom: 1px solid #f0f0f0 !important;
+  padding: 8px 15px !important;
+  font-size: 15px !important;
+}
+
+/* কন্টেন্ট এর ব্যাকগ্রাউন্ড সাদা এবং প্যাডিং ঠিক করা */
+.mobile-drawer .ant-collapse-content {
+  border-top: none !important;
+}
+.mobile-drawer .ant-collapse-content-box {
+  padding: 8px 15px !important;
+  background: #ffffff !important;
+}
+
+.mobile-drawer .ant-collapse-body {
+  padding-right: 0 !important;
+}
+
+.mobile-drawer
+  :where(.css-dev-only-do-not-override-ypkju9).ant-select-single:not(
+    .ant-select-customize
+  ).ant-select-open
+  .ant-select-content {
+  color: #000;
+}
+
+.ant-upload-list-item.ant-upload-list-item-undefined {
+  margin: 0 !important;
+  height: max-content !important;
+}
+.ant-upload-list-item-thumbnail {
+  width: max-content !important;
+  height: max-content !important;
+}
+
+.ant-upload-list-item.ant-upload-list-item-undefined {
+  width: 100px !important;
+  height: 100px !important;
+}
+
+a.ant-upload-list-item-thumbnail {
+  width: 100px !important;
+  height: 100px !important;
+}
+
+button.ant-btn.css-dev-only-do-not-override-ypkju9.css-var-root.ant-btn-default.ant-btn-color-default.ant-btn-variant-outlined {
+  margin-bottom: 20px;
+}
+
+
+.swiper-button-next, .swiper-button-prev {
+  svg {
+    width: 12px !important;
+  }
+}

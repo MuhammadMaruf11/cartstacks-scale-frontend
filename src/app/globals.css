@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), var(--font-bengali), sans-serif;
+  --color-primary: #ec4f11;
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+
+  /* Homepage redesign palette (additive — new token names only, nothing
+     above is changed). Used by the components in src/components/Home. */
+  --color-brand: #ff6600;
+  --color-secondary: #3d265f;
+  --color-tertiary: #006c49;
+  --color-surface-bg: #f8fafc;
+  --color-surface-muted: #f1f5f9;
+  --color-text-primary: #ec4f11;
+  --color-text-secondary: #3d265f;
+  --color-text-muted: #94a3b8;
+  --color-border-subtle: #e2e8f0;
+  --color-badge-discount: #ef4444;
+  --color-badge-flash: #ea580c;
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+
+  [data-theme="dark"] {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
+
+.ant-table-wrapper .ant-table {
+  min-width: 640px;
+}
+
+/* Admin: tables scroll inside their own card instead of widening the page. */
+
+
+/* ───────── Admin design system (P5.1) ─────────
+   Shared building blocks used by every /admin page. Built from the same
+   tokens as the storefront; antd components get the matching theme from
+   AdminTheme. */
+@layer components {
+  .admin-page-header {
+    @apply mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-white px-5 py-4 shadow-sm;
+  }
+  .admin-page-title {
+    @apply text-xl font-semibold leading-tight text-text-secondary sm:text-2xl;
+  }
+  .admin-page-desc {
+    @apply mt-1 text-sm text-text-secondary/70;
+  }
+  .admin-card {
+    @apply min-w-0 rounded-xl border border-border-subtle bg-white p-4 shadow-sm sm:p-6;
+  }
+  .admin-form-title {
+    @apply mb-5 border-b border-border-subtle pb-3 text-lg font-semibold text-text-secondary;
+  }
+  .admin-btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .admin-btn-primary {
+    @apply bg-primary text-white shadow-sm hover:bg-primary/90;
+  }
+  .admin-btn-secondary {
+    @apply border border-border-subtle bg-white text-text-secondary hover:bg-surface-muted;
+  }
+
+  /* antd surfaces inside the admin content area */
+  .admin-main .ant-table-wrapper .ant-table {
+    @apply rounded-lg;
+  }
+  .admin-main .ant-table-thead > tr > th {
+    @apply text-xs font-semibold uppercase tracking-wide;
+  }
+  .admin-main .ant-table-tbody > tr > td {
+    @apply text-text-secondary;
+  }
+  .admin-main .ant-pagination {
+    @apply flex-wrap gap-y-2;
+  }
+  .admin-main .ant-form-item-label > label {
+    @apply font-medium text-text-secondary;
+  }
+  .admin-main .ant-input:focus,
+  .admin-main .ant-input-affix-wrapper-focused,
+  .admin-main .ant-select-focused .ant-select-selector {
+    @apply shadow-[0_0_0_2px_rgb(236_79_17/0.12)];
+  }
+  .admin-main .ant-empty-description {
+    @apply text-text-muted;
+  }
+}
+
+/* Keyboard focus is always visible on admin controls. */
+.admin-main a:focus-visible,
+.admin-main button:focus-visible {
+  outline: 2px solid #ec4f11;
+  outline-offset: 2px;
+}
+
+/* Admin responsiveness (shared): wide antd tables scroll inside their own box instead of breaking the
+   page, modals/popovers fit narrow screens, and long cell content wraps. */
+.admin-main .ant-table-wrapper {
+  max-width: 100%;
+}
+.admin-main .ant-table-content,
+.admin-main .ant-table-body {
+  overflow-x: auto !important;
+}
+.admin-main .ant-table-cell {
+  overflow-wrap: anywhere;
+}
+.ant-modal {
+  max-width: calc(100vw - 16px);
+}
+.ant-popover {
+  max-width: calc(100vw - 16px);
+}
+@media (max-width: 640px) {
+  .admin-main .ant-modal-body {
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto;
+  }
+}
+
+/* Mini Phase 09 - mobile bottom nav geometry (single source of truth).
+   --mobile-nav-height : height of the fixed mobile nav = 56px row + 1px top border + bottom safe-area inset (0 on md+, where the nav is hidden).
+   --mobile-nav-shift  : how far other fixed bottom bars sink while the nav is hidden (MobileBottomNav sets
+                         data-mobile-nav="hidden" on <html>).
+   --mobile-nav-hidden-inset : bottom safe-area padding those bars need once the nav no longer sits under them. */
+:root {
+  --mobile-nav-height: calc(3.5rem + 1px + env(safe-area-inset-bottom, 0px));
+  --mobile-nav-shift: 0px;
+  --mobile-nav-hidden-inset: 0px;
+}
+:root[data-mobile-nav="hidden"] {
+  --mobile-nav-shift: var(--mobile-nav-height);
+  --mobile-nav-hidden-inset: env(safe-area-inset-bottom, 0px);
+}
+@media (min-width: 768px) {
+  :root,
+  :root[data-mobile-nav="hidden"] {
+    --mobile-nav-height: 0px;
+    --mobile-nav-shift: 0px;
+    --mobile-nav-hidden-inset: 0px;
+  }
+}

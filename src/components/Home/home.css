@@ -1,0 +1,153 @@
+/* Homepage-only styles. Every selector is prefixed `hp-` (or scoped under a
+   `.hp-` ancestor) so nothing here can affect another route. */
+
+/* ---------- Marquee rails ---------- */
+@keyframes hp-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hp-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hp-marquee var(--hp-speed, 50s) linear infinite;
+}
+
+.hp-marquee-track.hp-reverse {
+  animation-direction: reverse;
+}
+
+.hp-marquee:hover .hp-marquee-track,
+.hp-marquee:focus-within .hp-marquee-track,
+.hp-marquee:active .hp-marquee-track {
+  animation-play-state: paused;
+}
+
+.hp-marquee-set {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+/* Static (non-animated) rail: few items, or reduced-motion preference. */
+.hp-marquee-static {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hp-marquee-static::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hp-marquee::-webkit-scrollbar {
+    display: none;
+  }
+  .hp-marquee-track {
+    animation: none;
+  }
+}
+
+.hp-mask-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 1) 12%,
+    rgba(0, 0, 0, 1) 88%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 1) 12%,
+    rgba(0, 0, 0, 1) 88%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+/* ---------- Micro-interactions ---------- */
+.hp-lift {
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hp-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 20px -5px rgba(0, 0, 0, 0.08),
+    0 4px 6px -4px rgba(0, 0, 0, 0.04);
+}
+
+.hp-press {
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+.hp-press:active {
+  transform: scale(0.96);
+  filter: brightness(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-lift:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Hero swiper ---------- */
+.hp-hero .swiper-pagination-bullet {
+  width: 6px;
+  height: 6px;
+  background-color: #cbd5e1;
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+.hp-hero .swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: 9999px;
+  background-color: var(--color-brand, #ff6600);
+}
+.hp-hero .swiper-button-prev,
+.hp-hero .swiper-button-next {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #fff;
+  background-color: rgb(0 0 0 / 0.3);
+  border-radius: 9999px;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.15s ease;
+}
+.hp-hero .swiper-button-prev:hover,
+.hp-hero .swiper-button-next:hover {
+  background-color: rgb(0 0 0 / 0.5);
+}
+.hp-hero .swiper-button-prev::after,
+.hp-hero .swiper-button-next::after {
+  font-size: 16px;
+}
+.hp-hero:hover .swiper-button-prev,
+.hp-hero:hover .swiper-button-next {
+  opacity: 1;
+}
+@media (max-width: 767px) {
+  .hp-hero .swiper-button-prev,
+  .hp-hero .swiper-button-next {
+    display: none;
+  }
+}

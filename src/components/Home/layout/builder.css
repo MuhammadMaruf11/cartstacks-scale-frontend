@@ -1,0 +1,31 @@
+/* Admin-preview-only chrome around Homepage sections (see BuilderFrame). */
+.bf-frame { position: relative; width: 100%; outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .12s; }
+.bf-frame:hover { outline-color: rgba(37, 99, 235, .45); }
+.bf-frame[data-selected="true"] { outline-color: #2563eb; }
+.bf-frame[data-removed="true"] { display: none; }
+.bf-frame[data-drop="before"]::before,
+.bf-frame[data-drop="after"]::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background: #2563eb; border-radius: 3px; z-index: 50; }
+.bf-frame[data-drop="before"]::before { top: -3px; }
+.bf-frame[data-drop="after"]::after { bottom: -3px; }
+
+.bf-toolbar-wrap { position: sticky; top: 7rem; height: 0; z-index: 45; overflow: visible; }
+.bf-toolbar { position: absolute; right: .5rem; top: .25rem; display: flex; align-items: center; gap: 2px;
+  background: #111827; color: #fff; border-radius: 8px; padding: 3px 4px; font: 600 11px/1 system-ui, sans-serif;
+  box-shadow: 0 4px 14px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transition: opacity .12s; }
+.bf-frame:hover .bf-toolbar,
+.bf-frame[data-selected="true"] .bf-toolbar { opacity: 1; pointer-events: auto; }
+.bf-label { padding: 0 6px; white-space: nowrap; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; }
+.bf-handle { display: flex; align-items: center; cursor: grab; padding: 4px; font-size: 16px; }
+.bf-handle:active { cursor: grabbing; }
+.bf-btn { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; font-size: 16px; color: #fff; background: transparent; cursor: pointer; border: 0; }
+.bf-btn:hover { background: rgba(255,255,255,.18); }
+.bf-danger:hover { background: #dc2626; }
+.bf-when-hidden { display: none; }
+.bf-frame[data-hidden="true"] .bf-when-visible { display: none; }
+.bf-frame[data-hidden="true"] .bf-when-hidden { display: inline-flex; }
+
+.bf-hidden-note, .bf-empty { display: none; margin: 0 1rem; padding: 14px 16px; border: 2px dashed #cbd5e1; border-radius: 12px; background: #f8fafc; color: #64748b; font: 500 12px/1.4 system-ui, sans-serif; }
+.bf-frame[data-hidden="true"] .bf-hidden-note { display: block; }
+.bf-frame[data-hidden="true"] .bf-content { display: none; }
+.bf-frame[data-empty="true"][data-hidden="false"] .bf-empty { display: block; }
+body.bf-dragging * { cursor: grabbing !important; }

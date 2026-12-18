@@ -1,0 +1,6 @@
+
+@layer components {
+  .admin-section-title {
+    @apply mb-3 text-base font-semibold text-text-secondary;
+  }
+}
