@@ -6,6 +6,8 @@
 
 export type BadgeTone =
   | "discount"
+  | "new"
+  | "featured"
   | "flash"
   | "amber"
   | "purple"

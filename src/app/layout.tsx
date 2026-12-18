@@ -1,14 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { safeCssColor } from "@/lib/safeCssColor";
 import type { Metadata } from "next";
 import { Geist, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import "./custom.css";
-import { Toaster } from "react-hot-toast";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import siteConfig from "@/config/site.config";
 import { getPublicSetting } from "@/services/settingsPublicService";
 import TrackingScripts from "@/components/common/TrackingScripts";
+import { storefrontAppearanceStyle } from "@/config/storefrontAppearance";
+import GlobalToaster from "@/components/common/GlobalToaster";
 
 // English Font (Geist)
 const geistSans = Geist({
@@ -89,29 +89,13 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${notoBengali.variable} h-full antialiased`}
     >
       <head>
-        {theme && (
-          <style
-            // Overrides the @theme CSS variables in globals.css with the
-            // admin-configured palette — no component changes needed since
-            // they already reference these variables via Tailwind classes.
-            dangerouslySetInnerHTML={{
-              __html: `:root { ${[
-                // P6: values are validated (safeCssColor) before being
-                // interpolated into raw CSS — see lib/safeCssColor.ts.
-                safeCssColor(theme.primaryColor) &&
-                  `--color-primary: ${safeCssColor(theme.primaryColor)};`,
-                safeCssColor(theme.secondaryColor) &&
-                  `--color-secondary: ${safeCssColor(theme.secondaryColor)};`,
-                safeCssColor(theme.backgroundColor) &&
-                  `--color-background: ${safeCssColor(theme.backgroundColor)};`,
-                safeCssColor(theme.textColor) &&
-                  `--color-foreground: ${safeCssColor(theme.textColor)};`,
-              ]
-                .filter(Boolean)
-                .join(" ")} }`,
-            }}
-          />
-        )}
+        <style
+          // Values are allowlisted or numerically bounded before being interpolated.
+          // Scoping the tokens keeps admin pages and other app surfaces untouched.
+          dangerouslySetInnerHTML={{
+            __html: `[data-storefront-theme] { ${Object.entries(storefrontAppearanceStyle(theme)).map(([property, value]) => `${property}: ${value};`).join(" ")} }`,
+          }}
+        />
       </head>
       <body
         className="min-h-full flex flex-col"
@@ -119,11 +103,7 @@ export default async function RootLayout({
       >
         <TrackingScripts />
         <ReactQueryProvider>
-          <Toaster
-            position="top-right"
-            gutter={8}
-            toastOptions={{ duration: 4000, error: { duration: 5000 }, style: { maxWidth: 420 } }}
-          />
+          <GlobalToaster appearance={theme} />
           <main className="flex-1">{children}</main>
         </ReactQueryProvider>
       </body>

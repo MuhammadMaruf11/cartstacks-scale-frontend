@@ -36,8 +36,8 @@
 .hp-marquee-set {
   display: flex;
   flex-shrink: 0;
-  gap: 0.75rem;
-  padding-right: 0.75rem;
+  gap: var(--store-card-gap, 0.75rem);
+  padding-right: var(--store-card-gap, 0.75rem);
 }
 
 /* Static (non-animated) rail: few items, or reduced-motion preference. */
@@ -60,23 +60,6 @@
   .hp-marquee-track {
     animation: none;
   }
-}
-
-.hp-mask-fade {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.15) 0%,
-    rgba(0, 0, 0, 1) 12%,
-    rgba(0, 0, 0, 1) 88%,
-    rgba(0, 0, 0, 0.15) 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.15) 0%,
-    rgba(0, 0, 0, 1) 12%,
-    rgba(0, 0, 0, 1) 88%,
-    rgba(0, 0, 0, 0.15) 100%
-  );
 }
 
 /* ---------- Micro-interactions ---------- */
@@ -118,14 +101,14 @@
 .hp-hero .swiper-pagination-bullet {
   width: 6px;
   height: 6px;
-  background-color: #cbd5e1;
+  background-color: var(--color-border-subtle);
   opacity: 1;
   transition: all 0.3s ease;
 }
 .hp-hero .swiper-pagination-bullet-active {
   width: 24px;
   border-radius: 9999px;
-  background-color: var(--color-brand, #ff6600);
+  background-color: var(--color-brand, #000000);
 }
 .hp-hero .swiper-button-prev,
 .hp-hero .swiper-button-next {
@@ -307,7 +290,7 @@
 
 .storefront-home .home-newsletter-card {
   border-radius: 1.5rem;
-  background: linear-gradient(115deg, var(--color-primary), var(--color-secondary));
+  background-color: var(--color-primary);
   padding: clamp(1.25rem, 3vw, 2rem);
 }
 

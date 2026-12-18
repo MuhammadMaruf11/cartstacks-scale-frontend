@@ -50,11 +50,13 @@ export default function LiveProductTile({
   product,
   variant = "rail",
   showCategory = false,
+  showNewBadge = false,
   rating,
 }: {
   product: ProductProps;
   variant?: TileVariant;
   showCategory?: boolean;
+  showNewBadge?: boolean;
   /** Real review summary (only passed where one was fetched). */
   rating?: { average: number; count: number };
 }) {
@@ -79,6 +81,8 @@ export default function LiveProductTile({
       pos: "tl",
     });
   }
+  if (showNewBadge) badges.push({ text: "NEW", tone: "new", pos: "tl" });
+  if (product.featured) badges.push({ text: "FEATURED", tone: "featured", pos: "bl" });
   if (showCategory && product.category) {
     badges.push({ text: product.category, tone: "secondary", pos: "bl" });
   }

@@ -1,40 +1,43 @@
 "use client";
 
-import { Skeleton } from "antd";
+import { Alert, Button, Skeleton } from "antd";
 import ThemeColorsForm from "./ThemeColorsForm";
 import { useSiteSetting, useSaveSiteSetting } from "@/hooks/useSettings";
+import { normalizeStorefrontAppearance, STOREFRONT_APPEARANCE_DEFAULTS } from "@/config/storefrontAppearance";
+import { useMemo } from "react";
+import { apiErrorMessage, apiErrorStatus } from "@/lib/apiError";
 
 const SETTING_KEY = "theme_colors";
-
-const DEFAULTS = {
-  primaryColor: "#2563eb",
-  secondaryColor: "#0f172a",
-  accentColor: "#f59e0b",
-  backgroundColor: "#f8fafc",
-  textColor: "#334155",
-  successColor: "#10b981",
-  dangerColor: "#ef4444",
-};
+const EMPTY_SETTING: Record<string, unknown> = {};
 
 export default function ThemeColorsComp() {
-  const { data, isLoading } = useSiteSetting(SETTING_KEY);
+  const { data, isLoading, isFetching, isError, error, refetch } = useSiteSetting(SETTING_KEY);
   const { mutate: save, isPending } = useSaveSiteSetting(SETTING_KEY);
+  const stored = data?.data?.value ?? data?.value ?? EMPTY_SETTING;
+  const initialValues = useMemo(() => normalizeStorefrontAppearance(stored), [stored]);
+  const settingMissing = isError && apiErrorStatus(error) === 404;
 
-  const initialValues = { ...DEFAULTS, ...(data?.data?.value ?? data?.value ?? {}) };
-
-  if (isLoading) {
+  if (isLoading) return <div className="admin-card"><Skeleton active paragraph={{ rows: 8 }} /></div>;
+  if (isError && !settingMissing) {
     return (
-      <div className="admin-card">
-        <Skeleton active paragraph={{ rows: 6 }} />
+      <div className="admin-card space-y-4">
+        <Alert
+          type="error"
+          showIcon
+          message="Storefront appearance could not be loaded"
+          description={apiErrorMessage(error, "Your saved appearance settings could not be verified. Retry before making changes.")}
+        />
+        <Button onClick={() => void refetch()} loading={isFetching}>Retry loading settings</Button>
       </div>
     );
   }
 
   return (
-    <div className="">
-      <div className=" mx-auto">
-        <ThemeColorsForm initialValues={initialValues} onFinish={(values: any) => save(values)} isSaving={isPending} />
-      </div>
-    </div>
+    <ThemeColorsForm
+      initialValues={initialValues}
+      isSaving={isPending}
+      onFinish={(values) => save(values)}
+      onReset={() => save(STOREFRONT_APPEARANCE_DEFAULTS)}
+    />
   );
 }

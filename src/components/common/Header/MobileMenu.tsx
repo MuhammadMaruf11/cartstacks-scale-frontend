@@ -1,10 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { Drawer, Collapse, Select } from "antd";
-import { MenuOutlined, CloseOutlined, DownOutlined } from "@ant-design/icons";
+import { CloseOutlined, DownOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 interface MobileMenuProps {
   // Language props are optional: the Homepage header is English-only and
@@ -79,6 +81,8 @@ export default function MobileMenu({
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
+  useBodyScrollLock(open);
   const primaryLinks = [
     { href: "/", label: "Home" },
     { href: "/products", label: "All products" },
@@ -92,15 +96,21 @@ export default function MobileMenu({
     <>
       <button
         type="button"
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-xl text-text-secondary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
-        onClick={() => setOpen(true)}
-        aria-label="Open store menu"
+        className="store-menu-toggle inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-text-secondary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+        onClick={() => setOpen((value) => !value)}
+        aria-label={open ? "Close store menu" : "Open store menu"}
         aria-expanded={open}
+        aria-controls="storefront-mobile-menu"
       >
-        <MenuOutlined aria-hidden="true" />
+        <span className={`store-menu-toggle__icon${open ? " is-open" : ""}`} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
       </button>
 
       <Drawer
+        getContainer={() => document.querySelector<HTMLElement>("[data-storefront-theme]") ?? document.body}
         title={
           <div className="flex w-full items-center justify-between">
             <span className="text-base font-semibold text-text-secondary">Store menu</span>
@@ -118,15 +128,32 @@ export default function MobileMenu({
         closable={false}
         onClose={() => setOpen(false)}
         open={open}
+        keyboard
+        mask={{ closable: true }}
         size={320}
         className="mobile-drawer storefront-mobile-drawer"
       >
-        <nav aria-label="Store navigation" className="px-4 py-3">
-          <ul className="grid grid-cols-2 gap-2">
+        <nav id="storefront-mobile-menu" aria-label="Store navigation" className="px-4 py-3">
+          <motion.ul
+            className="grid grid-cols-2 gap-2"
+            initial="hidden"
+            animate={open ? "visible" : "hidden"}
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.035 } },
+            }}
+          >
             {primaryLinks.map(({ href, label }) => {
               const active = pathname === href;
               return (
-                <li key={href}>
+                <motion.li
+                  key={href}
+                  variants={{
+                    hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 5 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
+                  transition={{ duration: reduceMotion ? 0 : 0.16 }}
+                >
                   <Link
                     href={href}
                     onClick={() => setOpen(false)}
@@ -139,10 +166,10 @@ export default function MobileMenu({
                   >
                     {label}
                   </Link>
-                </li>
+                </motion.li>
               );
             })}
-          </ul>
+          </motion.ul>
         </nav>
 
         <div className="border-t border-border-subtle px-4 pb-3 pt-4">

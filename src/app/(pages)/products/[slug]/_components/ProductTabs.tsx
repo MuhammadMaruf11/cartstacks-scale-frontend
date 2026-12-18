@@ -83,8 +83,6 @@ export default function ProductTabs({ product, shippingReturns }: { product: any
   // Panels stay mounted after their first visit (hidden), so a half-typed question survives a tab switch.
   const [visited, setVisited] = useState<Set<ProductTabId>>(() => new Set([DEFAULT_PRODUCT_TAB]));
   const root = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ left: false, right: false });
 
   const select = useCallback((id: ProductTabId) => {
     setActive(id);
@@ -103,17 +101,6 @@ export default function ProductTabs({ product, shippingReturns }: { product: any
     window.addEventListener("hashchange", open);
     return () => window.removeEventListener("hashchange", open);
   }, [select]);
-
-  const updateEdges = useCallback(() => {
-    const el = listRef.current;
-    if (!el) return;
-    setEdges({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
-  }, []);
-  useEffect(() => {
-    updateEdges();
-    window.addEventListener("resize", updateEdges);
-    return () => window.removeEventListener("resize", updateEdges);
-  }, [updateEdges]);
 
   // keep the active tab visible in the scrollable bar (phones)
   useEffect(() => {
@@ -146,8 +133,6 @@ export default function ProductTabs({ product, shippingReturns }: { product: any
     <div ref={root} id="product-info" className="scroll-mt-40 rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6">
       <div className="relative">
         <div
-          ref={listRef}
-          onScroll={updateEdges}
           role="tablist"
           aria-label="Product information"
           className="flex gap-1 overflow-x-auto border-b border-border-subtle [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden"
@@ -174,8 +159,6 @@ export default function ProductTabs({ product, shippingReturns }: { product: any
             );
           })}
         </div>
-        {edges.left && <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-linear-to-r from-white to-transparent" />}
-        {edges.right && <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l from-white to-transparent" />}
       </div>
 
       <div {...panelProps("description")}>

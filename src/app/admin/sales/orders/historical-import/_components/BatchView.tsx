@@ -237,7 +237,7 @@ export default function BatchView({ batchId, preview, onClose }: { batchId: stri
       <Modal
         open={discardOpen} title="Discard this import?" okText="Discard import" cancelText="Back" okType="danger"
         okButtonProps={{ disabled: !discardUnderstood, loading: discard.isPending }} cancelButtonProps={{ disabled: discard.isPending }}
-        maskClosable={false} destroyOnHidden
+        mask={{ closable: false }} destroyOnHidden
         onCancel={() => { if (!discard.isPending) { setDiscardOpen(false); setDiscardUnderstood(false); } }}
         onOk={async () => {
           const ok = await discard.mutateAsync({ id: batch.id, confirm: true }).then(() => true, () => false);
@@ -258,7 +258,7 @@ export default function BatchView({ batchId, preview, onClose }: { batchId: stri
       <Modal
         open={confirmOpen} title="Import historical orders?" okText={`Import ${batch.validRows} order(s)`} cancelText="Back"
         okButtonProps={{ disabled: !understood || run.isPending, loading: run.isPending }} cancelButtonProps={{ disabled: run.isPending }}
-        onOk={() => execute("confirm")} onCancel={() => { if (!run.isPending) { setConfirmOpen(false); setUnderstood(false); } }} maskClosable={false} destroyOnHidden
+        onOk={() => execute("confirm")} onCancel={() => { if (!run.isPending) { setConfirmOpen(false); setUnderstood(false); } }} mask={{ closable: false }} destroyOnHidden
       >
         <div className="space-y-3 text-sm">
           <div><b>{batch.validRows}</b> order(s) will be imported with their original dates, statuses and amounts.{" "}

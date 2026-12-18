@@ -253,6 +253,7 @@ export default function VariantModal({
               onSelect={select}
               isAvailable={isAvailable}
               compact
+              tone="storefront"
             />
           </div>
         )}

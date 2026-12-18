@@ -116,7 +116,9 @@ export default function AdminSidebar({ isSidebarOpen }: Props) {
 
         <nav className="no-scrollbar flex-1 space-y-1 overflow-y-auto p-2">
           {visibleSidebarData?.map((item) => {
-            const children = item.children ?? [];
+            const children = (item.children ?? []).filter(
+              (child) => !child.superAdminOnly || adminUser?.role === "SUPER_ADMIN",
+            );
             const hasChildren = children.length > 0;
             const groupActive = hasChildren
               ? !!activeChildPath(children, item.activeBase)

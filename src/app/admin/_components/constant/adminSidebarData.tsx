@@ -30,6 +30,7 @@ export interface SidebarItem {
     name: string;
     path: string;
     permission?: string;
+    superAdminOnly?: boolean;
     /** 11EK: visible when the user holds AT LEAST ONE of these keys (e.g. Create Order: orders.create OR orders.import). */
     anyPermission?: string[];
   }[];
@@ -278,7 +279,7 @@ export const ADMIN_SIDEBAR_DATA: SidebarItem[] = [
         name: "Ecommerce Tracking",
         path: "/admin/settings/ecommerce-tracking",
       },
-      { name: "Theme Colors", path: "/admin/settings/theme-colors" },
+      { name: "Theme Colors", path: "/admin/settings/theme-colors", superAdminOnly: true },
       {
         name: "Social Media Settings",
         path: "/admin/settings/social-media-link",

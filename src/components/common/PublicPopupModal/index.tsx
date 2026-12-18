@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -7,7 +8,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { clientApi } from "@/lib/axios";
 import endpoints from "@/lib/endpoints";
-import { readDismissedPopupId, rememberDismissedPopup, shouldShowPublicPopup } from "@/lib/popupGuard";
+import {
+  readDismissedPopupId,
+  rememberDismissedPopup,
+  shouldShowPublicPopup,
+} from "@/lib/popupGuard";
 
 // Popups closed during this page's lifetime. Kept in memory as well as in sessionStorage, so a closed popup
 // can not come back (e.g. after the shell remounts) even when sessionStorage is unavailable.
@@ -42,7 +47,11 @@ export default function PublicPopupModal() {
       .then(({ data }) => {
         const record = data?.data ?? data;
         if (cancelled || !record?.id) return;
-        if (dismissedInMemory.has(record.id) || readDismissedPopupId() === record.id) return;
+        if (
+          dismissedInMemory.has(record.id) ||
+          readDismissedPopupId() === record.id
+        )
+          return;
         setPopup(record);
         setIsOpen(true);
       })
@@ -67,19 +76,28 @@ export default function PublicPopupModal() {
 
   return (
     <Modal
+      getContainer={() =>
+        document.querySelector<HTMLElement>("[data-storefront-theme]") ??
+        document.body
+      }
       open={isOpen}
       onCancel={handleClose}
       footer={null}
       centered
       width={480}
       closable
-      maskClosable
+      mask={{ closable: true }}
       keyboard
     >
       <div className="text-center space-y-4 pt-4">
         {popup.image && (
           <div className="relative w-full aspect-video">
-            <Image src={popup.image} alt={popup.title ?? "Promotion"} fill className="object-cover rounded-lg" />
+            <Image
+              src={popup.image}
+              alt={popup.title ?? "Promotion"}
+              fill
+              className="object-cover rounded-lg"
+            />
           </div>
         )}
         {popup.title && <h2 className="text-xl font-bold">{popup.title}</h2>}
@@ -88,7 +106,7 @@ export default function PublicPopupModal() {
           <Link
             href={popup.link}
             onClick={handleClose}
-            className="inline-block bg-black text-white px-6 py-2.5 rounded-lg font-medium"
+            className="inline-block bg-black! text-white! px-6 py-2.5 rounded-lg font-medium"
           >
             Shop Now
           </Link>

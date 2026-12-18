@@ -298,7 +298,7 @@ export default function InvoiceSendModal({
       open={open}
       title="Send invoices by email"
       onCancel={() => (busy ? undefined : onClose(changed.current))}
-      maskClosable={false}
+      mask={{ closable: false }}
       width={860}
       destroyOnHidden
       footer={

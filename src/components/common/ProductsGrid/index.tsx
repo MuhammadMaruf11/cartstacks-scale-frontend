@@ -33,7 +33,7 @@ export default function ProductGrid({ data = [] }: { data?: ProductProps[] }) {
   return (
     <section>
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        <div className="storefront-product-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
           {data.slice(0, limit).map((product, idx) => (
             <ProductCard key={idx} product={product} />
           ))}

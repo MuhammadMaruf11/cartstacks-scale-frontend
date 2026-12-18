@@ -171,22 +171,34 @@ export default function AttributeValueInput({
         />
       );
     case "NUMBER":
-    case "DECIMAL":
-      return (
+    case "DECIMAL": {
+      const numberInput = (
         <InputNumber
           size={size}
           status={status}
-          className="w-full"
+          className={c.unit ? "min-w-0 flex-1" : "w-full"}
           value={(value as number | null) ?? null}
           min={c.min}
           max={c.max}
           step={c.step ?? (def.inputType === "DECIMAL" ? 0.1 : 1)}
           precision={def.inputType === "NUMBER" ? 0 : (c.precision ?? 2)}
-          addonAfter={c.unit}
           placeholder={def.placeholder ?? undefined}
           onChange={(v) => onValue?.(v === null ? undefined : v)}
         />
       );
+      return c.unit ? (
+        <Space.Compact className="w-full">
+          {numberInput}
+          <Input
+            readOnly
+            tabIndex={-1}
+            aria-label="Measurement unit"
+            value={c.unit}
+            className="w-20"
+          />
+        </Space.Compact>
+      ) : numberInput;
+    }
     case "MEASUREMENT": {
       const m = (value as MeasurementValue | undefined) ?? {
         value: null,
@@ -227,7 +239,7 @@ export default function AttributeValueInput({
           <InputNumber
             size={size}
             status={status}
-            className="w-full"
+            className={c.unit ? "w-2/5" : "w-1/2"}
             placeholder="From"
             value={r.from ?? null}
             min={c.min}
@@ -238,15 +250,23 @@ export default function AttributeValueInput({
           <InputNumber
             size={size}
             status={status}
-            className="w-full"
+            className={c.unit ? "w-2/5" : "w-1/2"}
             placeholder="To"
             value={r.to ?? null}
             min={c.min}
             max={c.max}
             step={c.step}
-            addonAfter={c.unit}
             onChange={(v) => onValue?.({ ...r, to: v })}
           />
+          {c.unit && (
+            <Input
+              readOnly
+              tabIndex={-1}
+              aria-label="Measurement unit"
+              value={c.unit}
+              className="w-1/5"
+            />
+          )}
         </Space.Compact>
       );
     }

@@ -316,7 +316,7 @@ export default function InvoiceExportModal({
       onCancel={() =>
         phase === "running" ? undefined : onClose(phase === "done")
       }
-      maskClosable={false}
+      mask={{ closable: false }}
       width={760}
       destroyOnHidden
       footer={

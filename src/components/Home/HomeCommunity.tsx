@@ -100,7 +100,6 @@ export default function HomeCommunity({
       {cards.length > 0 ? (
         <ProductRail
           items={items}
-          fade
           secondsPerItem={cards.length - 1}
           minLoopItems={Math.min(cards.length, 4)}
           itemWidth={88}

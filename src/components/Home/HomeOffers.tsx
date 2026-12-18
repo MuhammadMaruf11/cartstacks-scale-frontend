@@ -16,7 +16,7 @@ type VoucherCategory = "INSTANT_VOUCHER" | "FLAT_CASHBACK" | "COMBO_SAVINGS";
 type CategoryTheme = {
   /** Small pill badge at the top of the card. */
   badge: string;
-  /** Card surface: border + subtle gradient background. */
+  /** Card surface: border + the configured storefront card background. */
   card: string;
   /** Accent colour used for the big offer title. */
   accent: string;
@@ -31,7 +31,7 @@ type CategoryTheme = {
 const CATEGORY_THEMES: Record<VoucherCategory, CategoryTheme> = {
   INSTANT_VOUCHER: {
     badge: "bg-orange-100 text-orange-700",
-    card: "border-orange-300 bg-gradient-to-br from-orange-50 via-white to-white",
+    card: "border-primary/30 bg-[var(--store-card-background,#fff)]",
     accent: "text-orange-600",
     button:
       "bg-orange-500 hover:bg-orange-600 focus-visible:ring-orange-400 text-white",
@@ -40,7 +40,7 @@ const CATEGORY_THEMES: Record<VoucherCategory, CategoryTheme> = {
   },
   FLAT_CASHBACK: {
     badge: "bg-blue-100 text-blue-700",
-    card: "border-blue-300 bg-gradient-to-br from-blue-50 via-white to-white",
+    card: "border-info/30 bg-[var(--store-card-background,#fff)]",
     accent: "text-blue-600",
     button:
       "bg-blue-500 hover:bg-blue-600 focus-visible:ring-blue-400 text-white",

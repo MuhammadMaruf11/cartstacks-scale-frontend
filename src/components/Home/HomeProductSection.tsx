@@ -24,6 +24,7 @@ export default function HomeProductSection({
           key={product.id ?? product.slug ?? i}
           product={product}
           showCategory
+          showNewBadge={filterType === "new-collection"}
         />
       ))}
     />

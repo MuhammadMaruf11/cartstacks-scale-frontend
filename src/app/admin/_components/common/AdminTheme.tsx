@@ -9,8 +9,8 @@ export default function AdminTheme({ children }: { children: React.ReactNode }) 
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: "#ec4f11",
-          colorLink: "#ec4f11",
+          colorPrimary: "#000000",
+          colorLink: "#000000",
           colorLinkHover: "#ff6600",
           colorSuccess: "#006c49",
           colorError: "#ef4444",
@@ -33,7 +33,7 @@ export default function AdminTheme({ children }: { children: React.ReactNode }) 
           Modal: { borderRadiusLG: 14 },
           Drawer: {},
           Card: { borderRadiusLG: 12 },
-          Tabs: { itemSelectedColor: "#ec4f11", inkBarColor: "#ec4f11" },
+          Tabs: { itemSelectedColor: "#000000", inkBarColor: "#000000" },
         },
       }}
     >

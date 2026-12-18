@@ -6,11 +6,9 @@ import { useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import {
   MdCategory,
-  MdClose,
   MdFavoriteBorder,
   MdHome,
   MdLocalShipping,
-  MdSearch,
   MdShoppingBag,
   MdStorefront,
   MdSupportAgent,
@@ -36,21 +34,18 @@ const useIsClient = () =>
     () => false,
   );
 
-const NAV_CATEGORY_LIMIT = 5;
+const NAV_CATEGORY_LIMIT = 4;
 
 export default function Header() {
   const pathname = usePathname();
   const isClient = useIsClient();
   const items = useCartStore((state) => state.items);
   const { isLoggedIn, customerId } = useCustomerSession();
-  // 00E3: the customer's name / image come from the SAME cached ["account","profile"] query the Profile Settings page uses
-  // (one shared request, updated in place when the image is changed there). Only fetched for a logged-in customer session.
   const showCustomer = isClient && isLoggedIn;
   const { data: profileRes } = useMyProfile({ enabled: showCustomer });
   const customer = showCustomer ? headerCustomerView(profileRes, customerId) : null;
   const { data: wishlistIds } = useWishlistIds();
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const { data: headerSettingRes } = usePublicSiteSetting("header_setup");
   const headerConfig = headerSettingRes?.data?.value ?? headerSettingRes?.value;
@@ -62,252 +57,147 @@ export default function Header() {
 
   const showSearchBar = headerConfig?.showSearchBar !== false;
   const searchPlaceholder = headerConfig?.searchPlaceholder;
-
   const cartCount = isClient ? items.length : 0;
-  const cartTotal = isClient
-    ? items.reduce((sum, i) => sum + i.price * i.quantity, 0)
-    : 0;
-  const wishCount =
-    isClient && Array.isArray(wishlistIds) ? wishlistIds.length : 0;
+  const cartTotal = isClient ? items.reduce((sum, item) => sum + item.price * item.quantity, 0) : 0;
+  const wishCount = isClient && Array.isArray(wishlistIds) ? wishlistIds.length : 0;
+  const logo = basicInfo?.headerLogo || headerConfig?.logoUrl || "/images/logo/logo.png";
+  const storeName = basicInfo?.siteName || "CartStacks Scale";
 
-  const linkBase =
-    "flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 transition-colors hover:bg-surface-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  const navLink = (href: string) =>
+    `flex min-h-10 shrink-0 items-center gap-2 border-b-2 px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+      pathname === href || (href !== "/" && pathname?.startsWith(`${href}/`))
+        ? "border-primary text-primary"
+        : "border-transparent text-text-secondary hover:border-primary/40 hover:text-primary"
+    }`;
+
+  const cartAction = () => (
+    <button
+      type="button"
+      onClick={() => setIsCartOpen(true)}
+      aria-label={cartCount ? `Open cart with ${cartCount} item types` : "Open cart"}
+      className={`relative inline-flex min-h-11 items-center justify-center gap-2 rounded-xl transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+        "px-3"
+      }`}
+    >
+      <span className="relative flex h-6 w-6 items-center justify-center">
+        <MdShoppingBag aria-hidden="true" className="text-[23px]" />
+        {cartCount > 0 && (
+          <span className="absolute -right-2 -top-1.5 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold text-white ring-2 ring-[var(--store-header-background,#fff)]">
+            {cartCount > 99 ? "99+" : cartCount}
+          </span>
+        )}
+      </span>
+      <span className="hidden flex-col items-start leading-tight xl:flex">
+        <span className="text-[9px] font-semibold uppercase text-text-muted">Cart total</span>
+        <span className="text-xs font-bold">৳{cartTotal.toLocaleString("en-BD")}</span>
+      </span>
+    </button>
+  );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-60 border-b border-border-subtle bg-white/95 text-primary shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/95">
+    <header className="storefront-header fixed inset-x-0 top-0 z-60 border-b border-border-subtle shadow-sm">
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
 
-      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 sm:gap-4 sm:px-5 lg:px-6">
-        {/* Left: menu (mobile) + search */}
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="text-primary">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:px-5 lg:h-16 lg:gap-6 lg:px-6">
+        <div className="flex shrink-0 items-center gap-1 lg:gap-3">
+          <div className="lg:hidden">
             <MobileMenu menuItems={navItems} />
           </div>
-          {showSearchBar && (
-            <div className="hidden w-full max-w-sm sm:block">
-              <SearchBox variant="home" placeholder={searchPlaceholder} />
-            </div>
-          )}
+          <Link
+            href="/"
+            aria-label={storeName}
+            className="flex min-w-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <Image
+              src={logo}
+              alt={storeName}
+              width={160}
+              height={48}
+              priority
+              className="h-8 w-auto max-w-32 object-contain sm:max-w-40 lg:h-10"
+            />
+          </Link>
         </div>
 
-        {/* Centre: logo */}
-        <Link
-          href="/"
-          className="flex shrink-0 items-center rounded-lg px-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          aria-label={basicInfo?.siteName || "Home"}
-        >
-          <Image
-            src={
-              basicInfo?.headerLogo ||
-              headerConfig?.logoUrl ||
-              "/images/logo/logo.png"
-            }
-            alt={basicInfo?.siteName || "CartStacks Scale"}
-            width={120}
-            height={44}
-            priority
-            className="h-8 w-auto max-w-24 object-contain sm:h-10 sm:max-w-32"
-          />
-        </Link>
+        {showSearchBar && (
+          <div className="hidden min-w-0 flex-1 lg:block lg:px-6">
+            <SearchBox variant="home" placeholder={searchPlaceholder} className="mx-auto w-full max-w-2xl" />
+          </div>
+        )}
 
-        {/* Right: search toggle (mobile), account, wishlist, cart */}
-        <div className="flex items-center justify-end gap-1 md:gap-3">
-          {showSearchBar && (
-            <button
-              type="button"
-              onClick={() => setIsSearchOpen((v) => !v)}
-              aria-label={isSearchOpen ? "Close search" : "Open search"}
-              aria-expanded={isSearchOpen}
-              aria-controls="storefront-search-panel"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-xl text-text-secondary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:hidden"
-            >
-              {isSearchOpen ? <MdClose aria-hidden="true" /> : <MdSearch aria-hidden="true" />}
-            </button>
-          )}
-
+        <div className="ml-auto flex shrink-0 items-center justify-end gap-1 sm:gap-2 lg:ml-0">
           <Link
             href="/account"
             title={customer?.hasName ? customer.label : "My Account"}
-            className="hidden min-h-11 items-center gap-2 rounded-xl px-2 py-1.5 text-text-secondary transition-colors hover:bg-surface-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:flex"
+            aria-label={customer?.hasName ? `${customer.label} - My account` : "My account"}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-1.5 transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-2"
           >
             <HeaderAccountAvatar
               image={customer?.image}
               sizeClass="h-7 w-7"
-              iconClass="text-[28px] text-primary/80"
+              iconClass="text-[27px]"
             />
-            <span className="flex min-w-0 flex-col text-left leading-tight">
-              <span className="text-[10px] font-medium text-text-muted">
-                Welcome
-              </span>
-              <span className="max-w-[120px] truncate text-[12px] font-bold text-primary lg:max-w-[160px]">
-                {customer ? customer.label : "Sign in"}
-              </span>
+            <span className="hidden max-w-32 flex-col items-start text-left leading-tight sm:flex">
+              <span className="text-[9px] font-medium text-text-muted">Account</span>
+              <span className="truncate text-xs font-semibold">{customer ? customer.label : "Sign in"}</span>
             </span>
-          </Link>
-          <Link
-            href="/account"
-            aria-label={customer?.hasName ? `${customer.label} - My account` : "My account"}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-2xl text-text-secondary transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
-          >
-            <HeaderAccountAvatar
-              image={customer?.image}
-              sizeClass="h-6 w-6"
-              iconClass=""
-            />
           </Link>
 
           <Link
             href="/wishlist"
-            aria-label="Wishlist"
+            aria-label={wishCount ? `Wishlist with ${wishCount} saved items` : "Wishlist"}
             title="Wishlist"
-            className="relative hidden min-h-11 items-center gap-1.5 rounded-xl px-2 py-1.5 text-text-secondary transition-colors hover:bg-surface-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex"
+            className="relative hidden min-h-11 min-w-11 items-center justify-center rounded-xl transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:inline-flex"
           >
-            <span className="relative flex items-center justify-center">
-              <MdFavoriteBorder className="text-[22px]" />
-              {wishCount > 0 && (
-                <span className="absolute -right-1.5 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-badge-discount text-[9px] font-bold text-white ring-2 ring-white">
-                  {wishCount > 99 ? "99+" : wishCount}
-                </span>
-              )}
-            </span>
-            <span className="hidden flex-col text-left leading-tight lg:flex">
-              <span className="text-[10px] font-medium text-text-muted">
-                Saved
+            <MdFavoriteBorder aria-hidden="true" className="text-[23px]" />
+            {wishCount > 0 && (
+              <span className="absolute right-1 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-badge-discount px-1 text-[9px] font-bold text-white ring-2 ring-[var(--store-header-background,#fff)]">
+                {wishCount > 99 ? "99+" : wishCount}
               </span>
-              <span className="text-[12px] font-bold text-primary">
-                Wishlist
-              </span>
-            </span>
+            )}
           </Link>
-
-          <button
-            type="button"
-            onClick={() => setIsCartOpen(true)}
-            aria-label="Open cart"
-            className="flex min-h-11 items-center gap-2 rounded-xl border border-primary/20 bg-primary/10 px-2.5 py-1.5 text-primary transition-colors hover:bg-primary/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-3"
-          >
-            <span className="relative flex items-center justify-center">
-              <MdShoppingBag className="text-[22px]" />
-              {cartCount > 0 && (
-                <span className="absolute -right-2 -top-1.5 min-w-4 rounded-full bg-primary px-1.5 text-center text-[9px] font-bold text-white ring-2 ring-white">
-                  {cartCount}
-                </span>
-              )}
-            </span>
-            <span className="hidden flex-col text-left leading-tight sm:flex">
-              <span className="text-[9px] font-semibold uppercase text-primary/80">
-                Total
-              </span>
-              <span className="text-[12px] font-extrabold">
-                ৳{cartTotal.toLocaleString("en-BD")}
-              </span>
-            </span>
-          </button>
+          {cartAction()}
         </div>
       </div>
 
-      {/* Mobile search panel */}
-      {showSearchBar && isSearchOpen && (
-        <div id="storefront-search-panel" className="border-t border-border-subtle bg-white px-4 py-3 shadow-sm sm:hidden">
-          <SearchBox variant="home" placeholder={searchPlaceholder} />
+      {showSearchBar && (
+        <div className="storefront-mobile-search border-t border-border-subtle px-3 py-2 sm:px-5 lg:hidden">
+          <SearchBox variant="home" placeholder={searchPlaceholder} className="w-full" />
         </div>
       )}
 
-      {/* Secondary navigation */}
       <nav
         aria-label="Main store navigation"
-        className="no-scrollbar h-11 overflow-x-auto border-t border-border-subtle bg-white"
+        className="storefront-navigation hidden h-11 border-t border-border-subtle lg:block"
       >
-        <div className="mx-auto flex h-full max-w-7xl items-center gap-1 whitespace-nowrap px-3 text-xs font-medium text-text-secondary sm:px-5 md:gap-2 lg:justify-center lg:px-6">
-          <Link
-            href="/"
-            aria-current={pathname === "/" ? "page" : undefined}
-            className={`${linkBase} font-bold ${
-              pathname === "/"
-                ? "bg-primary/10 text-primary"
-                : "text-text-secondary"
-            }`}
-          >
+        <div className="mx-auto flex h-full max-w-7xl items-stretch justify-center gap-1 overflow-x-auto whitespace-nowrap px-3 sm:px-5 lg:px-6">
+          <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={navLink("/")}>
             <MdHome aria-hidden="true" className="text-base" /> Home
           </Link>
-
-          <Link
-            href="/products"
-            aria-current={pathname === "/products" ? "page" : undefined}
-            className={`${linkBase} ${
-              pathname === "/products"
-                ? "bg-primary/10 text-primary"
-                : "text-text-secondary"
-            }`}
-          >
-            <MdCategory aria-hidden="true" className="text-base text-secondary" /> All Products
+          <Link href="/products" aria-current={pathname === "/products" ? "page" : undefined} className={navLink("/products")}>
+            <MdCategory aria-hidden="true" className="text-base" /> All products
           </Link>
-
-          <Link
-            href="/flash-sale"
-            aria-current={pathname === "/flash-sale" ? "page" : undefined}
-            className={`${linkBase} ${
-              pathname === "/flash-sale"
-                ? "bg-orange-50 text-badge-flash"
-                : "text-text-secondary hover:bg-orange-50"
-            }`}
-          >
-            <MdBolt aria-hidden="true" className="text-base" /> Flash Deals
+          {navItems.slice(0, NAV_CATEGORY_LIMIT).map((item) => (
+            <Link
+              key={item.slug}
+              href={`/categories/${item.slug}`}
+              aria-current={pathname === `/categories/${item.slug}` ? "page" : undefined}
+              className={navLink(`/categories/${item.slug}`)}
+            >
+              {item.name}
+            </Link>
+          ))}
+          <Link href="/flash-sale" aria-current={pathname === "/flash-sale" ? "page" : undefined} className={navLink("/flash-sale")}>
+            <MdBolt aria-hidden="true" className="text-base" /> Flash deals
           </Link>
-
-          {navItems.slice(0, NAV_CATEGORY_LIMIT).map((item) => {
-            const categoryHref = `/categories/${item.slug}`;
-            const isActive = pathname === categoryHref;
-            return (
-              <Link
-                key={item.slug}
-                href={categoryHref}
-                aria-current={isActive ? "page" : undefined}
-                className={`${linkBase} ${
-                  isActive ? "text-primary font-bold" : "text-text-secondary"
-                }`}
-              >
-                {item.name}
-              </Link>
-            );
-          })}
-
-          <Link
-            href="/shops"
-            aria-current={pathname === "/shops" ? "page" : undefined}
-            className={`${linkBase} ${
-              pathname === "/shops"
-                ? "bg-primary/10 text-primary"
-                : "text-text-secondary"
-            }`}
-          >
-            <MdStorefront aria-hidden="true" className="text-base text-secondary" /> Shops
+          <Link href="/shops" aria-current={pathname === "/shops" ? "page" : undefined} className={navLink("/shops")}>
+            <MdStorefront aria-hidden="true" className="text-base" /> Shops
           </Link>
-
-          <Link
-            href="/campaign"
-            aria-current={pathname === "/campaign" ? "page" : undefined}
-            className={`${linkBase} ${
-              pathname === "/campaign"
-                ? "bg-primary/10 text-primary"
-                : "text-text-secondary"
-            }`}
-          >
-            <MdLocalShipping aria-hidden="true" className="text-base text-secondary" /> Campaign
+          <Link href="/campaign" aria-current={pathname === "/campaign" ? "page" : undefined} className={navLink("/campaign")}>
+            <MdLocalShipping aria-hidden="true" className="text-base" /> Campaign
           </Link>
-
-          <span className="mx-1 h-4 w-px shrink-0 bg-border-subtle" />
-
-          <Link
-            href="/contact"
-            aria-current={pathname === "/contact" ? "page" : undefined}
-            className={`${linkBase} ${
-              pathname === "/contact"
-                ? "bg-primary/10 text-primary"
-                : "text-text-secondary"
-            }`}
-          >
-            <MdSupportAgent aria-hidden="true" className="text-base" /> Customer Care
+          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} className={navLink("/contact")}>
+            <MdSupportAgent aria-hidden="true" className="text-base" /> Customer care
           </Link>
         </div>
       </nav>

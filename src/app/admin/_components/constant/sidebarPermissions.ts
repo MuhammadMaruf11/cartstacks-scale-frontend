@@ -32,6 +32,7 @@ export interface SidebarItem {
 export interface SidebarChildItem {
   name: string;
   path: string;
+  superAdminOnly?: boolean;
   permission?: string;
   /** 11EK: visible when ANY of these keys is held (an OR rule; `permission` stays the single-key rule). */
   anyPermission?: string[];

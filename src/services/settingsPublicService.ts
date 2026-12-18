@@ -7,7 +7,7 @@ import endpoints from "@/lib/endpoints";
 export async function getPublicSetting(key: string) {
   try {
     const res = await api<any>(endpoints.settings.getPublicByKey(key), {
-      next: { revalidate: 60 },
+      next: key === "theme_colors" ? { revalidate: 0 } : { revalidate: 60 },
     });
     return res.data?.value ?? null;
   } catch {

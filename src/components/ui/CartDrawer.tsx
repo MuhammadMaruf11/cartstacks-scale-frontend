@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/refs */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -6,11 +7,15 @@ import { HiX, HiPlus, HiMinus, HiChevronDown } from "react-icons/hi";
 import Image from "next/image";
 import Link from "next/link";
 import { HiArrowLongRight } from "react-icons/hi2";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import VariantModal from "./VariantModal";
 import { useCartRevalidation } from "@/hooks/useCartRevalidation";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { trackRemoveFromCartEvent } from "@/lib/storefrontEvents";
+
+const subscribeClientReady = () => () => {};
+const getClientReadySnapshot = () => true;
+const getServerReadySnapshot = () => false;
 
 export default function CartDrawer({
   isOpen,
@@ -27,10 +32,23 @@ export default function CartDrawer({
   const wasOpenRef = useRef(false);
   const onCloseRef = useRef(onClose);
   const isVariantModalOpenRef = useRef(isVariantModalOpen);
+  const clientReady = useSyncExternalStore(
+    subscribeClientReady,
+    getClientReadySnapshot,
+    getServerReadySnapshot,
+  );
   onCloseRef.current = onClose;
   isVariantModalOpenRef.current = isVariantModalOpen;
-  const { items, decreaseQuantity, removeItem, increaseQuantity } =
-    useCartStore();
+  const {
+    items: storedItems,
+    decreaseQuantity,
+    removeItem,
+    increaseQuantity,
+  } = useCartStore();
+  // Zustand persist reads localStorage in the browser, which is unavailable
+  // to the server. Keep cart markup identical through hydration, then show
+  // the persisted cart on the first client update.
+  const items = clientReady ? storedItems : [];
 
   // CART PRICE REVALIDATION (FINAL V1 POLISH PASS, section 1) — refreshes
   // price/availableStock whenever the drawer is opened, so a sale/campaign/
@@ -66,9 +84,10 @@ export default function CartDrawer({
     }
 
     wasOpenRef.current = true;
-    previousFocusRef.current = document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null;
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     closeButtonRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -87,10 +106,18 @@ export default function CartDrawer({
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (e.shiftKey && (document.activeElement === first || !drawerRef.current.contains(document.activeElement))) {
+      if (
+        e.shiftKey &&
+        (document.activeElement === first ||
+          !drawerRef.current.contains(document.activeElement))
+      ) {
         e.preventDefault();
         last.focus();
-      } else if (!e.shiftKey && (document.activeElement === last || !drawerRef.current.contains(document.activeElement))) {
+      } else if (
+        !e.shiftKey &&
+        (document.activeElement === last ||
+          !drawerRef.current.contains(document.activeElement))
+      ) {
         e.preventDefault();
         first.focus();
       }
@@ -170,7 +197,11 @@ export default function CartDrawer({
                     type="button"
                     onClick={() => {
                       // PHASE 04 - a visitor-initiated removal (system removals via the store are not reported).
-                      trackRemoveFromCartEvent(item.productId, item.productVariationId, item.quantity);
+                      trackRemoveFromCartEvent(
+                        item.productId,
+                        item.productVariationId,
+                        item.quantity,
+                      );
                       removeItem(uniqueId);
                     }}
                     aria-label={`Remove ${item.name} from cart`}
@@ -189,7 +220,9 @@ export default function CartDrawer({
                   </div>
 
                   <div className="flex-1 pr-12">
-                    <h3 className="break-words pr-1 text-sm font-semibold leading-snug text-foreground">{item.name}</h3>
+                    <h3 className="break-words pr-1 text-sm font-semibold leading-snug text-foreground">
+                      {item.name}
+                    </h3>
 
                     {/* ভ্যারিয়েন্ট প্রদর্শন ও ড্রপডাউন */}
                     {item.variant && (
@@ -205,7 +238,6 @@ export default function CartDrawer({
                         >
                           {item.variant} <HiChevronDown size={14} />
                         </button>
-                     
                       </div>
                     )}
 
@@ -261,7 +293,9 @@ export default function CartDrawer({
           <div className="flex w-max flex-col">
             <span className="text-xs text-slate-500">Total</span>
 
-            <span className="text-lg font-extrabold text-primary">৳ {total.toLocaleString("en-BD")}</span>
+            <span className="text-lg font-extrabold text-primary">
+              ৳ {total.toLocaleString("en-BD")}
+            </span>
           </div>
 
           <Link
@@ -272,11 +306,11 @@ export default function CartDrawer({
           </Link>
         </div>
       </div>
-         <VariantModal
-                          isOpen={isVariantModalOpen}
-                          onClose={() => setIsVariantModalOpen(false)}
-                          item={itemToEdit}
-                        />
+      <VariantModal
+        isOpen={isVariantModalOpen}
+        onClose={() => setIsVariantModalOpen(false)}
+        item={itemToEdit}
+      />
     </div>
   );
 }

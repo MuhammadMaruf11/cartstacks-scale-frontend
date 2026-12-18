@@ -245,7 +245,7 @@ export default function ProductComp({
                 )}
               </div>
             ) : (
-              <div className={`grid ${gridColsClass} gap-3 sm:gap-4 lg:gap-5`}>
+              <div className={`storefront-product-grid grid ${gridColsClass} gap-3 sm:gap-4 lg:gap-5`}>
                 {products.map((product) => (
                   <ProductCard key={product.id ?? product.slug} product={product} />
                 ))}

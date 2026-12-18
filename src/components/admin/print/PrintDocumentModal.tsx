@@ -168,7 +168,7 @@ export default function PrintDocumentModal({ open, documentType, orderIds, onClo
       title={`${PRINT_LABEL[documentType]} - ${orderIds.length} order${orderIds.length === 1 ? "" : "s"}`}
       onCancel={() => onClose(phase === "done")}
       width={preview ? 900 : 720}
-      maskClosable={phase !== "printing"}
+      mask={{ closable: phase !== "printing" }}
       closable={phase !== "printing"}
       footer={
         phase === "done" ? (

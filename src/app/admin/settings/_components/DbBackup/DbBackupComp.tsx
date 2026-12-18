@@ -333,7 +333,7 @@ export default function DbBackupComp() {
         title="Start a full database backup?"
         okText="Start backup"
         cancelText="Cancel"
-        maskClosable={false}
+        mask={{ closable: false }}
         destroyOnHidden
         okButtonProps={{ disabled: !understood, loading: start.isPending }}
         cancelButtonProps={{ disabled: start.isPending }}

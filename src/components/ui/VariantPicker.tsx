@@ -9,8 +9,7 @@ interface Props {
   isAvailable: (attributeId: string, key: string) => boolean;
   /** compact = smaller buttons (cart / modal) */
   compact?: boolean;
-  /** "storefront" = homepage palette (Product Details page). Default keeps the
-   *  original look so Quick View / cart variant modal are unchanged. */
+  /** Storefront palette is shared by product detail, quick view and cart edit. */
   tone?: "default" | "storefront";
 }
 

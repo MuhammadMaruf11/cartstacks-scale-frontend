@@ -28,19 +28,22 @@ export default function FlashSaleTimer({
   discountValue,
   endsAt,
 }: FlashSaleTimerProps) {
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setNow(Date.now());
-    }, 1000);
+    const tick = () => setNow(Date.now());
+    const first = setTimeout(tick, 0);
+    const interval = setInterval(tick, 1000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(first);
+      clearInterval(interval);
+    };
   }, []);
 
-  const remaining = formatRemaining(new Date(endsAt).getTime() - now);
+  const remaining = now === null ? null : formatRemaining(new Date(endsAt).getTime() - now);
 
-  if (!remaining) {
+  if (now !== null && !remaining) {
     return null;
   }
 
@@ -62,13 +65,13 @@ export default function FlashSaleTimer({
           </div>
 
           <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-2 font-mono text-sm md:text-base lg:text-xl">
-            {remaining.days > 0 && <span>{remaining.days}d</span>}
+            {remaining && remaining.days > 0 && <span>{remaining.days}d</span>}
 
-            <span>{String(remaining.hours).padStart(2, "0")}h</span>
+            <span>{remaining ? String(remaining.hours).padStart(2, "0") : "--"}h</span>
 
-            <span>{String(remaining.minutes).padStart(2, "0")}m</span>
+            <span>{remaining ? String(remaining.minutes).padStart(2, "0") : "--"}m</span>
 
-            <span>{String(remaining.seconds).padStart(2, "0")}s</span>
+            <span>{remaining ? String(remaining.seconds).padStart(2, "0") : "--"}s</span>
           </div>
         </div>
       </div>

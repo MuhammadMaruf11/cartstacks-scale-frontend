@@ -46,7 +46,7 @@ export default function MobileBottomNav() {
       data-visible={visible}
       inert={!visible}
       aria-label="Mobile store navigation"
-      className={`fixed bottom-0 left-0 right-0 z-50 border-t border-border-subtle bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_18px_rgb(15_23_42/0.06)] backdrop-blur transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none md:hidden ${
+      className={`storefront-mobile-nav fixed bottom-0 left-0 right-0 z-50 border-t border-border-subtle bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_18px_rgb(15_23_42/0.06)] backdrop-blur transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none md:hidden ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >

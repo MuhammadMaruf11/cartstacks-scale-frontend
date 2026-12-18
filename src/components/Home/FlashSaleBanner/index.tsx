@@ -51,7 +51,6 @@ export default function FlashSaleBanner({
       </div>
 
       <ProductRail
-        fade
         itemWidth={220}
         items={products.map((product, i) => (
           <LiveProductTile

@@ -4,8 +4,6 @@ import "./home.css";
 interface ProductRailProps {
   /** One node per card. Must each carry a stable key. */
   items: ReactNode[];
-  /** Fade the left/right edges (used by some rails in the design). */
-  fade?: boolean;
   /** Seconds the loop takes per item — higher is slower (reference ≈ 3–6s). */
   secondsPerItem?: number;
   /** Fewer items than this → plain scrollable row instead of a looping marquee. */
@@ -22,7 +20,6 @@ interface ProductRailProps {
 // prefers-reduced-motion (see home.css).
 export default function ProductRail({
   items,
-  fade = false,
   secondsPerItem = 6,
   minLoopItems = 5,
   itemWidth = 236,
@@ -46,9 +43,7 @@ export default function ProductRail({
 
   return (
     <div
-      className={`hp-marquee py-2 mx-4 ${fade ? "hp-mask-fade" : ""} ${
-        loop ? "" : "hp-marquee-static"
-      } ${className}`}
+      className={`hp-marquee py-2 mx-4 ${loop ? "" : "hp-marquee-static"} ${className}`}
     >
       {loop ? (
         <div className="hp-marquee-track hp-reverse" style={style}>

@@ -120,7 +120,7 @@ export default function SubscriberCsvImportModal({ open, onClose }: { open: bool
   ];
 
   return (
-    <Modal open={open} onCancel={onClose} width={960} title="Import subscribers from CSV" footer={null} destroyOnClose maskClosable={!busy}>
+    <Modal open={open} onCancel={onClose} width={960} title="Import subscribers from CSV" footer={null} destroyOnClose mask={{ closable: !busy }}>
       <div className="space-y-3">
         <ConsentWarning />
         <p className="text-xs text-text-secondary">Every row needs an <b>email</b> or a <b>phone number</b>. Contacts are matched by email; if the email is blank, by phone number.</p>

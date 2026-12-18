@@ -478,7 +478,6 @@ export default function ProductLeft({
           </div>
           {edges.prev && (
             <>
-              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-linear-to-r from-white to-transparent" />
               <button
                 type="button"
                 aria-label="Show previous thumbnails"
@@ -491,7 +490,6 @@ export default function ProductLeft({
           )}
           {edges.next && (
             <>
-              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-linear-to-l from-white to-transparent" />
               <button
                 type="button"
                 aria-label="Show more thumbnails"

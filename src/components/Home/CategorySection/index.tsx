@@ -73,7 +73,6 @@ export default async function CategorySection({
       />
       <ProductRail
         items={items}
-        fade
         secondsPerItem={4}
         minLoopItems={8}
         itemWidth={88}

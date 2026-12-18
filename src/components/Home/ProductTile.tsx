@@ -7,6 +7,8 @@ import "./home.css";
 
 export const BADGE_TONE: Record<BadgeTone, string> = {
   discount: "bg-badge-discount",
+  new: "badge-new",
+  featured: "badge-featured",
   flash: "bg-badge-flash",
   amber: "bg-amber-500",
   purple: "bg-purple-600",

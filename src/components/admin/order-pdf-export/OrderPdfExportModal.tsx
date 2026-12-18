@@ -337,7 +337,7 @@ export default function OrderPdfExportModal({
       open={open}
       title="Export orders as PDF"
       onCancel={() => (busy ? undefined : onClose(phase === "done"))}
-      maskClosable={false}
+      mask={{ closable: false }}
       width={820}
       destroyOnHidden
       footer={

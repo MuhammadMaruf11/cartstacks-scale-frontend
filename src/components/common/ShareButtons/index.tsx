@@ -164,7 +164,7 @@ export default function ShareButtons({ share }: { share?: ShareTarget }) {
             target="_blank"
             rel="noopener noreferrer"
             title="Instagram"
-            className={`${SOCIAL_BADGE} hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:text-white hover:border-pink-500`}
+            className={`${SOCIAL_BADGE} hover:bg-[#DD2A7B] hover:text-white hover:border-pink-500`}
           >
             <FaInstagram className="h-4 w-4" />
           </Link>

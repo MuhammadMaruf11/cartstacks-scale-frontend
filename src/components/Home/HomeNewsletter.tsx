@@ -11,14 +11,10 @@ export default function HomeNewsletter({
 } = {}) {
   return (
     <section className="home-newsletter mx-auto w-full max-w-7xl px-4">
-      <div className="home-newsletter-card flex flex-col items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 p-6 text-white shadow-md md:flex-row">
+      <div className="home-newsletter-card flex flex-col items-center justify-between gap-4 bg-primary p-6 text-white shadow-md md:flex-row">
         <div>
-          <h3 className="text-[18px] font-extrabold md:text-[20px]">
-            {title}
-          </h3>
-          <p className="mt-1 text-[12px] text-white/90">
-            {text}
-          </p>
+          <h3 className="text-[18px] font-extrabold md:text-[20px]">{title}</h3>
+          <p className="mt-1 text-[12px] text-white/90">{text}</p>
         </div>
         <NewsletterForm variant="banner" />
       </div>

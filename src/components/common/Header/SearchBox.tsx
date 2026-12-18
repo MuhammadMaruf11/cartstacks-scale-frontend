@@ -69,7 +69,7 @@ export default function SearchBox({ className, inputClassName, ifPrefix, ifSuffi
   if (variant === "home") {
     return (
       <div
-        className={`flex min-h-11 items-center overflow-hidden rounded-xl border border-border-subtle bg-white transition-shadow focus-within:border-primary/50 focus-within:shadow-[0_0_0_3px_rgb(236_79_17/0.12)] ${className ?? ""}`}
+        className={`storefront-searchbox flex min-h-11 items-center overflow-hidden rounded-xl border border-border-subtle bg-white transition-shadow focus-within:border-primary/50 ${className ?? ""}`}
       >
         <AutoComplete
           className="min-w-0 flex-1"

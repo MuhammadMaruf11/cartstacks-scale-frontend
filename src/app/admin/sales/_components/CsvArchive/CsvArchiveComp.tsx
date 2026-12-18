@@ -171,7 +171,7 @@ export default function CsvArchiveComp() {
       </Modal>
 
       <Modal
-        open={confirmOpen} title="Create this CSV archive?" okText="Generate archive" cancelText="Back" maskClosable={false} closable={!createM.isPending} destroyOnHidden
+        open={confirmOpen} title="Create this CSV archive?" okText="Generate archive" cancelText="Back" mask={{ closable: false }} closable={!createM.isPending} destroyOnHidden
         okButtonProps={{ disabled: !previewConfirmable(preview) || !understood, loading: createM.isPending }} cancelButtonProps={{ disabled: createM.isPending }}
         onCancel={() => { if (!createM.isPending) setConfirmOpen(false); }} onOk={generate}
       >

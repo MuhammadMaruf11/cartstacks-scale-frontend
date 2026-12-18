@@ -44,7 +44,7 @@ export default function ProductCard({ product }: { product: ProductProps }) {
   const fmt = (n: number) => `৳ ${Number(n).toLocaleString("en-BD")}`;
 
   return (
-    <div className="product-card-wrap group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white p-2.5 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-md sm:p-3">
+    <div className="store-card product-card-wrap group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white p-2.5 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-md sm:p-3">
       <div className="relative">
         {/* WISHLIST (Prompt 5–6) — heart toggle; guests are sent to log in */}
         <WishlistButton
@@ -55,6 +55,9 @@ export default function ProductCard({ product }: { product: ProductProps }) {
           <span className="pointer-events-none absolute left-2 bottom-2 z-10 rounded bg-badge-discount px-1.5 py-0.5 text-[10px] font-bold text-white">
             {discountPercentage}% OFF
           </span>
+        )}
+        {product.featured && (
+          <span className="badge-featured pointer-events-none absolute right-2 top-2 z-10 rounded px-1.5 py-0.5 text-[10px] font-bold text-white">Featured</span>
         )}
         <Link
           className="relative block aspect-square w-full overflow-hidden rounded-xl bg-surface-muted"

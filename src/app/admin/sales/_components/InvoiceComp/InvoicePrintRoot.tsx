@@ -14,7 +14,11 @@ import type { InvoiceViewDto } from "@/lib/invoiceList";
 const noop = () => () => undefined;
 
 export default function InvoicePrintRoot({ view }: { view: InvoiceViewDto }) {
-  const mounted = useSyncExternalStore(noop, () => true, () => false);
+  const mounted = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
   if (!mounted) return null;
   const no = view.invoiceNumber.replace(/[^A-Za-z0-9._-]/g, "");
   return createPortal(

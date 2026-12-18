@@ -94,7 +94,7 @@ export default function WishlistPage() {
 
   return shell(
     <>
-      <div className={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 ${isFetching ? "opacity-60" : ""}`}>
+      <div className={`storefront-product-grid grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 ${isFetching ? "opacity-60" : ""}`}>
         {entries.map((entry) =>
           entry.available && entry.product ? (
             <div key={entry.id} className="flex flex-col gap-2">

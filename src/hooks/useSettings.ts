@@ -29,8 +29,17 @@ export const useSaveSiteSetting = (key: string) => {
   return useMutation({
     mutationFn: (value: Record<string, unknown>) =>
       settingsService.upsert({ key, value }),
-    onSuccess: () => {
+    onSuccess: (_result, value) => {
       toast.success("Settings updated successfully!");
+      if (key === "theme_colors") {
+        // The global toaster may stay mounted in the root layout while the
+        // admin route changes to the storefront. Seed its existing public
+        // settings query from the confirmed save before marking it stale.
+        queryClient.setQueryData(["public-settings", key], {
+          success: true,
+          data: { key, value },
+        });
+      }
       queryClient.invalidateQueries({ queryKey: ["settings", key] });
       // the storefront (same browser / preview) reads the public key: refresh it too
       queryClient.invalidateQueries({ queryKey: ["public-settings", key] });

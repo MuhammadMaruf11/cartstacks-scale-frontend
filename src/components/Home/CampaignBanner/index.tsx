@@ -80,7 +80,6 @@ export default async function CampaignBanner({
       )}
 
       <ProductRail
-        fade
         itemWidth={252}
         items={products.map((product: any, i: number) => (
           <LiveProductTile

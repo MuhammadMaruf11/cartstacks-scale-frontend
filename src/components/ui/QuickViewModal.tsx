@@ -226,6 +226,7 @@ export default function QuickViewModal({
   };
 
   if (typeof document === "undefined") return null;
+  const portalRoot = document.querySelector<HTMLElement>("[data-storefront-theme]") ?? document.body;
   return createPortal(
     <div
       ref={dialogRef}
@@ -308,6 +309,7 @@ export default function QuickViewModal({
                   onSelect={select}
                   isAvailable={isAvailable}
                   compact
+                  tone="storefront"
                 />
               </div>
             )}
@@ -375,6 +377,6 @@ export default function QuickViewModal({
         )}
       </div>
     </div>,
-    document.body,
+    portalRoot,
   );
 }
