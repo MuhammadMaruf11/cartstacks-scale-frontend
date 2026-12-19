@@ -107,7 +107,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="storefront-footer mt-8 border-t border-border-subtle pb-7 pt-8 text-text-secondary sm:mt-10 sm:pt-10"
+      className="storefront-footer border-t border-border-subtle py-8 text-text-secondary sm:pt-10"
       id="customer-care-section"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

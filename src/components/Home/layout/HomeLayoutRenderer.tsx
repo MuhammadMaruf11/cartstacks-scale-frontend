@@ -454,7 +454,7 @@ export default async function HomeLayoutRenderer({
   return (
     // pt-27 clears the fixed header whichever section ends up first.
     <div
-      className={`flex flex-col bg-surface-bg pb-8 pt-27 ${
+      className={`flex flex-col bg-surface-bg pb-16 pt-35 ${
         isStorefrontHome ? "storefront-home gap-8 sm:gap-10" : "gap-6"
       }`}
       {...(mode === "builder" ? { "data-home-layout": "" } : {})}
