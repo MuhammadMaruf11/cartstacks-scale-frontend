@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/incompatible-library */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -9,7 +10,11 @@ import { Button, Input, Form, Switch, InputNumber, TreeSelect } from "antd";
 import toast from "react-hot-toast";
 import { CategoryPayload } from "./types/category";
 import { CategoryFormData, categorySchema } from "./schemas/categorySchema";
-import { useCreateCategory, useUpdateCategory, useCategoryAdminTree } from "@/hooks/useCategories";
+import {
+  useCreateCategory,
+  useUpdateCategory,
+  useCategoryAdminTree,
+} from "@/hooks/useCategories";
 import {
   asTree,
   findNode,
@@ -69,8 +74,14 @@ const CategoryForm = ({ id, data }: CategoryFormProps) => {
   // CategoriesService.assertNoCycle() — this is the UX counterpart).
   const { data: treeRes } = useCategoryAdminTree();
   const tree = useMemo(() => asTree(treeRes), [treeRes]);
-  const blocked = useMemo(() => (id ? subtreeIds(findNode(tree, id)) : new Set<string>()), [tree, id]);
-  const parentTreeData = useMemo(() => toTreeSelectData(tree, { excludeIds: blocked }), [tree, blocked]);
+  const blocked = useMemo(
+    () => (id ? subtreeIds(findNode(tree, id)) : new Set<string>()),
+    [tree, id],
+  );
+  const parentTreeData = useMemo(
+    () => toTreeSelectData(tree, { excludeIds: blocked }),
+    [tree, blocked],
+  );
   const selectedParentId = watch("parentId");
   const parentPath = selectedParentId ? pathNames(tree, selectedParentId) : [];
 
@@ -137,10 +148,8 @@ const CategoryForm = ({ id, data }: CategoryFormProps) => {
     }
   };
 
-
   return (
     <div className="admin-card">
-
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Category Name */}
@@ -225,7 +234,9 @@ const CategoryForm = ({ id, data }: CategoryFormProps) => {
                   value={value || undefined}
                   onChange={(v) => onChange(v ?? null)}
                   treeData={parentTreeData}
-                  styles={{ popup: { root: { maxHeight: 360, overflow: "auto" } } }}
+                  styles={{
+                    popup: { root: { maxHeight: 360, overflow: "auto", backgroundColor: "white" } },
+                  }}
                 />
               </Form.Item>
             )}
@@ -252,10 +263,7 @@ const CategoryForm = ({ id, data }: CategoryFormProps) => {
             name="imageFile"
             control={control}
             render={({ field: { value, onChange } }) => (
-              <Form.Item
-                label="Category Image"
-                className="md:col-span-2"
-              >
+              <Form.Item label="Category Image" className="md:col-span-2">
                 <ImageFileField
                   emit="array"
                   spec="categoryImage"
@@ -336,7 +344,10 @@ const CategoryForm = ({ id, data }: CategoryFormProps) => {
               <Form.Item
                 label="Canonical URL override (optional)"
                 validateStatus={error ? "error" : ""}
-                help={error?.message ?? "Leave blank to use this category's own page URL. Only a URL on your own site is used."}
+                help={
+                  error?.message ??
+                  "Leave blank to use this category's own page URL. Only a URL on your own site is used."
+                }
               >
                 <Input
                   {...field}

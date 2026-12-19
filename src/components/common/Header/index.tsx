@@ -16,7 +16,8 @@ import {
 } from "react-icons/md";
 import { useCartDrawerStore } from "@/store/cartDrawer.store";
 import { useCartStore } from "@/store/cart.store";
-import { useCategoryMenu } from "@/hooks/useCategories";
+import { useCategoryMenu, useCategoryTree } from "@/hooks/useCategories";
+import { buildMegaTree, unwrapList } from "@/lib/megaMenu";
 import { useCustomerSession } from "@/hooks/useCustomerSession";
 import { useMyProfile } from "@/hooks/useAccountAuth";
 import { headerCustomerView } from "@/lib/headerCustomer";
@@ -24,6 +25,7 @@ import { useWishlistIds } from "@/hooks/useWishlist";
 import { usePublicSiteSetting } from "@/hooks/useSettings";
 import { MenuItem } from "@/types";
 import MobileMenu from "./MobileMenu";
+import CategoryMegaMenu from "./CategoryMegaMenu";
 import SearchBox from "./SearchBox";
 import HeaderAccountAvatar from "./HeaderAccountAvatar";
 
@@ -53,9 +55,13 @@ export default function Header() {
   const headerConfig = headerSettingRes?.data?.value ?? headerSettingRes?.value;
   const { data: basicInfoRes } = usePublicSiteSetting("basic_information");
   const basicInfo = basicInfoRes?.data?.value ?? basicInfoRes?.value;
-  const { data: categoryMenuRes } = useCategoryMenu();
+  const { data: categoryMenuRes, isLoading: menuLoading } = useCategoryMenu();
   const categoryMenu = categoryMenuRes?.data ?? categoryMenuRes;
   const navItems: MenuItem[] = Array.isArray(categoryMenu) ? categoryMenu : [];
+  // Images live on the category tree endpoint; the menu endpoint stays the source
+  // of the hierarchy. If the tree fails, the menus simply render without images.
+  const { data: categoryTreeRes } = useCategoryTree();
+  const megaCategories = buildMegaTree(navItems, unwrapList(categoryTreeRes));
 
   const showSearchBar = headerConfig?.showSearchBar !== false;
   const searchPlaceholder = headerConfig?.searchPlaceholder;
@@ -109,7 +115,17 @@ export default function Header() {
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:px-5 lg:h-16 lg:gap-6 lg:px-6">
         <div className="flex shrink-0 items-center gap-1 lg:gap-3">
           <div className="lg:hidden">
-            <MobileMenu menuItems={navItems} />
+            <MobileMenu
+              categories={megaCategories}
+              categoriesLoading={menuLoading}
+              logo={logo}
+              storeName={storeName}
+              searchSlot={
+                showSearchBar ? (
+                  <SearchBox variant="home" placeholder={searchPlaceholder} className="w-full" />
+                ) : null
+              }
+            />
           </div>
           <Link
             href="/"
@@ -194,7 +210,7 @@ export default function Header() {
 
       <nav
         aria-label="Main store navigation"
-        className="storefront-navigation hidden h-11 border-t border-border-subtle lg:block"
+        className="storefront-navigation relative hidden h-11 border-t border-border-subtle lg:block"
       >
         <div className="mx-auto flex h-full max-w-7xl items-stretch justify-center gap-1 overflow-x-auto whitespace-nowrap px-3 sm:px-5 lg:px-6">
           <Link
@@ -211,6 +227,11 @@ export default function Header() {
           >
             <MdCategory aria-hidden="true" className="text-base" /> All products
           </Link>
+          <CategoryMegaMenu
+            categories={megaCategories}
+            loading={menuLoading}
+            triggerClassName={navLink("/categories")}
+          />
           {navItems.slice(0, NAV_CATEGORY_LIMIT).map((item) => (
             <Link
               key={item.slug}

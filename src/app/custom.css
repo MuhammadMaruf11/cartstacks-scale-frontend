@@ -464,3 +464,13 @@ button.ant-btn.css-dev-only-do-not-override-ypkju9.css-var-root.ant-btn-default.
     animation: none !important;
   }
 }
+
+/* Desktop category mega menu: short fade/slide in, off for reduced motion. */
+@keyframes mega-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mega-menu-panel { animation: mega-menu-in 140ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .mega-menu-panel { animation: none; }
+}
