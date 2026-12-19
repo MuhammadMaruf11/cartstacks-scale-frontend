@@ -192,7 +192,7 @@ export default function VariantModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="cart-variant-modal-title"
-        className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl transition-all animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none motion-reduce:transition-none sm:p-6"
+        className="storefront-modal-panel relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl transition-all animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none motion-reduce:transition-none sm:p-6"
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-4">
@@ -262,7 +262,7 @@ export default function VariantModal({
         <button
           onClick={handleUpdate}
           disabled={!selectedVariation || availableStock <= 0}
-          className="w-full mt-2 rounded-md bg-[#112222] py-3.5 font-semibold text-white transition hover:bg-secondary disabled:opacity-40 disabled:cursor-not-allowed"
+          className="mt-2 w-full rounded-lg bg-primary py-3.5 font-semibold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
         >
           {!selectedVariation
             ? "Select options"

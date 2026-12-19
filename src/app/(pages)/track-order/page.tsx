@@ -67,7 +67,7 @@ function TrackOrderForm() {
 
   return (
     <div className="container mx-auto max-w-2xl px-3 pb-16 pt-24 sm:px-4 sm:pt-28">
-      <div className="rounded-2xl border border-border-subtle bg-white p-5 shadow-xs sm:p-8 lg:p-10">
+      <div className="storefront-content-card rounded-2xl border p-5 shadow-xs sm:p-8 lg:p-10">
         <h1 className="text-2xl font-bold mb-2 text-secondary">Track Your Order</h1>
         <p className="text-slate-600 mb-6">
           Enter your order number and the phone number you used at checkout.
@@ -103,7 +103,7 @@ function TrackOrderForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-primary py-3 font-semibold text-white transition-colors hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
+            className="w-full rounded-xl bg-primary py-3 font-semibold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
           >
             {loading ? "Checking…" : "Track Order"}
           </button>

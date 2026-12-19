@@ -39,11 +39,11 @@ export default function WishlistPage() {
 
   if (!isLoggedIn) {
     return shell(
-      <div className="rounded-2xl border border-dashed border-border-subtle bg-white px-5 py-20 text-center">
+      <div className="storefront-content-card rounded-2xl border border-dashed px-5 py-20 text-center">
         <p className="mb-4 text-slate-600">Log in to see and manage your wishlist.</p>
         <Link
           href={`/account/login?callbackUrl=${encodeURIComponent("/wishlist")}`}
-          className="inline-block rounded-lg bg-primary px-6 py-3 font-medium text-white hover:bg-orange-700"
+          className="inline-flex min-h-11 items-center rounded-lg bg-primary px-6 py-3 font-medium text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Log in
         </Link>
@@ -80,11 +80,11 @@ export default function WishlistPage() {
 
   if (entries.length === 0) {
     return shell(
-      <div className="rounded-2xl border border-dashed border-border-subtle bg-white px-5 py-20 text-center text-slate-500">
+      <div className="storefront-content-card rounded-2xl border border-dashed px-5 py-20 text-center text-slate-500">
         <p className="mb-4">Your wishlist is empty. Tap the heart on any product to save it here.</p>
         <Link
           href="/products"
-          className="inline-block rounded-lg bg-primary px-6 py-3 font-medium text-white hover:bg-orange-700"
+          className="inline-flex min-h-11 items-center rounded-lg bg-primary px-6 py-3 font-medium text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Browse products
         </Link>

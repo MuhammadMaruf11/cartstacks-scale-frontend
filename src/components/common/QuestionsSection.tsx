@@ -173,7 +173,7 @@ function AskForm({ target, loginCallback }: { target: Target; loginCallback?: st
       <button
         type="submit"
         disabled={ask.isPending}
-        className="hp-press w-full rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        className="hp-press w-full rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
         {ask.isPending ? "Sending…" : "Submit question"}
       </button>

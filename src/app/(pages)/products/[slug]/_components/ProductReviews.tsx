@@ -336,7 +336,7 @@ function ReviewForm({
         <button
           type="submit"
           disabled={pending}
-          className="hp-press rounded-lg bg-primary px-5 py-2 text-sm font-bold text-white hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+          className="hp-press rounded-lg bg-primary px-5 py-2 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending
             ? "Submitting…"

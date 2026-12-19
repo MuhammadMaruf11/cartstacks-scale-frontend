@@ -70,7 +70,7 @@ export default function UnsubscribeClient() {
     }
   };
 
-  const card = "w-full rounded-2xl border border-border bg-white p-6 text-center shadow-sm sm:p-8";
+  const card = "storefront-content-card w-full rounded-2xl border border-border-subtle p-6 text-center shadow-sm sm:p-8";
   const h1 = "text-xl font-bold text-primary outline-none sm:text-2xl";
   const p = "mt-3 text-sm leading-relaxed text-text-secondary";
   const btn =

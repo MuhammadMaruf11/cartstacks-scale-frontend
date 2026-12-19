@@ -10,9 +10,9 @@ export default function LoadError({
   retryHref: string;
 }) {
   return (
-    <div role="alert" className="rounded-xl border border-red-200 bg-red-50 py-14 text-center text-red-700">
+    <div role="alert" className="rounded-xl border border-error/20 bg-error/10 py-14 text-center text-error">
       <p>{message}</p>
-      <Link href={retryHref} className="mt-3 inline-block rounded border border-red-300 px-4 py-1.5 text-sm hover:bg-red-100">
+      <Link href={retryHref} className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-error/30 px-4 text-sm font-medium transition-colors hover:bg-error/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error">
         Try again
       </Link>
     </div>

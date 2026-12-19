@@ -96,7 +96,7 @@ export default function SearchBox({ className, inputClassName, ifPrefix, ifSuffi
           type="button"
           onClick={submitSearch}
           aria-label="Search"
-          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center bg-primary px-4 text-white transition-colors hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center bg-primary px-4 text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
         >
           <SearchOutlined />
         </button>

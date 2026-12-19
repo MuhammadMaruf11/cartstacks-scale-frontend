@@ -12,7 +12,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="inline-block px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-orange-700 transition-colors"
+          className="inline-flex min-h-11 items-center px-6 py-3 bg-primary text-white rounded-lg font-medium hover:brightness-95 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Back to Home
         </Link>

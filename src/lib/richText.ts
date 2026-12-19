@@ -2,7 +2,7 @@
 // The project does not ship the typography plugin, so basic list/heading/link
 // styling is restored here. Wide tables/code scroll instead of widening the page.
 export const RICH_TEXT_CLASS =
-  "max-w-none break-words text-[15px] leading-relaxed text-slate-700 " +
+  "max-w-none break-words text-[15px] leading-relaxed text-text-secondary " +
   "[&_img]:h-auto [&_img]:max-w-full [&_iframe]:max-w-full [&_video]:max-w-full " +
   "[&_p]:mb-3 [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mb-1 " +
   "[&_h1]:mb-3 [&_h1]:mt-6 [&_h1]:text-xl [&_h1]:font-bold [&_h1]:text-secondary " +

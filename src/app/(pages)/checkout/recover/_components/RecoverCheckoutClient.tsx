@@ -89,25 +89,25 @@ export default function RecoverCheckoutClient() {
   };
 
   return (
-    <div className="w-full text-center space-y-4" aria-live="polite">
-      <h1 className="text-xl font-semibold">Complete your order</h1>
+    <div className="storefront-content-card w-full space-y-4 rounded-2xl border p-6 text-center shadow-sm sm:p-8" aria-live="polite">
+      <h1 className="text-xl font-semibold text-foreground sm:text-2xl">Complete your order</h1>
       {state.phase === "checking" && <p className="text-sm text-text-muted">Checking your link…</p>}
       {state.phase === "invalid" && (
         <>
           <p className="text-sm">{INVALID_TEXT[state.reason] ?? INVALID_TEXT.invalid}</p>
-          <Link href="/" className="underline text-sm">Continue shopping</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Continue shopping</Link>
         </>
       )}
       {state.phase === "ready" && (
         state.requiresSignIn && !isLoggedIn ? (
           <>
             <p className="text-sm text-text-muted">Please sign in to the account this e-mail was sent to.</p>
-            <Link href={`/account/login?callbackUrl=${encodeURIComponent("/checkout/recover")}`} className="inline-block rounded-md bg-primary px-5 py-2.5 text-white">Sign in</Link>
+            <Link href={`/account/login?callbackUrl=${encodeURIComponent("/checkout/recover")}`} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-2.5 font-semibold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Sign in</Link>
           </>
         ) : (
           <>
             <p className="text-sm text-text-muted">We&apos;ll put your items back in your cart at today&apos;s prices and availability, then you can finish checking out.</p>
-            <button type="button" onClick={restore} className="rounded-md bg-primary px-5 py-2.5 text-white">Restore my items</button>
+            <button type="button" onClick={restore} className="min-h-11 rounded-lg bg-primary px-5 py-2.5 font-semibold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Restore my items</button>
           </>
         )
       )}
@@ -119,14 +119,14 @@ export default function RecoverCheckoutClient() {
           {state.unavailable.length > 0 && <p className="text-text-muted">No longer available: {state.unavailable.join(", ")}.</p>}
           {state.couponDropped && <p className="text-text-muted">Any discount code is not applied automatically; enter it again at checkout.</p>}
           <p className="text-text-muted">Prices, delivery charge and stock are checked again at checkout.</p>
-          <Link href="/checkout" className="inline-block rounded-md bg-primary px-5 py-2.5 text-white">Go to checkout</Link>
+          <Link href="/checkout" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-2.5 font-semibold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Go to checkout</Link>
         </div>
       )}
       {state.phase === "error" && (
         <>
-          <p className="text-sm text-red-600">{state.message}</p>
+          <p className="text-sm text-error">{state.message}</p>
           {state.retryable && token && (
-            <button type="button" onClick={restore} className="rounded-md bg-primary px-5 py-2.5 text-white">Try again</button>
+            <button type="button" onClick={restore} className="min-h-11 rounded-lg bg-primary px-5 py-2.5 font-semibold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Try again</button>
           )}
         </>
       )}

@@ -48,7 +48,7 @@ export default function CookieConsentBanner() {
       <button
         type="button"
         onClick={() => setReopened(true)}
-        className="fixed left-3 bottom-[calc(var(--mobile-nav-height)+1rem)] translate-y-(--mobile-nav-shift) transition-transform duration-300 ease-out motion-reduce:transition-none md:bottom-3 md:translate-y-0 z-40 rounded-full border border-gray-300 bg-white/95 px-3 py-1.5 text-xs text-gray-700 shadow hover:bg-gray-50"
+        className="storefront-cookie-preferences fixed left-3 bottom-[calc(var(--mobile-nav-height)+1rem)] translate-y-(--mobile-nav-shift) transition-transform duration-300 ease-out motion-reduce:transition-none md:bottom-3 md:translate-y-0 z-40 rounded-full border border-border-subtle bg-background/95 px-3 py-1.5 text-xs text-text-secondary shadow hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Manage cookie preferences
       </button>
@@ -66,24 +66,24 @@ export default function CookieConsentBanner() {
   const optionClass = (value: "accepted" | "rejected", primary: boolean) =>
     `px-4 py-2 text-sm rounded-lg ${
       primary
-        ? "bg-black text-white hover:bg-gray-800"
-        : "border border-gray-300 hover:bg-gray-50"
-    } ${decision === value ? "ring-2 ring-offset-1 ring-gray-400" : ""}`;
+        ? "bg-primary text-white hover:brightness-95"
+        : "border border-border-subtle text-text-secondary hover:bg-surface-muted"
+    } ${decision === value ? "ring-2 ring-offset-1 ring-primary" : ""}`;
 
   return (
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed bottom-0 left-0 right-0 z-999 bg-white border-t border-gray-200 shadow-lg p-4"
+      className="storefront-cookie-dialog fixed bottom-0 left-0 right-0 z-999 border-t border-border-subtle p-4 shadow-lg"
     >
       <div className="container mx-auto flex flex-col sm:flex-row items-center gap-4 justify-between">
         <div
-          className="text-sm text-gray-700 [&_p]:m-0"
+          className="text-sm text-text-secondary [&_p]:m-0"
           dangerouslySetInnerHTML={{ __html: config.agreementText }}
         />
         <div className="flex flex-col items-center gap-2 shrink-0">
           {decision !== null && (
-            <p className="text-xs text-gray-500 m-0">
+            <p className="m-0 text-xs text-text-muted">
               Current choice: {decision === "accepted" ? "Accepted" : "Rejected"}
             </p>
           )}
@@ -92,7 +92,7 @@ export default function CookieConsentBanner() {
               <button
                 type="button"
                 onClick={() => setReopened(false)}
-                className="px-4 py-2 text-sm text-gray-600 hover:underline"
+                className="px-4 py-2 text-sm text-text-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Close
               </button>

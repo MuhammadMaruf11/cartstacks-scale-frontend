@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import {
   MdCategory,
@@ -14,7 +14,7 @@ import {
   MdSupportAgent,
   MdBolt,
 } from "react-icons/md";
-import CartDrawer from "@/components/ui/CartDrawer";
+import { useCartDrawerStore } from "@/store/cartDrawer.store";
 import { useCartStore } from "@/store/cart.store";
 import { useCategoryMenu } from "@/hooks/useCategories";
 import { useCustomerSession } from "@/hooks/useCustomerSession";
@@ -43,9 +43,11 @@ export default function Header() {
   const { isLoggedIn, customerId } = useCustomerSession();
   const showCustomer = isClient && isLoggedIn;
   const { data: profileRes } = useMyProfile({ enabled: showCustomer });
-  const customer = showCustomer ? headerCustomerView(profileRes, customerId) : null;
+  const customer = showCustomer
+    ? headerCustomerView(profileRes, customerId)
+    : null;
   const { data: wishlistIds } = useWishlistIds();
-  const [isCartOpen, setIsCartOpen] = useState(false);
+  const openCart = useCartDrawerStore((state) => state.open);
 
   const { data: headerSettingRes } = usePublicSiteSetting("header_setup");
   const headerConfig = headerSettingRes?.data?.value ?? headerSettingRes?.value;
@@ -58,9 +60,13 @@ export default function Header() {
   const showSearchBar = headerConfig?.showSearchBar !== false;
   const searchPlaceholder = headerConfig?.searchPlaceholder;
   const cartCount = isClient ? items.length : 0;
-  const cartTotal = isClient ? items.reduce((sum, item) => sum + item.price * item.quantity, 0) : 0;
-  const wishCount = isClient && Array.isArray(wishlistIds) ? wishlistIds.length : 0;
-  const logo = basicInfo?.headerLogo || headerConfig?.logoUrl || "/images/logo/logo.png";
+  const cartTotal = isClient
+    ? items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+    : 0;
+  const wishCount =
+    isClient && Array.isArray(wishlistIds) ? wishlistIds.length : 0;
+  const logo =
+    basicInfo?.headerLogo || headerConfig?.logoUrl || "/images/logo/logo.png";
   const storeName = basicInfo?.siteName || "CartStacks Scale";
 
   const navLink = (href: string) =>
@@ -73,11 +79,11 @@ export default function Header() {
   const cartAction = () => (
     <button
       type="button"
-      onClick={() => setIsCartOpen(true)}
-      aria-label={cartCount ? `Open cart with ${cartCount} item types` : "Open cart"}
-      className={`relative inline-flex min-h-11 items-center justify-center gap-2 rounded-xl transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-        "px-3"
-      }`}
+      onClick={openCart}
+      aria-label={
+        cartCount ? `Open cart with ${cartCount} item types` : "Open cart"
+      }
+      className={`relative inline-flex min-h-11 items-center justify-center gap-2 rounded-xl transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${"px-3"}`}
     >
       <span className="relative flex h-6 w-6 items-center justify-center">
         <MdShoppingBag aria-hidden="true" className="text-[23px]" />
@@ -88,16 +94,18 @@ export default function Header() {
         )}
       </span>
       <span className="hidden flex-col items-start leading-tight xl:flex">
-        <span className="text-[9px] font-semibold uppercase text-text-muted">Cart total</span>
-        <span className="text-xs font-bold">৳{cartTotal.toLocaleString("en-BD")}</span>
+        <span className="text-[9px] font-semibold uppercase text-text-muted">
+          Cart total
+        </span>
+        <span className="text-xs font-bold">
+          ৳{cartTotal.toLocaleString("en-BD")}
+        </span>
       </span>
     </button>
   );
 
   return (
     <header className="storefront-header fixed inset-x-0 top-0 z-60 border-b border-border-subtle shadow-sm">
-      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
-
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:px-5 lg:h-16 lg:gap-6 lg:px-6">
         <div className="flex shrink-0 items-center gap-1 lg:gap-3">
           <div className="lg:hidden">
@@ -121,7 +129,11 @@ export default function Header() {
 
         {showSearchBar && (
           <div className="hidden min-w-0 flex-1 lg:block lg:px-6">
-            <SearchBox variant="home" placeholder={searchPlaceholder} className="mx-auto w-full max-w-2xl" />
+            <SearchBox
+              variant="home"
+              placeholder={searchPlaceholder}
+              className="mx-auto w-full max-w-2xl"
+            />
           </div>
         )}
 
@@ -129,7 +141,11 @@ export default function Header() {
           <Link
             href="/account"
             title={customer?.hasName ? customer.label : "My Account"}
-            aria-label={customer?.hasName ? `${customer.label} - My account` : "My account"}
+            aria-label={
+              customer?.hasName
+                ? `${customer.label} - My account`
+                : "My account"
+            }
             className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-1.5 transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-2"
           >
             <HeaderAccountAvatar
@@ -138,14 +154,20 @@ export default function Header() {
               iconClass="text-[27px]"
             />
             <span className="hidden max-w-32 flex-col items-start text-left leading-tight sm:flex">
-              <span className="text-[9px] font-medium text-text-muted">Account</span>
-              <span className="truncate text-xs font-semibold">{customer ? customer.label : "Sign in"}</span>
+              <span className="text-[9px] font-medium text-text-muted">
+                Account
+              </span>
+              <span className="truncate text-xs font-semibold">
+                {customer ? customer.label : "Sign in"}
+              </span>
             </span>
           </Link>
 
           <Link
             href="/wishlist"
-            aria-label={wishCount ? `Wishlist with ${wishCount} saved items` : "Wishlist"}
+            aria-label={
+              wishCount ? `Wishlist with ${wishCount} saved items` : "Wishlist"
+            }
             title="Wishlist"
             className="relative hidden min-h-11 min-w-11 items-center justify-center rounded-xl transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:inline-flex"
           >
@@ -162,7 +184,11 @@ export default function Header() {
 
       {showSearchBar && (
         <div className="storefront-mobile-search border-t border-border-subtle px-3 py-2 sm:px-5 lg:hidden">
-          <SearchBox variant="home" placeholder={searchPlaceholder} className="w-full" />
+          <SearchBox
+            variant="home"
+            placeholder={searchPlaceholder}
+            className="w-full"
+          />
         </div>
       )}
 
@@ -171,33 +197,61 @@ export default function Header() {
         className="storefront-navigation hidden h-11 border-t border-border-subtle lg:block"
       >
         <div className="mx-auto flex h-full max-w-7xl items-stretch justify-center gap-1 overflow-x-auto whitespace-nowrap px-3 sm:px-5 lg:px-6">
-          <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={navLink("/")}>
+          <Link
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={navLink("/")}
+          >
             <MdHome aria-hidden="true" className="text-base" /> Home
           </Link>
-          <Link href="/products" aria-current={pathname === "/products" ? "page" : undefined} className={navLink("/products")}>
+          <Link
+            href="/products"
+            aria-current={pathname === "/products" ? "page" : undefined}
+            className={navLink("/products")}
+          >
             <MdCategory aria-hidden="true" className="text-base" /> All products
           </Link>
           {navItems.slice(0, NAV_CATEGORY_LIMIT).map((item) => (
             <Link
               key={item.slug}
               href={`/categories/${item.slug}`}
-              aria-current={pathname === `/categories/${item.slug}` ? "page" : undefined}
+              aria-current={
+                pathname === `/categories/${item.slug}` ? "page" : undefined
+              }
               className={navLink(`/categories/${item.slug}`)}
             >
               {item.name}
             </Link>
           ))}
-          <Link href="/flash-sale" aria-current={pathname === "/flash-sale" ? "page" : undefined} className={navLink("/flash-sale")}>
+          <Link
+            href="/flash-sale"
+            aria-current={pathname === "/flash-sale" ? "page" : undefined}
+            className={navLink("/flash-sale")}
+          >
             <MdBolt aria-hidden="true" className="text-base" /> Flash deals
           </Link>
-          <Link href="/shops" aria-current={pathname === "/shops" ? "page" : undefined} className={navLink("/shops")}>
+          <Link
+            href="/shops"
+            aria-current={pathname === "/shops" ? "page" : undefined}
+            className={navLink("/shops")}
+          >
             <MdStorefront aria-hidden="true" className="text-base" /> Shops
           </Link>
-          <Link href="/campaign" aria-current={pathname === "/campaign" ? "page" : undefined} className={navLink("/campaign")}>
-            <MdLocalShipping aria-hidden="true" className="text-base" /> Campaign
+          <Link
+            href="/campaign"
+            aria-current={pathname === "/campaign" ? "page" : undefined}
+            className={navLink("/campaign")}
+          >
+            <MdLocalShipping aria-hidden="true" className="text-base" />{" "}
+            Campaign
           </Link>
-          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} className={navLink("/contact")}>
-            <MdSupportAgent aria-hidden="true" className="text-base" /> Customer care
+          <Link
+            href="/contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            className={navLink("/contact")}
+          >
+            <MdSupportAgent aria-hidden="true" className="text-base" /> Customer
+            care
           </Link>
         </div>
       </nav>

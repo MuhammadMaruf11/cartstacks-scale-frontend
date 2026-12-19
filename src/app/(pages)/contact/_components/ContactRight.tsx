@@ -89,7 +89,7 @@ export default function ContactRight() {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-4 sm:p-6 lg:p-8 col-span-7 overflow-hidden space-y-6">
+    <div className="storefront-content-card col-span-1 min-w-0 space-y-6 overflow-hidden rounded-xl border p-4 shadow-sm sm:p-6 md:col-span-7 lg:p-8">
       <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-4 sm:mb-6">
         Contact form
       </h2>
@@ -136,12 +136,14 @@ export default function ContactRight() {
 
       <div>
         <p className="text-sm font-medium mb-2">Select subject</p>
-        <div className="flex flex-wrap gap-2 sm:gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3" role="group" aria-label="Contact subject">
           {SUBJECTS.map((sub) => (
             <button
               key={sub}
+              type="button"
+              aria-pressed={subject === sub}
               onClick={() => setSubject(sub)}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2 sm:py-2.5 rounded-full border transition text-xs sm:text-base font-medium bg-white text-slate-900 border-border-subtle ${subject === sub ? "border-primary" : ""}`}
+              className={`flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition sm:gap-2 sm:px-6 sm:py-2.5 sm:text-base bg-surface-bg text-slate-900 border-border-subtle ${subject === sub ? "border-primary" : ""}`}
             >
               <span className="whitespace-nowrap">{sub}</span>
               <span
@@ -161,7 +163,7 @@ export default function ContactRight() {
         <button
           onClick={handleSubmit}
           disabled={isSubmitting || fields.length === 0}
-          className="bg-[#1a202c] text-white px-8 py-3 rounded-xl font-medium hover:bg-secondary disabled:opacity-50"
+          className="rounded-lg bg-primary px-8 py-3 font-medium text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
         >
           {isSubmitting ? "Sending..." : "Send Message"}
         </button>

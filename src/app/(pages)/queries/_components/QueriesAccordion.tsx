@@ -11,12 +11,13 @@ interface FaqItem {
 
 export default function QueriesAccordion({ data }: { data: FaqItem[] }) {
   if (data.length === 0) {
-    return <Empty description="No FAQs have been added yet" />;
+    return <Empty className="storefront-faq-empty" description="No FAQs have been added yet" />;
   }
 
   return (
     <Collapse
       accordion
+      className="storefront-faq-accordion"
       items={data.map((item) => ({
         key: item.id,
         label: <span className="font-medium">{item.question}</span>,

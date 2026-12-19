@@ -444,7 +444,7 @@ export default function ProductRight({
               type="button"
               onClick={handleAddToCart}
               disabled={purchaseBlocked}
-              className={`${ctaBase} bg-primary hover:bg-orange-700`}
+              className={`${ctaBase} bg-primary hover:brightness-95`}
             >
               <HomeIcon name="shopping_cart" className="text-lg" /> Add to Cart
             </button>
@@ -578,7 +578,7 @@ export default function ProductRight({
               type="button"
               onClick={handleAddToCart}
               disabled={purchaseBlocked}
-              className="hp-press h-10 rounded-lg bg-primary px-4 text-sm font-bold text-white hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+              className="hp-press h-10 rounded-lg bg-primary px-4 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
               Add to Cart
             </button>

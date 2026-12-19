@@ -9,7 +9,7 @@ export default function ShopCard({ shop }: { shop: PublicShopCard }) {
   return (
     <Link
       href={`/shops/${shop.slug}`}
-      className="group overflow-hidden rounded-xl border border-border-subtle bg-white transition hover:shadow-md"
+      className="storefront-content-card group overflow-hidden rounded-xl border transition hover:shadow-md"
     >
       <div className="relative aspect-video w-full bg-surface-muted">
         {cover && (

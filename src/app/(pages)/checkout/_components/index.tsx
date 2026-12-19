@@ -314,7 +314,7 @@ export default function CheckoutComp() {
         <div className="grid grid-cols-1 items-start gap-5 sm:gap-7 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Cart Summary */}
           <div className="lg:col-span-6 xl:col-span-5 space-y-6 lg:sticky lg:top-28">
-            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6">
+            <div className="storefront-checkout-card overflow-hidden rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6">
               <div className="flex items-center gap-2 pb-4 mb-6 border-b border-slate-100">
                 <ShoppingOutlined className="text-lg text-primary" />
                 <h2 className="text-lg font-bold text-slate-800">
@@ -353,7 +353,7 @@ export default function CheckoutComp() {
             </div>
 
             {/* Payment info — only what the store actually supports (COD). */}
-            <div className="flex items-center gap-3 rounded-xl border border-border-subtle bg-white p-3.5 shadow-xs">
+            <div className="storefront-checkout-card flex items-center gap-3 rounded-xl border border-border-subtle bg-white p-3.5 shadow-xs">
               <TruckOutlined className="text-xl text-secondary" aria-hidden="true" />
               <div>
                 <p className="text-xs font-semibold text-slate-800">Cash on Delivery</p>
@@ -364,7 +364,7 @@ export default function CheckoutComp() {
 
           {/* Right Column: Shipping & Payment Form */}
           <div className="lg:col-span-6 xl:col-span-7">
-            <div className="rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6 md:p-8">
+            <div className="storefront-checkout-card rounded-2xl border border-border-subtle bg-white p-4 shadow-xs sm:p-6 md:p-8">
               <div className="flex items-center gap-2 pb-4 mb-6 border-b border-slate-100">
                 <div className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary text-white text-xs font-bold">
                   2

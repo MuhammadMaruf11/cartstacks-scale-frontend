@@ -295,7 +295,7 @@ export default function ProductLeft({
                 href={current.video.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hp-press rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="hp-press rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Watch product video <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (opens in a new tab)</span>

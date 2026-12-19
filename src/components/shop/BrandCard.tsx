@@ -6,7 +6,7 @@ import { PublicBrandCard } from "@/services/shopPublicService";
 export default function BrandCard({ brand }: { brand: PublicBrandCard }) {
   const logo = safeImageSrc(brand.logo);
   return (
-    <div className="rounded-xl border border-border-subtle bg-white p-4 transition hover:shadow-md">
+    <div className="storefront-content-card rounded-xl border p-4 transition hover:shadow-md">
       <Link href={`/brands/${brand.slug}`} className="block">
         <div className="mb-3 flex h-20 items-center justify-center rounded-lg bg-surface-bg">
           {logo ? (

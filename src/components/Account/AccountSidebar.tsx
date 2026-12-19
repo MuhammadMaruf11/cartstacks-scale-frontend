@@ -46,7 +46,7 @@ function NavLinks({
   };
 
   return (
-    <nav className="flex flex-col gap-1.5 p-1">
+    <nav aria-label="Customer account" className="storefront-account-nav flex flex-col gap-1 p-1">
       {NAV_ITEMS.map((item) => {
         const isActive = pathname === item.href || (item.href !== "/account" && pathname.startsWith(`${item.href}/`));
         const Icon = item.icon;
@@ -55,7 +55,8 @@ function NavLinks({
             key={item.href}
             href={item.href}
             onClick={onNavigate}
-            className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            aria-current={isActive ? "page" : undefined}
+            className={`storefront-account-nav-link group relative flex min-h-11 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               isActive
                 ? "bg-primary text-white shadow-sm"
                 : "text-slate-600 hover:text-slate-900 hover:bg-surface-bg"
@@ -71,7 +72,7 @@ function NavLinks({
             />
             <span>{item.label}</span>
             {isActive && (
-              <span className="absolute right-3 w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" />
+              <span className="absolute right-3 w-1.5 h-1.5 rounded-full bg-white/80" aria-hidden="true" />
             )}
           </Link>
         );
@@ -93,15 +94,16 @@ function NavLinks({
 export default function AccountSidebar() {
   const pathname = usePathname();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const currentPage = NAV_ITEMS.find((item) => pathname === item.href || (item.href !== "/account" && pathname.startsWith(`${item.href}/`)))?.label ?? "Account";
 
   return (
-    <>
+    <div className="storefront-account-sidebar">
       {/* Desktop persistent sidebar */}
       <aside className="hidden md:block w-64 shrink-0">
-        <div className="sticky top-28 rounded-2xl border border-border-subtle bg-white p-3 shadow-xs">
+        <div className="sticky top-28 rounded-2xl border border-border-subtle bg-white p-3 shadow-sm">
           <div className="px-4 py-3 mb-2 border-b border-border-subtle">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Account Menu
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Your account
             </h3>
           </div>
           <NavLinks pathname={pathname} />
@@ -109,13 +111,17 @@ export default function AccountSidebar() {
       </aside>
 
       {/* Mobile: Menu Toggle Button + Styled Drawer */}
-      <div className="md:hidden mb-4">
+      <div className="storefront-account-mobile-nav md:hidden mb-4">
         <button
+          type="button"
           onClick={() => setIsDrawerOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={isDrawerOpen}
           className="flex min-h-11 items-center gap-2 rounded-xl border border-border-subtle bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-xs transition-colors hover:bg-surface-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <MdMenu size={20} className="text-primary" />
-          <span>Account Navigation</span>
+          <span className="flex-1 text-left">{currentPage}</span>
+          <span className="text-xs text-text-muted">Account menu</span>
         </button>
 
         <Drawer
@@ -137,6 +143,6 @@ export default function AccountSidebar() {
           />
         </Drawer>
       </div>
-    </>
+    </div>
   );
 }

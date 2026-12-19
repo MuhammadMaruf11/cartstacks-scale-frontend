@@ -54,7 +54,7 @@ export default function OrderConfirmationPage() {
 
   return (
     <div className="container mx-auto max-w-2xl px-3 pb-16 pt-24 sm:px-4 sm:pt-28">
-      <div className="rounded-2xl border border-border-subtle bg-white p-5 text-center shadow-xs sm:p-8 lg:p-10">
+      <div className="storefront-content-card rounded-2xl border p-5 text-center shadow-xs sm:p-8 lg:p-10">
         <CheckCircleOutlined className="text-6xl text-green-500 mb-6" />
         <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-secondary">
           Thank you for your order!

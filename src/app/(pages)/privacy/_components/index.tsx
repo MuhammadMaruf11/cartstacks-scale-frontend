@@ -16,6 +16,7 @@ export default async function PrivacyComp() {
   return (
     <div className="pt-28">
       <div className="container mx-auto max-w-4xl px-4 pb-10 pt-4">
+        <div className="storefront-content-card rounded-2xl border p-5 shadow-sm sm:p-8">
         {privacyData ? (
           <div>
             <h1 className="text-2xl font-bold mb-6 text-secondary">Privacy Policy</h1>
@@ -32,7 +33,8 @@ export default async function PrivacyComp() {
             </p>
           </div>
         )}
-        <FooterContacts address={primaryAddress} />
+        </div>
+        <div className="mt-6"><FooterContacts address={primaryAddress} /></div>
       </div>
     </div>
   );

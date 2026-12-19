@@ -16,11 +16,11 @@ const FooterContacts = ({ address }: Props) => {
   if (!address) return null;
 
   return (
-    <div className="border-t pt-6 border-border-subtle">
+    <div className="border-t border-border-subtle pt-6 text-text-secondary">
       <h3 className="font-bold text-lg mb-2">📞 Contact Us</h3>
-      {address.address && <p className="text-slate-700 mb-2">{address.address}</p>}
-      {address.email && <p>Email: {address.email}</p>}
-      {address.phone && <p>Phone: {address.phone}</p>}
+      {address.address && <p className="mb-2">{address.address}</p>}
+      {address.email && <p>Email: <a href={`mailto:${address.email}`} className="rounded-sm underline-offset-2 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{address.email}</a></p>}
+      {address.phone && <p>Phone: <a href={`tel:${address.phone}`} className="rounded-sm underline-offset-2 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{address.phone}</a></p>}
     </div>
   );
 };

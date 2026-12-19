@@ -56,7 +56,7 @@ export default async function ContactLeft() {
   };
 
   return (
-    <div className="space-y-6 col-span-5">
+    <div className="col-span-1 min-w-0 space-y-6 md:col-span-5">
       <div className="flex items-center gap-3">
         <div className="bg-primary text-white p-3 rounded-lg font-bold">G</div>
         <div>
@@ -66,7 +66,7 @@ export default async function ContactLeft() {
       </div>
 
       {addresses.length === 0 && (
-        <div className="bg-white rounded-xl shadow-sm px-2 py-4 lg:p-6 text-sm text-slate-500">
+        <div className="storefront-content-card rounded-xl border px-2 py-4 text-sm text-slate-500 shadow-sm lg:p-6">
           Contact information hasn't been set up yet.
         </div>
       )}
@@ -74,10 +74,10 @@ export default async function ContactLeft() {
       {addresses.map((address: any) => (
         <div
           key={address.id}
-          className="bg-white rounded-xl shadow-sm px-2 py-4 lg:p-6 space-y-3"
+          className="storefront-content-card space-y-3 rounded-xl border px-2 py-4 shadow-sm lg:p-6"
         >
           <div className="flex items-center gap-4">
-            <div className="bg-orange-50 p-3 rounded-full text-orange-600">
+            <div className="rounded-full bg-primary/10 p-3 text-primary">
               <FaStore />
             </div>
             <div>
@@ -102,7 +102,7 @@ export default async function ContactLeft() {
       ))}
 
       {/* Dynamic Social Links Section */}
-      <div className="bg-white rounded-xl shadow-sm px-2 py-4 lg:p-6">
+      <div className="storefront-content-card rounded-xl border px-2 py-4 shadow-sm lg:p-6">
         <p className="font-bold mb-3">Follow us</p>
         <div className="flex flex-wrap gap-2.5">
           {SOCIAL_LIST.map((s) => {
@@ -117,7 +117,7 @@ export default async function ContactLeft() {
                 rel="noopener noreferrer"
                 title={s.title}
                 aria-label={s.title}
-                className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center hover:bg-primary hover:text-white transition-colors text-sm"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-muted text-sm transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {s.icon}
               </Link>

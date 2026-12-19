@@ -43,6 +43,24 @@ export default function StorefrontTheme({ children, appearance }: { children: Re
           borderRadius: radius,
           controlHeight: size,
         },
+        components: {
+          Card: {
+            borderRadiusLG: bounded("cardRadius", 0, 32, STOREFRONT_APPEARANCE_DEFAULTS.cardRadius),
+          },
+          Modal: {
+            borderRadiusLG: bounded("cardRadius", 0, 32, STOREFRONT_APPEARANCE_DEFAULTS.cardRadius),
+          },
+          Table: {
+            headerBg: colors.backgroundSecondaryColor,
+            headerColor: colors.textSecondaryColor,
+            rowHoverBg: colors.backgroundSecondaryColor,
+            borderColor: colors.borderColor,
+          },
+          Tabs: {
+            itemSelectedColor: colors.primaryColor,
+            inkBarColor: colors.primaryColor,
+          },
+        },
       }}
     >
       {children}

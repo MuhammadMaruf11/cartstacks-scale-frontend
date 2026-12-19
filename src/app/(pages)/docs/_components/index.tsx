@@ -14,19 +14,19 @@ import {
 const BADGE: Record<Release["status"], { label: string; className: string }> = {
   current: {
     label: "Current Release",
-    className: "bg-green-100 text-green-700",
+    className: "bg-success/10 text-success",
   },
   candidate: {
     label: "Release Candidate — awaiting approval",
-    className: "bg-blue-100 text-blue-700",
+    className: "bg-info/10 text-info",
   },
   released: {
     label: "Previous Release",
-    className: "bg-gray-100 text-gray-600",
+    className: "bg-surface-muted text-text-secondary",
   },
   planned: {
     label: "Planned — not yet built",
-    className: "bg-amber-100 text-amber-700",
+    className: "bg-warning/10 text-warning",
   },
 };
 
@@ -47,7 +47,7 @@ function Bullets({
 }) {
   return (
     <ul
-      className={`list-disc list-inside space-y-1 text-gray-700 text-sm leading-relaxed ${className}`}
+      className={`list-disc list-inside space-y-1 text-text-secondary text-sm leading-relaxed ${className}`}
     >
       {items.map((item) => (
         <li key={item}>{item}</li>
@@ -59,7 +59,7 @@ function Bullets({
 function ReleaseCard({ release }: { release: Release }) {
   const badge = BADGE[release.status];
   return (
-    <div className="border border-gray-200 rounded-lg p-4">
+    <div className="storefront-content-card rounded-lg border p-4">
       <div className="flex flex-wrap items-center gap-2 mb-2">
         <span className="font-bold">V{release.version}</span>
         <span
@@ -69,24 +69,24 @@ function ReleaseCard({ release }: { release: Release }) {
         </span>
         {/* Only releases that actually shipped carry a date; never invent one. */}
         {release.date && (
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-text-muted">
             Released {formatDate(release.date)}
           </span>
         )}
         {release.status === "candidate" && (
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-text-muted">
             Release date to be set on approval
           </span>
         )}
       </div>
       {release.summary && (
-        <p className="text-sm text-gray-600 mb-2">{release.summary}</p>
+        <p className="mb-2 text-sm text-text-secondary">{release.summary}</p>
       )}
       <Bullets items={release.notes} />
 
       {release.highlights && release.highlights.length > 0 && (
         <div className="mt-3">
-          <h4 className="text-sm font-semibold text-gray-900 mb-1">
+          <h4 className="mb-1 text-sm font-semibold text-foreground">
             Highlights
           </h4>
           <Bullets items={release.highlights} />
@@ -94,7 +94,7 @@ function ReleaseCard({ release }: { release: Release }) {
       )}
       {release.knownLimitations && release.knownLimitations.length > 0 && (
         <div className="mt-3">
-          <h4 className="text-sm font-semibold text-gray-900 mb-1">
+          <h4 className="mb-1 text-sm font-semibold text-foreground">
             Known limitations
           </h4>
           <Bullets items={release.knownLimitations} />
@@ -102,7 +102,7 @@ function ReleaseCard({ release }: { release: Release }) {
       )}
       {release.migrationNotes && release.migrationNotes.length > 0 && (
         <div className="mt-3">
-          <h4 className="text-sm font-semibold text-gray-900 mb-1">
+          <h4 className="mb-1 text-sm font-semibold text-foreground">
             Migration notes
           </h4>
           <Bullets items={release.migrationNotes} />
@@ -124,7 +124,7 @@ export default function DocsComp() {
         {/* Overview */}
         <header className="mb-10">
           <h1 className="text-3xl font-bold mb-2">Release Notes &amp; Docs</h1>
-          <p className="text-gray-600 leading-relaxed">
+          <p className="text-text-secondary leading-relaxed">
             A quick overview of what&apos;s in this release, what&apos;s still
             on the way, and where to send feedback.
           </p>
@@ -132,12 +132,12 @@ export default function DocsComp() {
             <span className="inline-flex items-center rounded-full bg-primary text-white px-3 py-1 font-semibold">
               Version {siteConfig.appVersion}
             </span>
-            <span className="inline-flex items-center rounded-full bg-gray-100 text-gray-700 px-3 py-1 font-medium">
+            <span className="inline-flex items-center rounded-full bg-surface-muted px-3 py-1 font-medium text-text-secondary">
               {STATUS}
             </span>
           </div>
           {!RELEASE_APPROVED && (
-            <p className="mt-4 rounded-lg bg-blue-50 border border-blue-100 px-4 py-3 text-sm text-blue-800 leading-relaxed">
+            <p className="mt-4 rounded-lg border border-info/20 bg-info/10 px-4 py-3 text-sm text-info leading-relaxed">
               This project has <b>no approved release yet</b>.
               {candidates.length > 0 &&
                 ` ${candidates.map((c) => `V${c.version}`).join(", ")} is a release candidate awaiting manual verification and the owner's approval.`}{" "}
@@ -152,7 +152,7 @@ export default function DocsComp() {
           {current ? (
             <ReleaseCard release={current} />
           ) : (
-            <p className="text-sm text-gray-600 border border-dashed border-gray-300 rounded-lg p-4">
+            <p className="storefront-content-card rounded-lg border border-dashed p-4 text-sm text-text-secondary">
               No release has been approved yet. The release candidate below is
               awaiting verification.
             </p>
@@ -176,14 +176,14 @@ export default function DocsComp() {
           <h2 className="text-xl font-bold mb-1">
             Implemented — Pending Verification
           </h2>
-          <p className="text-sm text-gray-500 mb-4">
+          <p className="mb-4 text-sm text-text-muted">
             What the code base contains. None of this is confirmed working until
             it has been manually verified.
           </p>
           <div className="space-y-6">
             {IMPLEMENTED_PENDING_VERIFICATION.map((group) => (
               <div key={group.title}>
-                <h3 className="font-semibold text-gray-900 mb-2">
+                <h3 className="mb-2 font-semibold text-foreground">
                   {group.title}
                 </h3>
                 <Bullets items={group.items} />
@@ -222,7 +222,7 @@ export default function DocsComp() {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-text-secondary">
               No previous releases are recorded for this project.
             </p>
           )}
@@ -232,7 +232,7 @@ export default function DocsComp() {
         {upcoming.length > 0 && (
           <section className="mb-10">
             <h2 className="text-xl font-bold mb-1">Upcoming Versions</h2>
-            <p className="text-sm text-gray-500 mb-4">
+            <p className="mb-4 text-sm text-text-muted">
               Planned work only — not yet scoped, built or scheduled.
             </p>
             <div className="space-y-4">
@@ -244,22 +244,22 @@ export default function DocsComp() {
         )}
 
         {/* FAQ / Contact — reuses the existing pages, no duplicate systems */}
-        <section className="border-t border-gray-200 pt-8">
+        <section className="border-t border-border-subtle pt-8">
           <h2 className="text-xl font-bold mb-2">Questions or feedback?</h2>
-          <p className="text-gray-700 text-sm mb-4 leading-relaxed">
+          <p className="mb-4 text-sm leading-relaxed text-text-secondary">
             Check the FAQ for common questions, or send feedback through the
             contact form — it helps shape what lands in the next patch release.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/queries"
-              className="inline-block px-5 py-2.5 bg-black text-white rounded-lg font-medium text-sm hover:bg-gray-800 transition-colors"
+              className="inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white transition hover:brightness-95"
             >
               View FAQ
             </Link>
             <Link
               href="/contact"
-              className="inline-block px-5 py-2.5 border border-gray-300 rounded-lg font-medium text-sm hover:bg-gray-50 transition-colors"
+              className="inline-block rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-medium transition-colors hover:bg-surface-muted"
             >
               Contact / Send Feedback
             </Link>

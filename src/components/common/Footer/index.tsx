@@ -143,7 +143,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={entry.title}
                   title={entry.title}
-                  className="storefront-footer-social flex h-10 w-10 items-center justify-center rounded-full bg-surface-muted text-text-secondary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="storefront-footer-social flex h-11 w-11 items-center justify-center rounded-full bg-surface-muted text-text-secondary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {entry.icon}
                 </Link>
@@ -188,10 +188,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-5 border-t border-border-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span className="mr-1 text-sm font-semibold text-text-secondary">Payment methods</span>
-            <span className="rounded-md border border-border-subtle bg-surface-muted px-3 py-1.5">bKash</span>
-            <span className="rounded-md border border-border-subtle bg-surface-muted px-3 py-1.5">Nagad</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold" aria-label="Available payment method">
+            <span className="mr-1 text-sm font-semibold text-text-secondary">Payment</span>
             <span className="rounded-md border border-border-subtle bg-surface-muted px-3 py-1.5">Cash on Delivery</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text-muted sm:justify-end">

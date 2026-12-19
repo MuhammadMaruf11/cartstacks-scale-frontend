@@ -18,6 +18,12 @@
   font-family: var(--font-bangla) !important;
 }
 
+/* The storefront's bundled Bengali font is exposed as --font-bengali. Keep
+   this correction inside the public theme so Admin typography is unaffected. */
+[data-storefront-theme] .font-bn {
+  font-family: var(--font-bengali), sans-serif !important;
+}
+
 .slider-btn {
   position: absolute;
   top: 50%;
@@ -187,5 +193,274 @@ button.ant-btn.css-dev-only-do-not-override-ypkju9.css-var-root.ant-btn-default.
 .swiper-button-next, .swiper-button-prev {
   svg {
     width: 12px !important;
+  }
+}
+
+/* Storefront and customer experience foundation. Keep this subtree scoped so
+   the public theme can evolve without changing Admin's visual system. */
+[data-storefront-theme] {
+  --store-ink: var(--color-foreground);
+  --store-raised-surface: var(--store-card-background, var(--color-background));
+  --store-control-radius: var(--store-input-radius, 8px);
+  --store-panel-radius: var(--store-card-radius, 14px);
+  --store-focus-ring: color-mix(in srgb, var(--color-primary) 24%, transparent);
+}
+
+[data-storefront-theme] :is(a, button, input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+[data-storefront-theme] :is(button, .ant-btn, .ant-select-selector, .ant-input-affix-wrapper) {
+  transition-duration: 160ms;
+}
+
+[data-storefront-theme] .storefront-header {
+  background-color: var(--store-header-background, var(--color-background)) !important;
+  border-bottom-color: var(--color-border-subtle);
+  box-shadow: 0 3px 14px rgb(15 23 42 / .045);
+}
+
+[data-storefront-theme] .storefront-navigation {
+  border-top-color: var(--color-border-subtle);
+}
+
+[data-storefront-theme] .storefront-footer {
+  border-top-color: var(--color-border-subtle);
+}
+
+[data-storefront-theme] .storefront-account-shell {
+  background-color: var(--color-background-secondary);
+}
+
+[data-storefront-theme] .storefront-account-sidebar > aside > div {
+  border-radius: var(--store-panel-radius);
+  box-shadow: 0 8px 24px rgb(15 23 42 / .045);
+}
+
+[data-storefront-theme] .storefront-account-nav-link {
+  min-height: 44px;
+  border-radius: 9px;
+}
+
+[data-storefront-theme] .storefront-account-nav-link[aria-current="page"] {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+[data-storefront-theme] .storefront-account-content {
+  min-width: 0;
+}
+
+[data-storefront-theme] .storefront-account-content .bg-white {
+  background-color: var(--store-raised-surface);
+}
+
+[data-storefront-theme] :is(.storefront-account-content, .storefront-auth-layout) :is(.text-slate-900, .text-slate-800) {
+  color: var(--color-foreground);
+}
+
+[data-storefront-theme] :is(.storefront-account-content, .storefront-auth-layout) :is(.text-slate-700, .text-slate-600) {
+  color: var(--color-text-secondary);
+}
+
+[data-storefront-theme] :is(.storefront-account-content, .storefront-auth-layout) :is(.text-slate-500, .text-slate-400) {
+  color: var(--color-text-muted);
+}
+
+[data-storefront-theme] .storefront-account-content :is(.admin-card, .storefront-account-panel, .rounded-2xl.border, .rounded-xl.border) {
+  background-color: var(--store-raised-surface) !important;
+  border-color: var(--color-border-subtle);
+  border-radius: var(--store-panel-radius);
+  box-shadow: 0 6px 20px rgb(15 23 42 / .035);
+}
+
+[data-storefront-theme] .storefront-account-content h1 {
+  color: var(--color-foreground);
+  letter-spacing: -.025em;
+}
+
+[data-storefront-theme] .storefront-account-content :is(input, textarea, select, .ant-input, .ant-select-selector, .ant-input-affix-wrapper) {
+  min-height: 42px;
+}
+
+[data-storefront-theme] .storefront-account-content .ant-table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+[data-storefront-theme] .storefront-account-content .ant-table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+[data-storefront-theme] .storefront-account-content > div > :is(header, .storefront-page-heading) {
+  margin-bottom: 1.25rem;
+}
+
+[data-storefront-theme] .storefront-account-mobile-nav > button {
+  width: 100%;
+  justify-content: space-between;
+  border-radius: 10px;
+  background-color: var(--store-raised-surface);
+}
+
+[data-storefront-theme] .storefront-auth-layout {
+  color: var(--color-foreground);
+}
+
+[data-storefront-theme] .storefront-auth-layout > a {
+  display: flex;
+  width: fit-content;
+}
+
+[data-storefront-theme] .storefront-auth-layout > :is(div, main) {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+[data-storefront-theme] .storefront-auth-layout :is(.ant-form-item-label > label, label) {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+[data-storefront-theme] .storefront-auth-layout > :is(div, main) {
+  background-color: transparent;
+}
+
+[data-storefront-theme] .storefront-auth-layout > :is(div, main) > :is(div, form) {
+  background-color: var(--store-raised-surface) !important;
+  border-color: var(--color-border-subtle);
+  border-radius: var(--store-panel-radius);
+  box-shadow: 0 14px 36px rgb(15 23 42 / .07);
+}
+
+[data-storefront-theme] .storefront-auth-layout :is(input, textarea, .ant-input, .ant-select-selector, .ant-input-affix-wrapper) {
+  min-height: 44px;
+}
+
+[data-storefront-theme] .storefront-cart-page {
+  min-height: 48vh;
+}
+
+[data-storefront-theme] .storefront-cart-panel {
+  background-color: var(--store-raised-surface) !important;
+  box-shadow: 0 8px 24px rgb(15 23 42 / .045);
+}
+
+[data-storefront-theme] .storefront-cart-drawer-panel,
+[data-storefront-theme] .storefront-cart-drawer-surface {
+  background-color: var(--store-raised-surface) !important;
+}
+
+[data-storefront-theme] .storefront-filter-drawer-panel,
+[data-storefront-theme] .storefront-filter-drawer-surface {
+  background-color: var(--store-raised-surface) !important;
+}
+
+[data-storefront-theme] .storefront-cookie-dialog,
+[data-storefront-theme] .storefront-cookie-preferences {
+  background-color: var(--store-raised-surface) !important;
+  border-color: var(--color-border-subtle);
+}
+
+[data-storefront-theme] .storefront-modal-panel {
+  background-color: var(--store-raised-surface) !important;
+  color: var(--color-foreground);
+}
+
+[data-storefront-theme] .storefront-faq-accordion.ant-collapse {
+  overflow: hidden;
+  border-color: var(--color-border-subtle);
+  border-radius: var(--store-panel-radius);
+  background-color: var(--store-raised-surface);
+}
+
+[data-storefront-theme] .storefront-faq-accordion .ant-collapse-item {
+  border-color: var(--color-border-subtle);
+}
+
+[data-storefront-theme] .storefront-faq-accordion .ant-collapse-header {
+  min-height: 3.5rem;
+  align-items: center;
+  color: var(--color-foreground);
+}
+
+[data-storefront-theme] .storefront-faq-accordion .ant-collapse-content {
+  border-color: var(--color-border-subtle);
+  background-color: var(--color-background-secondary);
+}
+
+[data-storefront-theme] .storefront-faq-accordion .ant-collapse-content-box {
+  color: var(--color-text-secondary);
+}
+
+[data-storefront-theme] .storefront-checkout-card {
+  background-color: var(--store-raised-surface);
+  border-color: var(--color-border-subtle);
+  border-radius: var(--store-panel-radius);
+  box-shadow: 0 6px 20px rgb(15 23 42 / .035);
+}
+
+[data-storefront-theme] .storefront-cart-page button:disabled {
+  cursor: not-allowed;
+}
+
+[data-storefront-theme] .storefront-content-card {
+  background-color: var(--store-raised-surface);
+  border-color: var(--color-border-subtle);
+  color: var(--color-foreground);
+}
+
+[data-storefront-theme] .storefront-content-card :is(.text-slate-900, .text-slate-800) {
+  color: var(--color-foreground);
+}
+
+[data-storefront-theme] .storefront-content-card :is(.text-slate-700, .text-slate-600) {
+  color: var(--color-text-secondary);
+}
+
+[data-storefront-theme] .storefront-content-card :is(.text-slate-500, .text-slate-400) {
+  color: var(--color-text-muted);
+}
+
+[data-storefront-theme] .storefront-empty-state {
+  box-shadow: 0 8px 24px rgb(15 23 42 / .035);
+}
+
+[data-storefront-theme] .product-card-wrap {
+  align-self: stretch;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+[data-storefront-theme] .product-card-wrap:hover {
+  transform: translateY(-2px);
+}
+
+[data-storefront-theme] .storefront-footer-social {
+  background-color: var(--color-background-secondary);
+}
+
+@media (max-width: 639px) {
+  [data-storefront-theme] .storefront-account-workspace {
+    padding-top: 1rem;
+  }
+
+  [data-storefront-theme] .storefront-cart-panel {
+    border-radius: 12px;
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-storefront-theme] :is(button, a, .product-card-wrap, .ant-btn, .ant-select-selector) {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+  }
+  [data-storefront-theme] .product-card-wrap:hover {
+    transform: none;
+  }
+  [data-storefront-theme] .storefront-skeleton {
+    animation: none !important;
   }
 }

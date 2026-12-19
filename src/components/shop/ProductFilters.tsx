@@ -361,7 +361,7 @@ export function MobileFilterDrawer(props: SharedProps) {
           aria-modal="true"
           aria-labelledby={titleId}
           data-testid="filter-drawer"
-          className={`absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-3xl border border-border-subtle bg-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-96 sm:rounded-l-2xl sm:rounded-tr-none ${
+          className={`storefront-filter-drawer-panel absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-3xl border border-border-subtle bg-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-96 sm:rounded-l-2xl sm:rounded-tr-none ${
             open ? "translate-x-0 translate-y-0" : "translate-y-full sm:translate-x-full sm:translate-y-0"
           }`}
         >
@@ -391,7 +391,7 @@ export function MobileFilterDrawer(props: SharedProps) {
               errors={showErrors ? errors : {}}
             />
           </div>
-          <div className="border-t border-border-subtle bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="storefront-filter-drawer-surface border-t border-border-subtle bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <FilterActions onApply={apply} onClear={clear} pending={pending} canClear={count > 0 || countActiveFilters(draft) > 0} />
           </div>
         </div>

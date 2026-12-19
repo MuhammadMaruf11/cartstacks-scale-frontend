@@ -144,12 +144,12 @@ export default function CartDrawer({
       {/* Drawer */}
       <div
         ref={drawerRef}
-        className={`absolute right-0 top-0 h-full w-full max-w-md border-l border-border-subtle bg-white shadow-2xl transition-transform duration-300 motion-reduce:transition-none ${
+        className={`storefront-cart-drawer-panel absolute right-0 top-0 h-full w-full max-w-md border-l border-border-subtle bg-white shadow-2xl transition-transform duration-300 motion-reduce:transition-none ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border-subtle bg-white/95 px-5 py-4 backdrop-blur">
+        <div className="storefront-cart-drawer-surface sticky top-0 z-10 flex items-center justify-between border-b border-border-subtle bg-white/95 px-5 py-4 backdrop-blur">
           <h2 className="text-lg font-bold tracking-tight text-secondary">
             Your Cart ({items.length} {items.length === 1 ? "item" : "items"})
           </h2>
@@ -289,18 +289,21 @@ export default function CartDrawer({
         </div>
 
         {/* Footer */}
-        <div className="absolute bottom-0 left-0 flex w-full items-center justify-between gap-4 border-t border-border-subtle bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.06)]">
+        <div className="storefront-cart-drawer-surface absolute bottom-0 left-0 flex w-full items-center justify-between gap-4 border-t border-border-subtle bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.06)]">
           <div className="flex w-max flex-col">
-            <span className="text-xs text-slate-500">Total</span>
+            <span className="text-xs text-slate-500">Subtotal</span>
 
             <span className="text-lg font-extrabold text-primary">
               ৳ {total.toLocaleString("en-BD")}
             </span>
+            <Link href="/cart" onClick={onClose} className="mt-1 text-xs font-semibold text-text-secondary underline underline-offset-2 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              View cart
+            </Link>
           </div>
 
           <Link
             href="/checkout"
-            className="flex flex-1 items-center justify-center gap-3 rounded-lg bg-primary py-3 font-bold text-white shadow-xs transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex flex-1 items-center justify-center gap-3 rounded-lg bg-primary py-3 font-bold text-white shadow-xs transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Checkout Now <HiArrowLongRight className="text-white" />
           </Link>

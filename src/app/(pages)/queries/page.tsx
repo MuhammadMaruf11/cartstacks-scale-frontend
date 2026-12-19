@@ -6,8 +6,8 @@ export const generateMetadata = faqMetadata;
 
 export default function QueriesPage() {
   return (
-    <div className="pt-32 min-h-[calc(100vh-332.5px)]">
+    <main className="min-h-[50vh] flex-1 pt-32">
       <QueriesComp />
-    </div>
+    </main>
   );
 }

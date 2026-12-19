@@ -236,7 +236,7 @@ export default function QuickViewModal({
       className="fixed inset-0 z-10000 flex items-center justify-center p-3 sm:p-4"
     >
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl bg-white p-4 shadow-2xl motion-reduce:transition-none sm:p-6">
+      <div className="storefront-modal-panel relative max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl bg-white p-4 shadow-2xl motion-reduce:transition-none sm:p-6">
         <button
           ref={closeButtonRef}
           type="button"
@@ -352,7 +352,7 @@ export default function QuickViewModal({
               <button
                 onClick={handleAddToCart}
                 disabled={!selectedVariation || availableStock <= 0}
-                className="flex-1 rounded-xl bg-primary py-3.5 font-semibold text-white transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex-1 rounded-xl bg-primary py-3.5 font-semibold text-white transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {variations.length === 0 || (axes.length === 0 && variations.length > 1)
                   ? "Unavailable"
