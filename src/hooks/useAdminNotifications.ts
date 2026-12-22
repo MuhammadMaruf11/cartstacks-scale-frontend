@@ -23,10 +23,11 @@ const notificationsService = {
   },
 };
 
-export const useAdminNotifications = (params?: { page?: number; limit?: number }) =>
+export const useAdminNotifications = (params?: { page?: number; limit?: number }, enabled = true) =>
   useQuery({
     queryKey: ["notifications", params],
     queryFn: () => notificationsService.getAll(params),
+    enabled,
     // Simple polling rather than a websocket/push setup — reminders are a
     // background job firing at most a few times a day, not a live chat
     // feed, so this is enough to surface a new one within a minute or two

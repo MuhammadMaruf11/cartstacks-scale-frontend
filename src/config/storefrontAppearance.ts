@@ -2,7 +2,7 @@ import { safeCssColor } from "@/lib/safeCssColor";
 
 export const STOREFRONT_APPEARANCE_DEFAULTS = {
   // Keep the original 16 theme_colors roles and their persisted field names.
-  primaryColor: "#000000", secondaryColor: "#3d265f", tertiaryColor: "#006c49",
+  primaryColor: "#000000", secondaryColor: "#171717", tertiaryColor: "#006c49",
   backgroundPrimaryColor: "#ffffff", backgroundSecondaryColor: "#f8fafc",
   textPrimaryColor: "#171717", textSecondaryColor: "#475569", textMutedColor: "#64748b",
   surfaceMutedColor: "#f1f5f9", borderColor: "#e2e8f0", discountColor: "#dc2626",
@@ -16,7 +16,7 @@ export const STOREFRONT_APPEARANCE_DEFAULTS = {
   cardBackground: "#ffffff", cardBorderVisible: true, cardRadius: 14,
   cardShadow: "subtle", cardImageRatio: "square", cardContentSpacing: 12,
   // Badge and form appearance
-  newBadgeColor: "#16a34a", featuredBadgeColor: "#3d265f", badgeRadius: 6, badgeFontWeight: 700,
+  newBadgeColor: "#16a34a", featuredBadgeColor: "#171717", badgeRadius: 6, badgeFontWeight: 700,
   inputBackground: "#ffffff", inputBorder: "#e2e8f0", inputText: "#171717",
   inputFocus: "#000000", inputPlaceholder: "#64748b", inputRadius: 8,
   // Navigation and footer

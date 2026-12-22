@@ -524,7 +524,7 @@ function EditorInner({
   return (
     <Drawer
       open
-      width={560}
+      size={560}
       onClose={requestClose}
       destroyOnHidden
       mask={{ closable: false }}

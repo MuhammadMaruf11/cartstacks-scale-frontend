@@ -462,6 +462,18 @@ export const endpoints = {
     unreadCount: "/v1/notifications/unread-count",
     stream: "/v1/notifications/stream",
   },
+  platformFeatures: {
+    client: "/v1/platform/features/client",
+    admin: "/v1/platform/features",
+  },
+  integrationCredentials: {
+    list: "/v1/integrations/credentials",
+    status: (integration: string) => `/v1/integrations/credentials/${encodeURIComponent(integration)}`,
+    set: (integration: string) => `/v1/integrations/credentials/${encodeURIComponent(integration)}`,
+    rotate: (integration: string) => `/v1/integrations/credentials/${encodeURIComponent(integration)}/rotate`,
+    remove: (integration: string, field: string) => `/v1/integrations/credentials/${encodeURIComponent(integration)}/${encodeURIComponent(field)}`,
+    rekey: "/v1/integrations/credentials/rekey",
+  },
   newsletter: {
     campaigns: "/v1/newsletter/campaigns",
     campaignDetail: (id: string) => `/v1/newsletter/campaigns/${id}`,

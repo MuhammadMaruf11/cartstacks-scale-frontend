@@ -38,6 +38,11 @@ test("admin route inventory includes dashboard, catalog, sales, customers, and s
   }
 });
 
+test("new foundation settings destinations are declared once in the sidebar", () => {
+  assert.equal(paths.filter((path) => path === "/admin/settings/platform-features").length, 1);
+  assert.equal(paths.filter((path) => path === "/admin/settings/integration-credentials").length, 1);
+});
+
 test("admin shell gates the route tree on the admin session and provides a retry for bootstrap failures", () => {
   const shell = readFileSync(join(appRoot, "AdminShell.tsx"), "utf8");
   assert.match(shell, /useAdminSession\(\)/);

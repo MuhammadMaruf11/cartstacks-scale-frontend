@@ -422,7 +422,7 @@ function ManualHistory({
 
   const rows: any[] = q.data?.data ?? [];
   return (
-    <Drawer title="Audit history" open={!!id} onClose={onClose} width={420}>
+    <Drawer title="Audit history" open={!!id} onClose={onClose} size={420}>
       <Timeline
         items={rows.map((e) => ({
           children: (

@@ -6,11 +6,12 @@ import { useEffect, useState } from "react";
 import { IoChevronDown, IoClose } from "react-icons/io5";
 import { RiLogoutBoxRLine } from "react-icons/ri";
 import { ADMIN_SIDEBAR_DATA } from "../constant/adminSidebarData";
-import { filterSidebarByPermission } from "../constant/sidebarPermissions";
+import { filterSidebarByModuleState, filterSidebarByPermission } from "../constant/sidebarPermissions";
 import { useLogout } from "@/hooks/useLogout";
 import { usePermissions } from "@/hooks/usePermissions";
 import { useAdminSession } from "@/hooks/useAdminSession";
 import { useAdminStore } from "../../store/useAdminStore";
+import { useClientFeatureConfig } from "@/hooks/usePlatformFoundation";
 
 interface Props {
   isSidebarOpen: boolean;
@@ -30,15 +31,21 @@ export default function AdminSidebar({ isSidebarOpen }: Props) {
   const { isMobileNavOpen, closeMobileNav } = useAdminStore();
   const { hasPermission, isLoading: permissionsLoading, isError: permissionsError } = usePermissions();
   const { user: adminUser } = useAdminSession();
+  const { data: clientFeatures, isLoading: featuresLoading, isError: featuresError } = useClientFeatureConfig();
   // Keep destinations reachable while permission metadata is loading or
   // temporarily unavailable. The backend remains the authorization boundary
   // and will return an explicit denial for a user without the needed grant.
   const roleVisibleSidebarData = ADMIN_SIDEBAR_DATA.filter(
     (item) => !item.superAdminOnly || adminUser?.role === "SUPER_ADMIN",
   );
-  const visibleSidebarData = permissionsLoading || permissionsError
+  const visibleByPermission = permissionsLoading || permissionsError
     ? roleVisibleSidebarData
     : filterSidebarByPermission(roleVisibleSidebarData, hasPermission);
+  // Registry failure preserves the previous navigation. Only an explicit, successfully loaded
+  // registry state can hide a module, and the backend remains authoritative for every operation.
+  const visibleSidebarData = featuresLoading || featuresError || !clientFeatures
+    ? visibleByPermission
+    : filterSidebarByModuleState(visibleByPermission, clientFeatures.modules);
   const { mutate: logout, isPending } = useLogout();
 
   // Groups the user toggled by hand. The choice is remembered only for the page it

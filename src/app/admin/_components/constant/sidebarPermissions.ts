@@ -1,11 +1,5 @@
 // ADMIN SIDEBAR PERMISSION-AWARENESS (RBAC correction pass, item 4) —
-// extends the section-18 filtering to also support a `permission` key on
-// CHILD menu items, not just top-level ones. This is infrastructure
-// preparation only: no existing sidebar entry has had a permission
-// requirement invented for it in this pass — every child item today still
-// has no `permission` field at all, so this filter is a no-op against the
-// current data and only takes effect once a future module migration
-// actually adds `permission` to specific entries.
+// filters top-level and child entries through the existing permission check.
 //
 // Rules (spec-mandated):
 //   - no `permission` field on an item -> always visible (unchanged
@@ -24,6 +18,7 @@ export interface SidebarItem {
   path: string;
   icon?: ReactNode;
   permission?: string;
+  moduleId?: string;
   /** Optional route prefix that also counts as "inside this group" (e.g. detail pages). */
   activeBase?: string;
   children?: SidebarChildItem[];
@@ -34,8 +29,28 @@ export interface SidebarChildItem {
   path: string;
   superAdminOnly?: boolean;
   permission?: string;
+  moduleId?: string;
   /** 11EK: visible when ANY of these keys is held (an OR rule; `permission` stays the single-key rule). */
   anyPermission?: string[];
+}
+
+export function filterSidebarByModuleState(
+  items: SidebarItem[],
+  modules?: Record<string, { enabled: boolean; visible: boolean }>,
+): SidebarItem[] {
+  const states = modules ?? {};
+  const isVisible = (entry: { moduleId?: string }) => {
+    if (!entry.moduleId) return true;
+    const module = states[entry.moduleId];
+    // Unknown ids preserve existing navigation instead of hiding unrelated routes.
+    return !module || (module.enabled && module.visible);
+  };
+  return items.flatMap((item) => {
+    if (!isVisible(item)) return [];
+    if (!item.children) return [item];
+    const children = item.children.filter(isVisible);
+    return children.length ? [{ ...item, children }] : [];
+  });
 }
 
 /** Single place that decides whether one menu entry is visible. No rule at all = always visible. */

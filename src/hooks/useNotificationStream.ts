@@ -19,7 +19,7 @@ import { useAdminSession } from "@/hooks/useAdminSession";
 // (see AdminNavbar's use of this hook) rather than pushing the raw event
 // into local state directly, so a duplicate or out-of-order SSE frame just
 // causes one extra (idempotent) refetch, never a duplicate list entry.
-export function useNotificationStream(onNotification: (notification: unknown) => void) {
+export function useNotificationStream(onNotification: (notification: unknown) => void, enabled = true) {
   const onNotificationRef = useRef(onNotification);
   onNotificationRef.current = onNotification;
   const session = useAdminSession();
@@ -28,7 +28,7 @@ export function useNotificationStream(onNotification: (notification: unknown) =>
     if (typeof window === "undefined") return;
     // Only the admin panel has this endpoint — the customer/storefront
     // context never should, and currentContext() already knows the split.
-    if (currentContext() !== "admin" || !session.isLoggedIn) return;
+    if (!enabled || currentContext() !== "admin" || !session.isLoggedIn) return;
 
     let stopped = false;
     let abortController: AbortController | null = null;
@@ -128,5 +128,5 @@ export function useNotificationStream(onNotification: (notification: unknown) =>
       abortController?.abort();
       if (retryTimer) clearTimeout(retryTimer);
     };
-  }, [session.isLoggedIn]);
+  }, [enabled, session.isLoggedIn]);
 }

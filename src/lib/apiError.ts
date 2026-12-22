@@ -41,12 +41,26 @@ export function apiErrorMessage(err: any, fallback: string): string {
   const body = apiErrorBody(err);
   let m: unknown = body?.message;
   if (Array.isArray(m)) m = m.join(", ");
-  if (typeof m !== "string" || !m) return fallback;
+  const status = apiErrorStatus(err);
+  // Unexpected server failures must not surface exception detail even when a proxy/backend
+  // returns a message field. Expected 4xx validation and business messages remain available.
+  if (status !== undefined && status >= 500) m = undefined;
+  let message = typeof m === "string" && m ? m : fallback;
   const code = apiErrorCode(err);
-  if (code && FRIENDLY[code] && m.startsWith(code)) return FRIENDLY[code];
-  return m;
+  if (code && FRIENDLY[code] && message.startsWith(code)) message = FRIENDLY[code];
+  const requestId = apiRequestId(err);
+  return requestId ? `${message} (Support reference: ${requestId})` : message;
 }
 
 export function apiErrorStatus(err: any): number | undefined {
   return err?.response?.status;
+}
+
+/** Safe server-generated correlation id for support. Never reads response internals. */
+export function apiRequestId(err: any): string | undefined {
+  const headers = err?.response?.headers;
+  const value = typeof headers?.get === "function"
+    ? headers.get("x-request-id")
+    : headers?.["x-request-id"] ?? headers?.["X-Request-Id"];
+  return typeof value === "string" && /^[A-Za-z0-9_-]{8,80}$/.test(value) ? value : undefined;
 }

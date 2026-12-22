@@ -4,10 +4,10 @@
   --font-sans: var(--font-geist-sans), var(--font-bengali), sans-serif;
   /* Brand identity */
   --color-primary: var(--theme-brand-primary, #000000);
-  --color-secondary: var(--theme-brand-secondary, #3d265f);
+  --color-secondary: var(--theme-brand-secondary, #171717);
   --color-tertiary: var(--theme-brand-tertiary, #006c49);
   --color-brand-primary: var(--theme-brand-primary, #000000);
-  --color-brand-secondary: var(--theme-brand-secondary, #3d265f);
+  --color-brand-secondary: var(--theme-brand-secondary, #171717);
   --color-brand-tertiary: var(--theme-brand-tertiary, #006c49);
   --color-brand: var(--color-primary);
   /* Neutral page and surface colors; use bg-background-primary/secondary. */

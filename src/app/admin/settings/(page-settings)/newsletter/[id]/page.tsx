@@ -522,7 +522,7 @@ function HistoryDrawer({
       title="Recipient history"
       open={!!recipientId}
       onClose={onClose}
-      width={440}
+      size={440}
     >
       <p className="mb-3 text-xs text-text-secondary">
         Append-only record of every state change. It contains no message

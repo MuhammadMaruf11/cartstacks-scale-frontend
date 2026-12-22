@@ -141,7 +141,7 @@ function DetailDrawer({ id, onClose, canManage, onRetry }: { id: string | null; 
   const q = useAbandonedDetail(id);
   const d: any = q.data;
   return (
-    <Drawer open={!!id} onClose={onClose} width={520} title="Abandoned cart" loading={q.isLoading}>
+    <Drawer open={!!id} onClose={onClose} size={520} title="Abandoned cart" loading={q.isLoading}>
       {d && (
         <div className="space-y-5">
           <div>

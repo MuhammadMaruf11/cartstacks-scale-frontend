@@ -30,14 +30,18 @@ import {
   useMarkAllNotificationsRead,
 } from "@/hooks/useAdminNotifications";
 import { useNotificationStream } from "@/hooks/useNotificationStream";
+import { usePermissions } from "@/hooks/usePermissions";
 
 interface Props {
   toggleSidebar: () => void;
   isSidebarOpen: boolean;
 }
 
-function NotificationBell() {
-  const { data, isLoading } = useAdminNotifications({ limit: 10 });
+function NotificationBell({ enabled }: { enabled: boolean }) {
+  const { hasPermission } = usePermissions();
+  const canMarkRead = hasPermission("notifications.mark_read");
+  const canMarkUnread = hasPermission("notifications.mark_unread");
+  const { data, isLoading } = useAdminNotifications({ limit: 10 }, enabled);
   const { mutate: markRead } = useMarkNotificationRead();
   const { mutate: markUnread } = useMarkNotificationUnread();
   const { mutate: markAllRead } = useMarkAllNotificationsRead();
@@ -54,7 +58,7 @@ function NotificationBell() {
   // duplicate/late SSE frame just triggers one extra (idempotent) refetch.
   useNotificationStream(() => {
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
-  });
+  }, enabled);
 
   const notifications = data?.data?.data ?? data?.data ?? [];
   const unreadCount =
@@ -64,7 +68,7 @@ function NotificationBell() {
     <div className="w-[min(20rem,calc(100vw-2rem))] max-h-96 overflow-y-auto">
       <div className="flex items-center justify-between px-3 py-2 border-b border-border-subtle">
         <span className="font-semibold text-sm">Notifications</span>
-        {unreadCount > 0 && (
+        {unreadCount > 0 && canMarkRead && (
           <button
             onClick={() => markAllRead()}
             className="text-xs text-primary hover:underline"
@@ -95,7 +99,7 @@ function NotificationBell() {
               className="cursor-pointer flex-1"
               onKeyDown={(e) => e.key === "Enter" && e.currentTarget.click()}
               onClick={() => {
-                if (!n.isRead) markRead(n.id);
+                if (!n.isRead && canMarkRead) markRead(n.id);
                 if (n.link) {
                   setOpen(false);
                   router.push(n.link);
@@ -109,7 +113,7 @@ function NotificationBell() {
             </div>
             {/* MUST BE ABLE TO MARK AS UNREAD (section 14) — the old system
                 had no way to do this at all. */}
-            {n.isRead && (
+            {n.isRead && canMarkUnread && (
               <button
                 onClick={() => markUnread(n.id)}
                 className="text-[11px] text-primary hover:underline whitespace-nowrap mt-0.5"
@@ -248,6 +252,8 @@ function AdminIdentity() {
 
 export default function AdminNavbar({ toggleSidebar, isSidebarOpen }: Props) {
   const { openMobileNav } = useAdminStore();
+  const { hasPermission } = usePermissions();
+  const canViewNotifications = hasPermission("notifications.view");
   return (
     <header className="print:hidden flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border-subtle bg-white px-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-2">
@@ -273,7 +279,7 @@ export default function AdminNavbar({ toggleSidebar, isSidebarOpen }: Props) {
       </div>
 
       <div className="flex shrink-0 items-center gap-3">
-        <NotificationBell />
+        {canViewNotifications && <NotificationBell enabled={canViewNotifications} />}
         <AdminIdentity />
       </div>
     </header>

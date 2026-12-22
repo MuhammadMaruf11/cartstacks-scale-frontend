@@ -25,12 +25,15 @@ export interface SidebarItem {
   activeBase?: string;
   permission?: string;
   superAdminOnly?: boolean;
+  /** Optional backend registry id; presentation only, never authorization. */
+  moduleId?: string;
   children?: {
     icon?: React.ReactNode;
     name: string;
     path: string;
     permission?: string;
     superAdminOnly?: boolean;
+    moduleId?: string;
     /** 11EK: visible when the user holds AT LEAST ONE of these keys (e.g. Create Order: orders.create OR orders.import). */
     anyPermission?: string[];
   }[];
@@ -116,6 +119,7 @@ export const ADMIN_SIDEBAR_DATA: SidebarItem[] = [
     icon: <MdInventory />,
     name: "Inventory",
     path: "/admin/inventory",
+    permission: "inventory.view",
     children: [
       { name: "Stock Management", path: "/admin/inventory/stock" },
       { name: "Stock History", path: "/admin/inventory/history" },
@@ -173,6 +177,7 @@ export const ADMIN_SIDEBAR_DATA: SidebarItem[] = [
     name: "Abandoned Carts",
     path: "/admin/abandoned-carts",
     permission: "abandoned_carts.view",
+    moduleId: "abandoned_carts",
   },
 
   // --- Incomplete-checkout recovery (Phase 10B; own permission; hidden without incomplete_checkouts.view) ---
@@ -181,6 +186,7 @@ export const ADMIN_SIDEBAR_DATA: SidebarItem[] = [
     name: "Incomplete Checkouts",
     path: "/admin/incomplete-checkouts",
     permission: "incomplete_checkouts.view",
+    moduleId: "incomplete_checkouts",
   },
 
   // --- Visitor analytics (Phase 05B; own permission; hidden without visitor_analytics.view) ---
@@ -252,7 +258,7 @@ export const ADMIN_SIDEBAR_DATA: SidebarItem[] = [
       { name: "Delivery Charge", path: "/admin/settings/delivery-charge" },
       { name: "Payment Gateway", path: "/admin/settings/payment-gateway" },
       { name: "Subscribers", path: "/admin/settings/subscribers" },
-      { name: "Newsletter", path: "/admin/settings/newsletter" },
+      { name: "Newsletter", path: "/admin/settings/newsletter", moduleId: "newsletter" },
       { name: "Popup Setup", path: "/admin/settings/popup-modal" },
       { name: "Flash Sale", path: "/admin/settings/flash-sale" },
       { name: "Campaign", path: "/admin/settings/campaign" },
@@ -292,6 +298,8 @@ export const ADMIN_SIDEBAR_DATA: SidebarItem[] = [
         path: "/admin/settings/duplicate-order-block",
       },
       { name: "Order Numbering", path: "/admin/settings/order-numbering" },
+      { name: "Platform Features", path: "/admin/settings/platform-features", permission: "platform.features.view" },
+      { name: "Integration Credentials", path: "/admin/settings/integration-credentials", superAdminOnly: true },
     ],
   },
 

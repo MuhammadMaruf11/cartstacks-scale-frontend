@@ -133,7 +133,7 @@ function PackageDrawer({ id, onClose, canRestore, busy, onRestore, onOffloadRest
   const status = data?.status as PackageStatus | undefined;
   const entries: any[] = data?.entries ?? [];
   return (
-    <Drawer open={!!id} onClose={() => { setSel([]); onClose(); }} width={760} title={data ? `Package ${data.code}` : "Package"} loading={isFetching && !data}>
+    <Drawer open={!!id} onClose={() => { setSel([]); onClose(); }} size={760} title={data ? `Package ${data.code}` : "Package"} loading={isFetching && !data}>
       {data && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2 text-sm">
